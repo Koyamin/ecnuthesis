@@ -980,8 +980,8 @@
 % \begin{macro}{\@@_quad:,\@@_qquad:}
 % 等价于 \LaTeXe{} 中的 \tn{quad} 和 \tn{qquad}。
 %    \begin{macrocode}
-\cs_new:Npn \@@_quad:  { \skip_horizontal:n { 1 em } }
-\cs_new:Npn \@@_qquad: { \skip_horizontal:n { 2 em } }
+\cs_new_protected:Npn \@@_quad:  { \skip_horizontal:n { 1 em } }
+\cs_new_protected:Npn \@@_qquad: { \skip_horizontal:n { 2 em } }
 %    \end{macrocode}
 % \end{macro}
 %
@@ -1023,7 +1023,7 @@
 % \begin{macro}{\@@_symbol:n}
 % 等价于 \LaTeXe{} 中的 \tn{symbol}。
 %    \begin{macrocode}
-\cs_new:Npn \@@_symbol:n #1 { \tex_char:D #1 \scan_stop: }
+\cs_new_protected:Npn \@@_symbol:n #1 { \tex_char:D #1 \scan_stop: }
 %    \end{macrocode}
 % \end{macro}
 %
@@ -1072,16 +1072,16 @@
 %   \@@_info:nx}
 % 各种信息函数的缩略形式。
 %    \begin{macrocode}
-\cs_new:Npn \@@_msg_new:nn  { \msg_new:nnn      { ecnuthesis } }
-\cs_new:Npn \@@_error:n     { \msg_error:nn     { ecnuthesis } }
-\cs_new:Npn \@@_error:nn    { \msg_error:nnn    { ecnuthesis } }
-\cs_new:Npn \@@_error:nx    { \msg_error:nnx    { ecnuthesis } }
-\cs_new:Npn \@@_error:nnn   { \msg_error:nnnn   { ecnuthesis } }
-\cs_new:Npn \@@_error:nnnn  { \msg_error:nnnnn  { ecnuthesis } }
-\cs_new:Npn \@@_warning:n   { \msg_warning:nn   { ecnuthesis } }
-\cs_new:Npn \@@_warning:nn  { \msg_warning:nnn  { ecnuthesis } }
-\cs_new:Npn \@@_warning:nxx { \msg_warning:nnxx { ecnuthesis } }
-\cs_new:Npn \@@_info:nx     { \msg_info:nnx     { ecnuthesis } }
+\cs_new_protected:Npn \@@_msg_new:nn  { \msg_new:nnn      { ecnuthesis } }
+\cs_new_protected:Npn \@@_error:n     { \msg_error:nn     { ecnuthesis } }
+\cs_new_protected:Npn \@@_error:nn    { \msg_error:nnn    { ecnuthesis } }
+\cs_new_protected:Npn \@@_error:nx    { \msg_error:nnx    { ecnuthesis } }
+\cs_new_protected:Npn \@@_error:nnn   { \msg_error:nnnn   { ecnuthesis } }
+\cs_new_protected:Npn \@@_error:nnnn  { \msg_error:nnnnn  { ecnuthesis } }
+\cs_new_protected:Npn \@@_warning:n   { \msg_warning:nn   { ecnuthesis } }
+\cs_new_protected:Npn \@@_warning:nn  { \msg_warning:nnn  { ecnuthesis } }
+\cs_new_protected:Npn \@@_warning:nxx { \msg_warning:nnxx { ecnuthesis } }
+\cs_new_protected:Npn \@@_info:nx     { \msg_info:nnx     { ecnuthesis } }
 %    \end{macrocode}
 % \end{macro}
 %
@@ -1182,7 +1182,7 @@
     unknown .code:n = { \@@_error:n { unknown-option } }
   }
 \@@_msg_new:nn { unknown-option }
-  { Class~ option~ "\l_keys_key_str"~ is~ unknown. }
+  { Class~ option~ " \l_keys_key_str "~ is~ unknown. }
 %    \end{macrocode}
 %
 % 将文档类选项传给 \opt{ecnu/option}。
@@ -1462,22 +1462,22 @@
 % \end{macro}
 %
 % \begin{macro}{
-%   \@@_cjk_font_options:,
+%   \c_@@_cjk_font_options_tl,
 %   \@@_setCJKmainfont:n,
 %   \@@_setCJKsansfont:n,
 %   \@@_setCJKmonofont:n}
 % 将 bold、italic 和 bold italic 统一按照 roman 设置。
 %    \begin{macrocode}
-\tl_const:Nn \@@_cjk_font_options:
- { UprightFont = *, ItalicFont = *, AutoFakeBold = true }
+\tl_const:Nn \c_@@_cjk_font_options_tl
+  { UprightFont = *, ItalicFont = *, AutoFakeBold = true }
 \cs_new_protected:Npx \@@_setCJKmainfont:n   #1
-  { \@@_setCJKmainfont:nn   {#1} { \@@_cjk_font_options: } }
+  { \@@_setCJKmainfont:nn   {#1} { \c_@@_cjk_font_options_tl } }
 \cs_new_protected:Npx \@@_setCJKsansfont:n   #1
-  { \@@_setCJKsansfont:nn   {#1} { \@@_cjk_font_options: } }
+  { \@@_setCJKsansfont:nn   {#1} { \c_@@_cjk_font_options_tl } }
 \cs_new_protected:Npx \@@_setCJKmonofont:n   #1
-  { \@@_setCJKmonofont:nn   {#1} { \@@_cjk_font_options: } }
+  { \@@_setCJKmonofont:nn   {#1} { \c_@@_cjk_font_options_tl } }
 \cs_new_protected:Npx \@@_set_cjk_font_kai:n #1
-  { \@@_set_cjk_font_kai:nn {#1} { \@@_cjk_font_options: } }
+  { \@@_set_cjk_font_kai:nn {#1} { \c_@@_cjk_font_options_tl } }
 %    \end{macrocode}
 % \end{macro}
 %
@@ -1690,7 +1690,7 @@
 %
 % 将标题层级设为五层。
 %    \begin{macrocode}
-\setcounter{secnumdepth}{5}
+\setcounter { secnumdepth } { 5 }
 %    \end{macrocode}
 %
 % 设置本科生毕业论文章节的字体大小、缩进以及前后间距。本科生
@@ -1707,7 +1707,8 @@
           beforeskip    = 1ex,
           afterskip     = 2.5ex plus .2ex,
           fixskip       = true,
-          tocline       = {\CTEXifname{\protect\numberline{\CTEXthechapter}}{}#2}
+          tocline       = 
+            { \CTEXifname{\protect\numberline{\CTEXthechapter}} {} #2 }
         },
         section = {
           format        = \sffamily\normalsize,
@@ -1746,15 +1747,16 @@
     \keys_set:nn { ctex }
       {
         chapter = {
-          format        = \zihao {3} \sffamily \bfseries \centering,
+          format        = \zihao { 3 } \sffamily \bfseries \centering,
           pagestyle     = fancy,
           beforeskip    = 4ex,
           afterskip     = 6ex,
           fixskip       = true,
-          tocline       = { \CTEXifname{\protect\numberline{\CTEXthechapter}}{}#2 }
+          tocline       = 
+            { \CTEXifname{\protect\numberline{\CTEXthechapter}} {} #2 }
         },
         section = {
-          format        = \zihao {4} \bfseries \sffamily,
+          format        = \zihao { 4 } \bfseries \sffamily,
           beforeskip    = 3.5ex plus 1ex minus .2ex,
           afterskip     = 3.5ex plus .2ex,
           fixskip       = true,
@@ -1812,35 +1814,39 @@
             \keys_set:nn { ctex }
               {
                 chapter = {
-                  name          = {,、},
-                  number        = {\arabic{chapter}},
+                  name          = { , 、 },
+                  number        = { \arabic { chapter } },
                   numberformat  = \rmfamily,
                   aftername     = ,
                 },
                 section = {
-                  name          = {,},
-                  number        = {\arabic{chapter}.\arabic{section}},
+                  name          = { , },
+                  number        =
+                    { \arabic { chapter } . \arabic { section } },
                   numberformat  = \rmfamily,
                 },
                 subsection = {
-                  name          = {,},
-                  number        = 
-                    {\arabic{chapter}.\arabic{section}.\arabic{subsection}},
+                  name          = { , },
+                  number        =
+                    {
+                      \arabic { chapter } . \arabic { section } .
+                      \arabic { subsection }
+                    },
                   numberformat  = \rmfamily,
                 }, 
                 subsubsection = {
-                  name          = {,},
-                  number        = 
+                  name          = { , },
+                  number        =
                     {
-                      \arabic{chapter}.\arabic{section}.
-                      \arabic{subsection}.\arabic{subsubsection}
+                      \arabic { chapter } . \arabic { section } .
+                      \arabic { subsection } . \arabic { subsubsection }
                     },
                   numberformat  = \rmfamily,
                   indent        = 2 em,
                 }, 
                 paragraph = {
-                  name          = {,）},
-                  number        = {\arabic{paragraph}},
+                  name          = { , ） },
+                  number        = { \arabic { paragraph } },
                   numberformat  = \rmfamily,
                   aftername     = ,
                   indent        = 3 em,
@@ -1851,32 +1857,35 @@
             \keys_set:nn { ctex }
               {
                 chapter = {
-                  name          = {第,章},
-                  number        = {\chinese{chapter}},
+                  name          = { 第,章 },
+                  number        = { \chinese { chapter } },
                 },
                 section = {
-                  name          = {,},
-                  number        = {\arabic{chapter}.\arabic{section}},
+                  name          = { , },
+                  number        = { \arabic { chapter } . \arabic { section } },
                   numberformat  = \rmfamily,
                 },
                 subsection = {
-                  name          = {,},
+                  name          = { , },
                   number        = 
-                    {\arabic{chapter}.\arabic{section}.\arabic{subsection}},
+                    {
+                      \arabic { chapter } .
+                      \arabic { section } . \arabic { subsection }
+                    },
                   numberformat  = \rmfamily,
                 }, 
                 subsubsection = {
-                  name          = {,},
+                  name          = { , },
                   number        = 
                     {
-                      \arabic{chapter}.\arabic{section}.
-                      \arabic{subsection}.\arabic{subsubsection}
+                      \arabic { chapter } . \arabic { section } .
+                      \arabic { subsection } . \arabic { subsubsection }
                     },
                   numberformat  = \rmfamily,
                 }, 
                 paragraph = {
-                  name          = {,）},
-                  number        = {\arabic{paragraph}},
+                  name          = { ,） },
+                  number        = { \arabic { paragraph } },
                   numberformat  = \rmfamily,
                   aftername     = ,
                 }
@@ -1896,30 +1905,30 @@
             \keys_set:nn { ctex }
               {
                 chapter = {
-                  name          = {,、},
-                  number        = {\chinese{chapter}},
+                  name          = { ,、 },
+                  number        = { \chinese { chapter } },
                   numberformat  = \sffamily,
                 },
                 section = {
-                  name          = {（,）},
-                  number        = {\chinese{section}},
+                  name          = { （ , ） },
+                  number        = { \chinese { section } },
                   numberformat  = \sffamily,
                   aftername     = ,
                 }, 
                 subsection = {
-                  name          = {,.},
-                  number        = {\arabic{subsection}},
+                  name          = { ,. },
+                  number        = { \arabic { subsection } },
                   indent        = 2 em,
                 }, 
                 subsubsection = {
-                  name          = {（,）},
-                  number        = {\arabic{subsubsection}},
-                  aftername     = {\ },
+                  name          = { （ , ） },
+                  number        = { \arabic { subsubsection } },
+                  aftername     = { \  },
                   indent        = 2 em,
                 }, 
                 paragraph = {
-                  name          = {,）},
-                  number        = {\arabic{paragraph}},
+                  name          = { , ） },
+                  number        = { \arabic { paragraph } },
                   aftername     = ,
                   indent        = 4 em,
                 }
@@ -1929,30 +1938,30 @@
             \keys_set:nn { ctex }
               {
                 chapter = {
-                  name          = {第,章},
-                  number        = {\chinese{chapter}},
+                  name          = { 第 , 章 },
+                  number        = { \chinese { chapter } },
                   numberformat  = \sffamily,
                 },
                 section = {
-                  name          = {第,节},
-                  number        = {\chinese{section}},
+                  name          = { 第 , 节 },
+                  number        = { \chinese { section } },
                   numberformat  = \sffamily,
                 }, 
                 subsection = {
-                  name          = {,、},
-                  number        = {\chinese{subsection}},
+                  name          = { , 、 },
+                  number        = { \chinese { subsection } },
                   numberformat  = \sffamily,
                   aftername     = ,
                 }, 
                 subsubsection = {
-                  name          = {（,）},
-                  number        = {\chinese{subsubsection}},
+                  name          = { （ , ） },
+                  number        = { \chinese { subsubsection } },
                   numberformat  = \sffamily,
                   aftername     = ,
                 }, 
                 paragraph = {
-                  name          = {,）},
-                  number        = {\arabic{paragraph}},
+                  name          = { , ） },
+                  number        = { \arabic { paragraph } },
                   numberformat  = \rmfamily,
                   aftername     = ,
                 }
@@ -1968,7 +1977,7 @@
     numbering .initial:n = arabic
   }
 \@@_msg_new:nn { unknown-value }
-  { The~ value~ "\l_keys_value_tl"~ is~ unknown. }
+  { The~ value~ " \l_keys_value_tl "~ is~ unknown. }
 %    \end{macrocode}
 % 
 % \begin{macro}{\@@_pdf_bookmark:nn}
@@ -2048,7 +2057,7 @@
     \clearpage
     \bool_if:NT \g_@@_twoside_bool
       {
-        \int_if_odd:nF \c@page
+        \int_if_odd:nF { \c@page }
           { \hbox:n { } \thispagestyle { empty } \newpage }
       }
   }
@@ -2155,12 +2164,12 @@
         \c_@@_fn_style_xits_tl
           {
             \fontspec { XITS-Regular.otf }
-            \@@_fn_symbol_xits:n { #1 }
+            \@@_fn_symbol_xits:n {#1}
           }
         \c_@@_fn_style_libertinus_tl
           {
             \fontspec { LibertinusSerif-Regular.otf }
-            \@@_fn_symbol_libertinus:n { #1 }
+            \@@_fn_symbol_libertinus:n {#1}
           }
       }
       { \int_use:N #1 }
@@ -2314,7 +2323,7 @@
 %    \begin{macrocode}
 \clist_new:N \l_@@_page_tmpl_elem_clist
 \tl_new:N    \l_@@_page_tmpl_format_tl
-\tl_new:N    \l_@@_page_tmpl_before_code
+\tl_new:N    \l_@@_page_tmpl_before_code_tl
 \skip_new:N  \l_@@_page_tmpl_top_skip
 \skip_new:N  \l_@@_page_tmpl_bottom_skip
 \tl_new:N    \l_@@_page_tmpl_bookmark_tl
@@ -2327,7 +2336,7 @@
   {
     element     = \l_@@_page_tmpl_elem_clist,
     format      = \l_@@_page_tmpl_format_tl,
-    before-code = \l_@@_page_tmpl_before_code,
+    before-code = \l_@@_page_tmpl_before_code_tl,
     top-skip    = \l_@@_page_tmpl_top_skip,
     bottom-skip = \l_@@_page_tmpl_bottom_skip,
     bookmark    = \l_@@_page_tmpl_bookmark_tl
@@ -2337,7 +2346,7 @@
     \AssignTemplateKeys
     \cleardoublepage
     \group_begin:
-      \l_@@_page_tmpl_before_code
+      \l_@@_page_tmpl_before_code_tl
       \thispagestyle { empty }
       \skip_if_eq:nnF { \l_@@_page_tmpl_top_skip } { \c_zero_skip }
         { \@@_vskip:N \l_@@_page_tmpl_top_skip }
@@ -2345,7 +2354,7 @@
         { \@@_pdf_bookmark:nn { 0 } { \l_@@_page_tmpl_bookmark_tl } }
       \l_@@_page_tmpl_format_tl
       \clist_map_inline:Nn \l_@@_page_tmpl_elem_clist
-        { \UseInstance { ecnu } { ##1 } }
+        { \UseInstance { ecnu } {##1} }
       \@@_vspace:N \l_@@_page_tmpl_bottom_skip
     \group_end:
   }
@@ -2359,9 +2368,9 @@
 % \end{arguments}
 %    \begin{macrocode}
 \cs_new:Npn \@@_declare_element:nn #1#2
-  { \DeclareInstance { ecnu } { #1 } { element } { #2 } }
+  { \DeclareInstance { ecnu } {#1} { element } {#2} }
 \cs_new:Npn \@@_declare_page:nn    #1#2
-  { \DeclareInstance { ecnu } { #1 } { page    } { #2 } }
+  { \DeclareInstance { ecnu } {#1} { page    } {#2} }
 %    \end{macrocode}
 % \end{macro}
 % 
@@ -2631,7 +2640,7 @@
 %    \end{macrocode}
 % \end{macro}
 %
-% \begin{macro}{\@@_center_box:nn,\@@_center_box:Vn}
+% \begin{macro}{\@@_center_box:nn}
 % 居中对齐的水平盒子。
 %    \begin{macrocode}
 \cs_new_protected:Npn \@@_center_box:nn #1#2
@@ -2639,11 +2648,10 @@
     \mode_leave_vertical:
     \hbox_to_wd:nn {#1} { \hfil #2 \hfil }
   }
-\cs_generate_variant:Nn \@@_center_box:nn { Vn }
 %    \end{macrocode}
 % \end{macro}
 %
-% \begin{macro}{\@@_right_box:nn,\@@_right_box:no}
+% \begin{macro}{\@@_right_box:nn}
 % 右对齐的水平盒子。
 %    \begin{macrocode}
 \cs_new_protected:Npn \@@_right_box:nn #1#2
@@ -2651,7 +2659,6 @@
     \mode_leave_vertical:
     \hbox_to_wd:nn {#1} { \hfil #2 }
   }
-\cs_generate_variant:Nn \@@_right_box:nn { no }
 %    \end{macrocode}
 % \end{macro}
 %
@@ -2679,19 +2686,18 @@
 %    \end{macrocode}
 % \end{macro}
 %
-% \begin{macro}{\@@_get_text_width:Nn,\@@_get_text_width:NV}
+% \begin{macro}{\@@_get_text_width:Nn}
 % 获取文本宽度，并存入 |dim| 型变量。
 % \begin{arguments}
 %   \item |dim| 型变量
 %   \item 内容
 % \end{arguments}
 %    \begin{macrocode}
-\cs_new:Npn \@@_get_text_width:Nn #1#2
+\cs_new_protected:Npn \@@_get_text_width:Nn #1#2
   {
     \hbox_set:Nn \l_@@_tmpa_box {#2}
     \dim_set:Nn #1 { \box_wd:N \l_@@_tmpa_box }
   }
-\cs_generate_variant:Nn \@@_get_text_width:Nn { NV }
 %    \end{macrocode}
 % \end{macro}
 %
@@ -2779,24 +2785,31 @@
 \cs_new_protected:Npn \@@_cover_ug_school_num:
   {
     \c_@@_university_code_zh_tl \c_@@_colon_tl
-    \underline{\c_@@_university_code_val_tl}
+    \underline { \c_@@_university_code_val_tl }
   }
 \cs_new_protected:Npn \@@_cover_pg_school_num:
   {
-    \@@_spread_box:no { 4 em } { \c_@@_university_code_zh_tl }
+    \@@_spread_box:no { 4 em }
+      { \c_@@_university_code_zh_tl }
     \c_@@_colon_tl
-    \uline{\@@_center_box:nn { 3 cm } { \c_@@_university_code_val_tl }}
+    \uline
+      {
+        \@@_center_box:nn { 3 cm } { \c_@@_university_code_val_tl }
+      }
   }
 \cs_new_protected:Npn \@@_cover_pg_school_num_en:
   {
     \@@_get_text_width:Nn \l_@@_tmpa_dim
       {
-        \zihao {5}
+        \zihao { 5 }
         \c_@@_university_code_en_tl \c_@@_colon_en_tl \c_space_token
       }
     \@@_fixed_width_box:nn { \l_@@_tmpa_dim }
       { \c_@@_university_code_en_tl \c_@@_colon_en_tl \c_space_token }
-    \uline{\@@_center_box:nn { 3 cm } { \c_@@_university_code_val_tl }}
+    \uline
+      {
+        \@@_center_box:nn { 3 cm } { \c_@@_university_code_val_tl }
+      }
   }
 %    \end{macrocode}
 % \end{macro}
@@ -2808,13 +2821,13 @@
   {
     \@@_spread_box:no { 4 em } { \c_@@_info_studentid_pg_zh_tl }
     \c_@@_colon_tl
-    \uline{ \@@_center_box:nn { 3 cm } { \l_@@_info_studentid_zh_tl } }
+    \uline { \@@_center_box:nn { 3 cm } { \l_@@_info_studentid_zh_tl } }
   }
 \cs_new_protected:Npn \@@_cover_pg_studentid_en:
   {
     \@@_get_text_width:Nn \l_@@_tmpa_dim
       {
-        \zihao {5} \c_@@_university_code_en_tl
+        \zihao { 5 } \c_@@_university_code_en_tl
         \c_@@_colon_en_tl \c_space_token
       }
     \@@_fixed_width_box:nn { \l_@@_tmpa_dim }
@@ -2829,7 +2842,8 @@
 %    \begin{macrocode}
 \cs_new_protected:Npn \@@_cover_pg_cic_index:
   {
-    \@@_spread_box:no { 4 em } { \c_@@_cic_index_tl } \c_@@_colon_tl
+    \@@_spread_box:no { 4 em } { \c_@@_cic_index_tl }
+    \c_@@_colon_tl
     \uline{ \@@_center_box:nn { 3 cm } { \l_@@_info_cic_index_tl } }
   }
 %    \end{macrocode}
@@ -2840,7 +2854,8 @@
 %    \begin{macrocode}
 \cs_new_protected:Npn \@@_cover_pg_secret_level:
   {
-    \@@_spread_box:no { 4 em } { \c_@@_secret_level_tl  } \c_@@_colon_tl
+    \@@_spread_box:no { 4 em } { \c_@@_secret_level_tl  }
+    \c_@@_colon_tl
     \uline{ \@@_center_box:nn { 3 cm } { \l_@@_info_secret_level_tl } }
   }
 %    \end{macrocode}
@@ -2922,7 +2937,7 @@
 % 还需要设置盒子的深度（基线到线或点的顶部的距离）。参考 \pkg{xeCJKfntef} 宏包
 % 对深度的设置，我们将每个盒子的深度设置为 \qty{0.2}{em}。
 %    \begin{macrocode}
-            \vbox_set_to_ht:Nnn \l_@@_tmpc_box { #2 }
+            \vbox_set_to_ht:Nnn \l_@@_tmpc_box {#2}
               { \tex_vfil:D \vbox_unpack:N \l_@@_tmpb_box }
             \box_set_dp:Nn \l_@@_tmpc_box { 0.2 em }
             \box_use:N \l_@@_tmpc_box
@@ -2943,7 +2958,7 @@
 \cs_new_protected:Npn \@@_cover_pg_title:
   {
     \@@_get_text_width:Nn \l_@@_tmpa_dim 
-      { \bfseries \zihao {1} \c_@@_thesis_title_tl \c_@@_colon_tl }
+      { \bfseries \zihao { 1 } \c_@@_thesis_title_tl \c_@@_colon_tl }
     \group_begin:
       \bfseries \c_@@_thesis_title_tl \c_@@_colon_tl
     \group_end:
@@ -2954,7 +2969,7 @@
   {
     \@@_get_text_width:Nn \l_@@_tmpa_dim 
       {
-        \bfseries \zihao {3} \c_@@_thesis_title_en_tl
+        \bfseries \zihao { 3 } \c_@@_thesis_title_en_tl
         \c_@@_colon_en_tl \c_space_token
       }
     \group_begin:
@@ -2972,7 +2987,7 @@
 %    \begin{macrocode}
 \cs_new_protected:Npn \@@_cover_ug_info:
   {
-    \begin{minipage} [ c ] { \textwidth }
+    \begin { minipage } [ c ] { \textwidth }
       \centering \zihao { 4 }
       \dim_set:Nn \l_@@_tmpb_dim { 6 cm }
       \dim_set:Nn \l_@@_tmpc_dim { 1 em }
@@ -2994,10 +3009,11 @@
           \tl_set:Ne \l_@@_tmpb_tl { \use_ii:nn ##1 }
           \@@_spread_box:Vo \l_@@_tmpc_dim { \l_@@_tmpa_tl }
           \c_@@_colon_tl
-          \underline { \@@_center_box:nn { \l_@@_tmpb_dim } { \l_@@_tmpb_tl } }
+          \underline
+            { \@@_center_box:nn { \l_@@_tmpb_dim } { \l_@@_tmpb_tl } }
           \skip_vertical:n { 0 ex }
         }
-    \end{minipage}
+    \end { minipage }
   }
 %    \end{macrocode}
 % \end{macro}
@@ -3007,7 +3023,7 @@
 %    \begin{macrocode}
 \cs_new_protected:Npn \@@_cover_pg_info_zh:
   {
-    \begin{minipage} [ c ] { \textwidth }
+    \begin { minipage } [ c ] { \textwidth }
       \centering \zihao { 4 }
       \dim_set:Nn \l_@@_tmpb_dim { 10 em }
       \dim_set:Nn \l_@@_tmpc_dim { 1 em }
@@ -3029,10 +3045,11 @@
           \tl_set:Ne \l_@@_tmpb_tl { \use_ii:nn ##1 }
           \@@_spread_box:Vo \l_@@_tmpc_dim { \l_@@_tmpa_tl }
           \c_@@_colon_tl
-          \uline{\@@_center_box:nn { \l_@@_tmpb_dim } { \l_@@_tmpb_tl }}
+          \uline
+            { \@@_center_box:nn { \l_@@_tmpb_dim } { \l_@@_tmpb_tl } }
           \skip_vertical:n { 0 ex }
         }
-    \end{minipage}
+    \end { minipage }
   }
 %    \end{macrocode}
 % \end{macro}
@@ -3042,7 +3059,7 @@
 %    \begin{macrocode}
 \cs_new_protected:Npn \@@_cover_pg_info_en:
   {
-    \begin{minipage} [ c ] { \textwidth }
+    \begin { minipage } [ c ] { \textwidth }
       \centering \zihao { -4 }
       \dim_set:Nn \l_@@_tmpb_dim { 10 em }
       \dim_set:Nn \l_@@_tmpc_dim { 1 em }
@@ -3053,7 +3070,10 @@
           \dim_set:Nn \l_@@_tmpb_dim
             { \dim_max:nn { \l_@@_tmpb_dim } { \l_@@_tmpa_dim } }
           \@@_get_text_width:Nn \l_@@_tmpa_dim
-            { \bfseries \zihao { -4 } \use_i:nn ##1 \c_@@_colon_en_tl \c_space_token }
+            {
+              \bfseries \zihao { -4 } \use_i:nn ##1
+              \c_@@_colon_en_tl \c_space_token
+            }
           \dim_set:Nn \l_@@_tmpc_dim
             { \dim_max:nn { \l_@@_tmpc_dim } { \l_@@_tmpa_dim } }
         }
@@ -3065,10 +3085,11 @@
           \mode_leave_vertical:
           \hbox_to_wd:nn { \l_@@_tmpc_dim }
             { \l_@@_tmpa_tl \c_@@_colon_en_tl \c_space_token \tex_hfil:D }
-          \uline{\@@_center_box:nn { \l_@@_tmpb_dim } { \l_@@_tmpb_tl }}
+          \uline
+            { \@@_center_box:nn { \l_@@_tmpb_dim } { \l_@@_tmpb_tl } }
           \skip_vertical:n { 0 ex }
         }
-    \end{minipage}
+    \end { minipage }
   }
 %    \end{macrocode}
 % \end{macro}
@@ -3237,7 +3258,7 @@
           {
             \c_@@_masters_en_tl \c_space_token \c_@@_degree_en_tl
             \c_space_token \c_@@_thesis_en_tl
-            \c_space_token (\c_@@_professional_en_tl)
+            \c_space_token ( \c_@@_professional_en_tl )
           }
           {
             \text_uppercase:n { \c_@@_masters_en_tl }
@@ -3254,22 +3275,22 @@
 %    \begin{macrocode}
 \cs_new_protected:Npn \@@_cover_ug_logo:
   { 
-    \begin{minipage} [ c ] { \textwidth }
+    \begin { minipage } [ c ] { \textwidth }
       \centering
       \tl_if_empty:NTF \l_@@_logo_resource_tl
-        { \resizebox {9.54 cm} {!} { \ecnulogoug } }
+        { \resizebox { 9.54 cm } { ! } { \ecnulogoug } }
         { \includegraphics { \l_@@_logo_resource_tl } }
-    \end{minipage}
+    \end { minipage }
   }
 \cs_new_protected:Npn \@@_cover_pg_logo:
   { 
-    \begin{minipage} [ c ] { \textwidth }
+    \begin { minipage } [ c ] { \textwidth }
       \@@_line_spread:N \c_@@_single_space_line_spread_fp
       \centering \zihao { 5 } 
       \tl_if_empty:NTF \l_@@_logo_resource_tl
-        { \resizebox {8cm} {!} { \ecnulogopg } }
+        { \resizebox { 8cm } { ! } { \ecnulogopg } }
         {
-          \includegraphics [width=8cm] { \l_@@_logo_resource_tl }
+          \includegraphics [ width=8cm ] { \l_@@_logo_resource_tl }
         }
       \skip_vertical:n { 0 em }
       \c_@@_university_name_en_tl \skip_vertical:n { 5 bp }
@@ -3279,15 +3300,15 @@
         \skip_vertical:n { 1.12 bp }
         \@@_cover_pg_logo_title_en:
       \group_end:
-    \end{minipage}
+    \end { minipage }
   }
 \cs_new_protected:Npn \@@_cover_pg_logo_en:
   { 
-    \begin{minipage} [ c ] { \textwidth }
+    \begin { minipage } [ c ] { \textwidth }
       \@@_line_spread:N \c_@@_single_space_line_spread_fp
       \centering \zihao { 5 } \bfseries
       \c_@@_university_name_en_tl
-    \end{minipage}
+    \end { minipage }
   }
 %    \end{macrocode}
 % \end{macro}
@@ -3470,7 +3491,8 @@
   {
     \tl_set:Nn \l_@@_tmpa_tl {#1}
     \tl_remove_all:Nn \l_@@_tmpa_tl { - }
-    \prop_put:Nne \l_@@_cover_info_label_ug_prop { zh / #1 }
+    \prop_put:Nne \l_@@_cover_info_label_ug_prop
+      { zh / #1 }
       { \exp_not:c { c_@@_info_ \l_@@_tmpa_tl _ug_zh_tl } }
   }
 %    \end{macrocode}
@@ -3484,7 +3506,8 @@
   {
     \clist_map_inline:nn { zh, en }
       {
-        \prop_put:Nne \l_@@_cover_info_label_pg_academic_prop { ##1 / #1 }
+        \prop_put:Nne \l_@@_cover_info_label_pg_academic_prop
+          { ##1 / #1 }
           { \exp_not:c { c_@@_info_ #1 _pg_ ##1 _tl } }
       }
   }
@@ -3501,7 +3524,8 @@
   {
     \clist_map_inline:nn { zh, en }
       {
-        \prop_put:Nne \l_@@_cover_info_label_pg_professional_prop { ##1 / #1 }
+        \prop_put:Nne \l_@@_cover_info_label_pg_professional_prop
+          { ##1 / #1 }
           { \exp_not:c { c_@@_info_ #1 _pg_professional_ ##1 _tl } }
       }
   }
@@ -3539,8 +3563,12 @@
 \cs_new_protected:Npn \@@_cover_field:nn #1#2
   {
     \tl_set:Ne \l_@@_tmpc_tl
-      { \bool_if:NTF \g_@@_is_bachelor_bool { zh } { \l_@@_env_lang_tl } / #2 }
-    \IfNoValueTF { #1 }
+      {
+        \bool_if:NTF \g_@@_is_bachelor_bool
+          { zh } { \l_@@_env_lang_tl }
+        / #2
+      }
+    \IfNoValueTF {#1}
       {
         \prop_get:cVNF 
           {
@@ -3549,10 +3577,10 @@
               { pg_ \tl_use:N \l_@@_degree_type_tl }
             _prop
           }
-          { \l_@@_tmpc_tl } \l_@@_tmpa_tl
-          { \@@_error:nn { unknown-cover-info-field } { #2 } }
+          \l_@@_tmpc_tl \l_@@_tmpa_tl
+          { \@@_error:nn { unknown-cover-info-field } {#2} }
       }
-      { \tl_set:Nn \l_@@_tmpa_tl { #1 } }
+      { \tl_set:Nn \l_@@_tmpa_tl {#1} }
     \prop_get:NVN \c_@@_cover_info_value_prop
       \l_@@_tmpc_tl \l_@@_tmpb_tl
     \seq_gput_right:Ne \g_@@_cover_info_seq
@@ -3564,15 +3592,15 @@
 % \begin{macro}{\innercover}
 % 自定义内封面命令。
 %    \begin{macrocode}
-\NewDocumentCommand \innercover { O{} +m }
+\NewDocumentCommand \innercover { O { } +m }
   {
     \group_begin:
       \seq_gclear:N \g_@@_cover_info_seq
       \@@_select_language:n { lang = zh, #1 }
       \NewDocumentCommand \field { o m }
-        { \@@_cover_field:nn { ##1 } { ##2 } }
+        { \@@_cover_field:nn {##1} {##2} }
       \NewDocumentCommand \addfield { m m }
-        { \seq_gput_right:Nn \g_@@_cover_info_seq { { ##1 } { ##2 } } }
+        { \seq_gput_right:Nn \g_@@_cover_info_seq { {##1} {##2} } }
       #2
       \bool_if:NTF \g_@@_is_bachelor_bool
         { \UseInstance { ecnu } { cover-ug } }
@@ -4010,11 +4038,13 @@
         \uline { \hbox_to_wd:nn { 1.5 em } { } } \c_@@_day_tl
       }
     \hfill
-    \@@_spread_box:no { 4 em } { \c_@@_author_sign_tl } \c_@@_colon_tl
+    \@@_spread_box:no { 4 em } { \c_@@_author_sign_tl }
+    \c_@@_colon_tl
     \uline { \hbox_to_wd:nn { \box_wd:N \l_@@_tmpb_box } { } } \par
     \@@_vspace:n { 8 bp }
     \hfill
-    \@@_spread_box:no { 4 em } { \c_@@_date_tl } \c_@@_colon_tl
+    \@@_spread_box:no { 4 em } { \c_@@_date_tl }
+    \c_@@_colon_tl
     \box_use:N \l_@@_tmpb_box
   }
 %    \end{macrocode}
@@ -4048,11 +4078,11 @@
 % \begin{macro}{\declarationpage}
 % 版权声明页生成命令。
 %    \begin{macrocode}
-\NewDocumentCommand \declarationpage { O{} }
+\NewDocumentCommand \declarationpage { O { } }
   {
     \group_begin:
       \keys_set_groups:nnnN { ecnu / customize } { declaration }
-        { #1 } \l_@@_tmpa_tl
+        {#1} \l_@@_tmpa_tl
       \tl_if_empty:NTF \l_@@_declaration_page_tl
         {
           \bool_if:NTF \g_@@_is_bachelor_bool
@@ -4062,8 +4092,14 @@
         {
           \cleardoublepage
           \bool_if:NTF \g_@@_is_bachelor_bool
-            { \@@_pdf_bookmark:nn { 0 } { \c_@@_bookmark_name_decl_ug_tl } }
-            { \@@_pdf_bookmark:nn { 0 } { \c_@@_bookmark_name_decl_pg_tl } }
+            {
+              \@@_pdf_bookmark:nn { 0 }
+                { \c_@@_bookmark_name_decl_ug_tl }
+            }
+            {
+              \@@_pdf_bookmark:nn { 0 }
+                { \c_@@_bookmark_name_decl_pg_tl }
+            }
           \includepdf [ pages=- ] { \l_@@_declaration_page_tl }
         }
     \group_end:
@@ -4074,11 +4110,11 @@
 % \begin{macro}{\aideclarationpage}
 % 使用人工智能工具声明页生成命令。
 %    \begin{macrocode}
-\NewDocumentCommand \aideclarationpage { O{} }
+\NewDocumentCommand \aideclarationpage { O { } }
   {
     \group_begin:
       \keys_set_groups:nnnN { ecnu / customize } { declaration }
-        { #1 } \l_@@_tmpa_tl
+        {#1} \l_@@_tmpa_tl
       \tl_if_empty:NTF \l_@@_declaration_page_tl
         {
           \bool_if:NF \g_@@_is_bachelor_bool
@@ -4086,8 +4122,11 @@
         }
         {
           \cleardoublepage
-          \bool_if:NTF \g_@@_is_bachelor_bool
-            { \@@_pdf_bookmark:nn { 0 } { \c_@@_bookmark_name_ai_decl_pg_tl } }
+          \bool_if:NF \g_@@_is_bachelor_bool
+            {
+              \@@_pdf_bookmark:nn { 0 }
+                { \c_@@_bookmark_name_ai_decl_pg_tl }
+            }
           \includepdf [ pages=- ] { \l_@@_declaration_page_tl }
         }
     \group_end:
@@ -4141,7 +4180,7 @@
 % 选择环境的局部语言。
 %    \begin{macrocode}
 \cs_new_protected:Npn \@@_select_language:n #1
-  { \keys_set_groups:nnn { ecnu / customize } { lang } { #1 } }
+  { \keys_set_groups:nnn { ecnu / customize } { lang } {#1} }
 %    \end{macrocode}
 % \end{macro}
 %
@@ -4159,14 +4198,14 @@
       \ctexset 
         { 
           chapter / numbering = false,
-          chapter / format    = { #1 }
+          chapter / format    = {#1}
         }
       \bool_if:NTF \l_@@_heading_in_toc_bool
-        { \tl_if_empty:nTF { #2 } { \chapter{#3} } { \chapter[#2]{#3} } }
+        { \tl_if_empty:nTF {#2} { \chapter {#3} } { \chapter [#2] {#3} } }
         {
           \@@_pdf_bookmark:nn { 0 } 
-            { \tl_if_empty:nTF { #2 } { #3 } { #2 } }
-          \chapter*{#3}
+            { \tl_if_empty:nTF {#2} {#3} {#2} }
+          \chapter* {#3}
         }
     \group_end:
   }
@@ -4184,12 +4223,12 @@
 %    \begin{macrocode}
 \cs_new_protected:Npn \@@_make_heading:n #1
   {
-    \keys_set_groups:nnn { ecnu / customize } { heading } { #1 }
+    \keys_set_groups:nnn { ecnu / customize } { heading } {#1}
     \@@_heading:nnn
       {
         \sffamily \bfseries \centering
         \bool_if:NTF \g_@@_is_bachelor_bool
-          { \zihao {-3} } { \zihao {3} }
+          { \zihao { -3 } } { \zihao { 3 } }
       }
       { } { \l_@@_heading_contents_tl }
   }
@@ -4201,7 +4240,7 @@
 %    \begin{macrocode}
 \cs_new_protected:Npn \@@_make_abs_heading:n #1
   {
-    \keys_set_groups:nnn { ecnu / customize } { heading } { #1 }
+    \keys_set_groups:nnn { ecnu / customize } { heading } {#1}
     \bool_if:NTF \g_@@_is_bachelor_bool
 %    \end{macrocode}
 % 
@@ -4220,7 +4259,7 @@
       {
         \tl_if_eq:NnTF \l_@@_env_lang_tl { zh }
           { \sffamily } { \rmfamily }
-        \bfseries \centering \zihao {-3}
+        \bfseries \centering \zihao { -3 }
       }
       \l_@@_tmpa_tl \l_@@_heading_contents_tl
   }
@@ -4257,14 +4296,15 @@
 %    \begin{macrocode}
 \NewDocumentCommand \tocchapterformat { }
   {
-    \addvspace{6pt} \contentsmargin{0pt}
+    \addvspace { 6pt }
+    \contentsmargin { 0pt }
     \bool_if:NTF \g_@@_is_bachelor_bool
       { \rmfamily \bfseries }
-      { \sffamily \zihao{ 4 } }
+      { \sffamily \zihao { 4 } }
   }
 \NewDocumentCommand \tocsectionformat {}
   {
-    \contentsmargin{0pt}
+    \contentsmargin { 0pt }
     \bool_if:NF \g_@@_is_bachelor_bool { \sffamily }
   }
 %    \end{macrocode}
@@ -4276,46 +4316,46 @@
 \NewDocumentCommand \tocchaptercontents { }
   {
     \thecontentslabel
-    \bool_if:NF \g_@@_is_bachelor_bool { \hspace*{2ex} }
+    \bool_if:NF \g_@@_is_bachelor_bool { \hspace* { 2ex } }
   }
 \NewDocumentCommand \tocsectioncontents { }
   {
     \thecontentslabel
     \bool_if:NTF \g_@@_is_bachelor_bool
-      { \tl_if_eq:NnT \g_@@_numbering_tl { arabic } { \hspace*{1ex} } }
-      { \hspace*{2ex} }
+      { \tl_if_eq:NnT \g_@@_numbering_tl { arabic } { \hspace* { 1ex } } }
+      { \hspace* { 2ex } }
   }
 \NewDocumentCommand \tocsubsectioncontents { }
   {
     \thecontentslabel
-    \tl_if_eq:NnT \g_@@_numbering_tl { arabic } { \hspace*{2ex} }
+    \tl_if_eq:NnT \g_@@_numbering_tl { arabic } { \hspace* { 2ex } }
   }
 %    \end{macrocode}
 % \end{macro}
 %
 % 调整目录各层级项目格式。
 %    \begin{macrocode}
-\titlecontents{chapter}[0em]
-              {\tocchapterformat}{\tocchaptercontents}{}
-              {\titlerule*[.25pc]{.}{\rmfamily\thecontentspage}}
-              [\addvspace{3pt}]
-\titlecontents{section}[1em]
-              {\tocsectionformat}{\tocsectioncontents}{}
-              {\titlerule*[.25pc]{.}{\rmfamily\thecontentspage}}
-              [\addvspace{3pt}]
-\titlecontents{subsection}[2em]
-              {\contentsmargin{0pt}}{\tocsubsectioncontents}{}
-              {\titlerule*[.25pc]{.}{\rmfamily\thecontentspage}}
+\titlecontents { chapter } [ 0em ]
+               { \tocchapterformat } { \tocchaptercontents } { }
+               { \titlerule* [ .25pc ] { . } { \rmfamily \thecontentspage } }
+               [ \addvspace { 3pt } ]
+\titlecontents { section } [ 1em ]
+               { \tocsectionformat} {\tocsectioncontents} { }
+               { \titlerule* [ .25pc ] { . } { \rmfamily \thecontentspage } }
+               [\addvspace { 3pt } ]
+\titlecontents { subsection } [ 2em ]
+               { \contentsmargin { 0pt } } {\tocsubsectioncontents } { }
+               { \titlerule* [ .25pc ] { . } { \rmfamily \thecontentspage } }
 %    \end{macrocode}
 %
 % 调整插图目录和随表目录的项目格式。
 %    \begin{macrocode}
-\titlecontents{figure}[0em]{\contentsmargin{0pt}}
-              {\figurename\thecontentslabel\hspace*{2ex}}{}
-              {\titlerule*[.25pc]{.}\thecontentspage}
-\titlecontents{table}[0em]{\contentsmargin{0pt}}
-              {\tablename\thecontentslabel\hspace*{2ex}}{}
-              {\titlerule*[.25pc]{.}\thecontentspage}
+\titlecontents { figure } [ 0em ] { \contentsmargin { 0pt } }
+               { \figurename \thecontentslabel \hspace* { 2ex } } { }
+               { \titlerule* [ .25pc ] { . } \thecontentspage }
+\titlecontents { table } [ 0em ] { \contentsmargin { 0pt } }
+               { \tablename \thecontentslabel \hspace* { 2ex } } { }
+               { \titlerule* [ .25pc ] { . } \thecontentspage }
 %    \end{macrocode}
 %
 % \begin{macro}{\@@_toc_page:Nn}
@@ -4341,8 +4381,8 @@
 %    \end{macrocode}
 % 
 %    \begin{macrocode}
-      \@@_pdf_bookmark:nn { 0 } { #1 }
-      \chapter* { #1 }
+      \@@_pdf_bookmark:nn { 0 } {#1}
+      \chapter* {#1}
       \bool_if:NTF \g_@@_is_bachelor_bool
         { \@@_line_spread:N \c_@@_single_space_line_spread_fp }
         { \@@_line_spread:n { 1.3 } }
@@ -4358,11 +4398,11 @@
 % 修改 \cs{tableofcontents}、\cs{listoffigures}、\cs{listoftables}。
 %    \begin{macrocode}
 \RenewDocumentCommand \tableofcontents { }
-  { \@@_toc_page:Nn \contentsname {toc} }
+  { \@@_toc_page:Nn \contentsname { toc } }
 \RenewDocumentCommand \listoffigures { }
-  { \@@_toc_page:Nn \listfigurename {lof} }
+  { \@@_toc_page:Nn \listfigurename { lof } }
 \RenewDocumentCommand \listoftables { }
-  { \@@_toc_page:Nn \listtablename {lot} }
+  { \@@_toc_page:Nn \listtablename { lot } }
 %    \end{macrocode}
 % \end{macro}
 %
@@ -4373,9 +4413,9 @@
 % 定义中外文摘要环境。
 %    \begin{macrocode}
 \RenewDocumentEnvironment { abstract } { O { } }
-  { \@@_abstract_begin:n { #1 } } { \@@_abstract_end: }
+  { \@@_abstract_begin:n {#1} } { \@@_abstract_end: }
 \NewDocumentEnvironment { abstractEN } { O { } }
-  { \@@_abstract_en_begin:n { #1 } } { \@@_abstract_en_end: }
+  { \@@_abstract_en_begin:n {#1} } { \@@_abstract_en_end: }
 %    \end{macrocode}
 % \end{environment}
 % \end{environment}
@@ -4447,8 +4487,7 @@
     \@@_keywords:nNnn
       {
         \bool_if:NTF \g_@@_is_bachelor_bool
-          { \rmfamily\bfseries }
-          { \zihao{4}\sffamily\bfseries }
+          { \rmfamily \bfseries } { \zihao { 4 } \sffamily \bfseries }
         \c_@@_name_keywords_zh_tl \c_@@_colon_tl
       }
       \l_@@_info_keywords_zh_clist { ， } { }
@@ -4459,10 +4498,10 @@
     \@@_keywords:nNnn
       {
         \bool_if:NTF \g_@@_is_bachelor_bool
-          { \rmfamily\bfseries } { \zihao{4}\bfseries }
+          { \rmfamily \bfseries } { \zihao { 4 } \bfseries }
         \c_@@_name_keywords_en_tl \c_@@_colon_en_tl \c_space_token
       }
-      \l_@@_info_keywords_en_clist { ,\c_space_token }
+      \l_@@_info_keywords_en_clist { , \c_space_token }
       { \bool_if:NF \g_@@_is_bachelor_bool { \itshape } }
     \cleardoublepage
   }
@@ -4492,7 +4531,7 @@
 % 定义附录环境。
 %    \begin{macrocode}
 \RenewDocumentEnvironment { appendix } { O { } }
-  { \@@_appendix_begin:n { #1 } }
+  { \@@_appendix_begin:n {#1} }
   { \@@_appendix_end: }
 %    \end{macrocode}
 % \end{environment}
@@ -4507,7 +4546,7 @@
   { 
     \cleardoublepage
     \@@_make_heading:n { title = \c_@@_name_appendix_tl, #1 }
-    \setcounter{section}{0}
+    \setcounter { section } { 0 }
     \bool_if:NT \g_@@_is_bachelor_bool { \zihao { 5 } }
   }
 %    \end{macrocode}
@@ -4527,8 +4566,8 @@
 % \begin{environment}{acknowledgement}
 % 致谢环境。
 %    \begin{macrocode}
-\NewDocumentEnvironment { acknowledgement } { O{ } }
-  { \@@_acknowledgement_begin:n { #1 } }
+\NewDocumentEnvironment { acknowledgement } { O { } }
+  { \@@_acknowledgement_begin:n {#1} }
   { \@@_acknowledgement_end: }
 %    \end{macrocode}
 % \end{environment}
@@ -4632,7 +4671,7 @@
 %
 % 参考文献间没有额外间距。
 %    \begin{macrocode}
-    \setlength{\bibitemsep}{0pt}
+    \setlength { \bibitemsep } { 0pt }
     \defbibheading { bibliography } [ \bibname ] 
       { \@@_make_heading:n { title = ##1 } }
   }
@@ -4642,7 +4681,7 @@
 % \begin{macro}{\@@_biblatex_allow_url_break}
 % \pkg{biblatex} 下允许 URL 在字母、数字和一些特殊符号处断行。
 %    \begin{macrocode}
-\cs_new:Npn \@@_biblatex_allow_url_break:
+\cs_new_protected:Npn \@@_biblatex_allow_url_break:
   {
     \int_set_eq:NN \c@biburlucpenalty  \c_one_int
     \int_set_eq:NN \c@biburlnumpenalty \c_one_int
@@ -4702,29 +4741,29 @@
           {
             \bool_if:NTF \g_@@_is_bachelor_bool
               {
-                \innercover{
-                  \field{author}
-                  \field{student-id}
-                  \field{department}
-                  \field{major}
-                  \field{supervisor}
-                  \field{academic-title}
+                \innercover {
+                  \field { author         }
+                  \field { student-id     }
+                  \field { department     }
+                  \field { major          }
+                  \field { supervisor     }
+                  \field { academic-title }
                 }
               }
               {
-                \innercover{
-                  \field{department}
-                  \field{major}
-                  \field{field}
-                  \field{author}
-                  \field{supervisor}
+                \innercover {
+                  \field { department }
+                  \field { major      }
+                  \field { field      }
+                  \field { author     }
+                  \field { supervisor }
                 }
-                \innercover[lang=en]{
-                  \field{department}
-                  \field{major}
-                  \field{field}
-                  \field{author}
-                  \field{supervisor}
+                \innercover [ lang=en ] {
+                  \field { department }
+                  \field { major      }
+                  \field { field      }
+                  \field { author     }
+                  \field { supervisor }
                 }
               }
           }
@@ -4759,7 +4798,7 @@
 % 前置部分开始命令。
 %    \begin{macrocode}
 \NewDocumentCommand \frontmatter { }
-  { \cleardoublepage\pagenumbering{Roman} }
+  { \cleardoublepage \pagenumbering{ Roman } }
 %    \end{macrocode}
 % \end{macro}
 %
@@ -4767,7 +4806,7 @@
 % 论文主体部分开始命令。
 %    \begin{macrocode}
 \NewDocumentCommand \mainmatter { }
-  { \cleardoublepage\pagenumbering{arabic} }
+  { \cleardoublepage \pagenumbering { arabic } }
 %    \end{macrocode}
 % \end{macro}
 %
@@ -4785,17 +4824,17 @@
 % 
 % 设置章节编号样式。在每一章开始时，节的计数器需要手动设置为 0。
 %    \begin{macrocode}
-    \setcounter{section}{0}
+    \setcounter { section } { 0 }
     \ctexset
       {
         secnumdepth             = 1,
         chapter / numbering     = false,
-        chapter / format        += \setcounter{section}{0},
-        section / name          = {,.},
-        section / number        = {\arabic{section}},
+        chapter / format        += \setcounter{ section } { 0 },
+        section / name          = { ,. },
+        section / number        = { \arabic { section } },
       }
     \bool_if:NF \g_@@_is_bachelor_bool
-      { \addtocontents{toc}{\protect\vspace{25bp}} }
+      { \addtocontents { toc } { \protect \vspace { 25bp } } }
   }
 %    \end{macrocode}
 % \end{macro}
@@ -4804,22 +4843,22 @@
 %    \begin{macrocode}
 \keys_set:nn { ecnu / info }
   {
-    clc             = {(分类号)},
-    secret-level    = {},
-    title           = {(中文标题)},
-    title-en        = {(English~Title)},
-    author          = {(作者姓名)},
-    author-en       = {(Author~Name)},
-    student-id      = {(学号)},
-    department      = {(学院)},
-    department-en   = {(Department)},
-    major           = {(专业)},
-    major-en        = {(Major)},
-    supervisor      = {(导师姓名)},
-    supervisor-en   = {(Supervisor)},
-    academic-title  = {(导师职称)},
-    keywords        = {关键词1, 关键词2, 关键词3},
-    keywords-en     = {keyword1, keyword2, keyword3}
+    clc             = { (分类号) },
+    secret-level    = { },
+    title           = { (中文标题) },
+    title-en        = { (English~Title) },
+    author          = { (作者姓名) },
+    author-en       = { (Author~Name) },
+    student-id      = { (学号) },
+    department      = { (学院) },
+    department-en   = { (Department) },
+    major           = { (专业) },
+    major-en        = { (Major) },
+    supervisor      = { (导师姓名) },
+    supervisor-en   = { (Supervisor) },
+    academic-title  = { (导师职称) },
+    keywords        = { 关键词1, 关键词2, 关键词3 },
+    keywords-en     = { keyword1, keyword2, keyword3 }
   }
 %    \end{macrocode}
 %
