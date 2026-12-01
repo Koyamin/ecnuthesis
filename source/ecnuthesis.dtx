@@ -645,31 +645,36 @@
 %
 % \begin{function}{\innercover}
 %   \begin{syntax}
+%     \TNi{innercover}\oarg{lang=<(zh)|en>}
 %     \TNi{innercover}\oarg{lang=<(zh)|en>}\marg{信息栏内容}
 %   \end{syntax}
-%   生成内封面。可设置可选参数，指定内封面的语言，默认值为 \opt{lang=zh}。其中，
-%   当 \opt{type=master} 或 \opt{type=doctor} 时 \opt{lang=en} 方为有效。
+%   生成论文内封面。
 %
-%   \cs{innercover} 命令的最后一个参数表示内封面的信息栏内容，
-%   由若干 \cs{field} 和 \cs{addfield} 命令组成，用来指定
-%   内封面信息栏中需要出现的各项信息以及这些信息的排列顺序。
-%   未列出的字段不会自动补入信息栏。
+%   第一个参数为可选参数，用于指定内封面的语言，默认为
+%   \opt{lang=zh}。仅当 \opt{type=master} 或
+%   \opt{type=doctor} 时，\opt{lang=en} 方为有效。
+%
+%   第二个参数用于指定内封面信息栏的内容，由若干
+%   \cs{field} 和 \cs{addfield} 命令组成，以控制信息栏中
+%   各项信息的内容及排列顺序。此参数可省略，省略时将根据
+%   论文类型、学位类型及内封面语言采用相应的默认信息栏配置。
 % \end{function}
 %
 % \begin{function}[added = 2026-10-06]{\field}
 %   \begin{syntax}
-%     \TNi{field}\oarg{自定义预设文字}\marg{信息字段名}
+%     \TNi{field}\oarg{字段标签}\marg{字段名}
 %   \end{syntax}
-%   该命令用于 \cs{innercover} 的 \meta{信息栏内容} 参数，
-%   其作用是在信息栏中插入一个已有的内封面信息字段。
-%   \meta{字段名} 所支持的字段受 \opt{type} 的值影响，详情
-%   见表 \ref{table:innercover-fields}，“-”表示不支持
-%   该字段。通过设置自定义预设文字参数，可以将该字段的预设文字
-%   修改为用户自定义的字段标签文字，字段值保持不变。
+%   在内封面信息栏中插入一个预定义的信息字段。该命令仅可在
+%   \cs{innercover} 命令的 \meta{信息栏内容} 参数中使用。
+%
+%   \meta{字段名} 用于指定待插入的信息字段，其可用取值取决于
+%   论文类型及学位类型，详见表 \ref{table:innercover-fields}。
+%   可选参数 \meta{字段标签} 用于覆盖该字段的默认标签，
+%   不影响字段值。若省略此参数，则使用该字段的默认标签。
 % \end{function}
 %
 % \begin{table}[htbp]
-%   \caption{内封面信息栏字段}
+%   \caption{内封面预定义信息字段及其中文默认标签}
 %   \label{table:innercover-fields}
 %   \centering \small
 %   \begin{tabular}{@{}cccc@{}}
@@ -689,12 +694,26 @@
 %
 % \begin{function}[added = 2026-10-06]{\addfield}
 %   \begin{syntax}
-%     \TNi{addfield}\marg{信息标签}\marg{信息值}
+%     \TNi{addfield}\marg{字段标签}\marg{字段值}
 %   \end{syntax}
-%   该命令用于 \cs{innercover} 的 \meta{信息栏内容} 参数，其作用是
-%   在信息栏中插入一项自定义信息。标签和值均由用户直接指定，
-%   不受已有字段名的限制。
+%   在内封面信息栏中插入一个自定义的信息字段。该命令仅可在
+%   \cs{innercover} 的 \meta{信息栏内容} 参数中使用。
+%   字段标签和字段值均由用户直接指定，不受预定义信息字段
+%   的限制。
 % \end{function}
+% 
+% 以下是一个在 \cs{innercover} 命令中使用 \cs{field} 和 \cs{addfield} 的例子。
+% \begin{latexcode}[moretexcs={\innercover,\field,\addfield}]
+%   \innercover{%
+%     \field{author}
+%     \field[所在学院]{department}
+%     \addfield{研究方向}{大语言模型}
+%     \field{supervisor}
+%   }
+% \end{latexcode}
+% 此时，生成的中文内封面的信息栏仅包含上述四个字段，并按指定顺序排列。
+% 其中，\opt{department} 字段的标签被修改为“所在学院”，
+% “班级”为自定义字段，其余字段的值均取自 \opt{info}。
 % 
 % \subsection{声明页}\label{subsubsection:declaration-page}
 % 
@@ -2900,7 +2919,12 @@
 %
 % \begin{macro}{\@@_pg_title_fixed_ht_box:nnn}
 % 博士、硕士学位论文封面中外文标题盒子（带下划线）。
-%
+% \begin{arguments}
+%   \item 标题容器排版宽度
+%   \item 标题容器每行标题盒子的固定高度
+%   \item 标题内容
+% \end{arguments}
+% 
 % 由于 \LaTeXe{} 没有提供一个对长文本进行自动换行后为每一行加上下划线且居中的实现，故
 % 此处尝试使用 \TeX{} 提供的 \cs{vsplit} 原语，通过手动换行来实现这一效果。
 %    \begin{macrocode}
@@ -3592,7 +3616,7 @@
 % \begin{macro}{\innercover}
 % 自定义内封面命令。
 %    \begin{macrocode}
-\NewDocumentCommand \innercover { O { } +m }
+\NewDocumentCommand \innercover { O { } +g }
   {
     \group_begin:
       \seq_gclear:N \g_@@_cover_info_seq
@@ -3601,7 +3625,21 @@
         { \@@_cover_field:nn {##1} {##2} }
       \NewDocumentCommand \addfield { m m }
         { \seq_gput_right:Nn \g_@@_cover_info_seq { {##1} {##2} } }
-      #2
+      \IfNoValueTF {#2}
+        {
+          \bool_if:NTF \g_@@_is_bachelor_bool
+            {
+              \clist_map_inline:nn
+                { author, student-id, department, major, supervisor, academic-title }
+                { \field {##1} }
+            }
+            {
+              \clist_map_inline:nn
+                { department, major, field, author, supervisor }
+                { \field {##1} }
+            }
+        }
+        {#2}
       \bool_if:NTF \g_@@_is_bachelor_bool
         { \UseInstance { ecnu } { cover-ug } }
         {
@@ -4739,33 +4777,9 @@
 %    \begin{macrocode}
         \bool_if:NT \g_@@_cover_page_bool
           {
-            \bool_if:NTF \g_@@_is_bachelor_bool
-              {
-                \innercover {
-                  \field { author         }
-                  \field { student-id     }
-                  \field { department     }
-                  \field { major          }
-                  \field { supervisor     }
-                  \field { academic-title }
-                }
-              }
-              {
-                \innercover {
-                  \field { department }
-                  \field { major      }
-                  \field { field      }
-                  \field { author     }
-                  \field { supervisor }
-                }
-                \innercover [ lang=en ] {
-                  \field { department }
-                  \field { major      }
-                  \field { field      }
-                  \field { author     }
-                  \field { supervisor }
-                }
-              }
+            \innercover
+            \bool_if:NF \g_@@_is_bachelor_bool
+              { \innercover [ lang=en ] }
           }
         \bool_if:NT \g_@@_declaration_page_bool
           { \declarationpage }
