@@ -521,30 +521,40 @@
 %   \end{optdesc}
 % \end{function}
 %
-% \begin{function}{style/font-cjk}
+% \begin{function}[updated=2026-12-04]{style/font-cjk}
 %   \begin{syntax}
-%     \CFGKEY{font-cjk} = (auto)|fandol|mac|windows
+%     \CFGKEY{font-cjk} = (auto)|mac|windows|ubuntu|fandol
 %   \end{syntax}
 %   设置论文的中文字体。具体的各配置选项及其所对应的中文字体
 %   见表 \ref{table:font-cjk}。默认选项为 \opt{auto}，
-%   此时会根据操作系统自动配置自动配置：Windows 系统默认使用 \opt{windows}，
-%   macOS 系统默认使用 \opt{mac}，Linux 系统默认使用 \opt{fandol}。
+%   此时会根据操作系统自动配置：Windows 系统默认使用 \opt{windows}，
+%   macOS 系统默认使用 \opt{mac}，Ubuntu 系统默认使用 \opt{ubuntu}，
+%   其他情况下则默认使用 \opt{fandol}。
 % \end{function}
 %
 % \begin{table}[ht]
-%   \caption{各中文字体配置选项所对应的中文字体}
-%   \label{table:font-cjk}
-%   \centering \small
-%   \begin{tabular}{ccccc}
-%   \toprule
+%   \begin{threeparttable}
+%     \caption{各中文字体配置选项所对应的中文字体}
+%     \label{table:font-cjk}
+%     \centering \small
+%     \begin{tabular}{ccccc}
+%     \toprule
 %           & \textbf{正文字体（宋体）} & \textbf{无衬线字体（黑体）} 
 %           & \textbf{等宽字体（仿宋）} & \textbf{楷体}       \\
-%   \midrule
-%   \opt{windows} & 中易宋体     & 中易黑体      & 中易仿宋     & 中易楷体     \\
-%   \opt{mac}     & 华文宋体-简   & 华文黑体-简    & 华文仿宋     & 华文楷体-简   \\
-%   \opt{fandol}  & Fandol宋体 & Fandol黑体  & Fandol仿宋 & Fandol楷体  \\
-%   \bottomrule
-%   \end{tabular}
+%     \midrule
+%     \opt{windows} & 中易宋体     & 中易黑体      & 中易仿宋     & 中易楷体     \\
+%     \opt{mac}     & 华文宋体-简   & 华文黑体-简    & 华文仿宋     & 华文楷体-简   \\
+%     \opt{ubuntu}  & Noto Serif CJK SC & Noto Sans CJK SC
+%                   & 朱雀仿宋 & 文鼎 PL 简中楷 \\
+%     \opt{fandol}\tnote{1} & Fandol 宋体 & Fandol 黑体 & Fandol 仿宋 & Fandol 楷体 \\
+%     \bottomrule
+%     \end{tabular}
+%     \begin{tablenotes}[flushleft]
+%       \footnotesize
+%       \item[1] Fandol 中文字体已于 2026 年 11 月 23 日被 CTAN 标记为
+%         \href{https://www.ctan.org/ctan-ann/id/awRPgHW7Hest3XHp@prptp}{obsolete（废弃）}。
+%     \end{tablenotes}
+%   \end{threeparttable}
 % \end{table}
 %
 % \begin{function}{style/font}
@@ -1395,7 +1405,7 @@
 \keys_define:nn { ecnu / style }
   {
     font-cjk  .choices:nn =
-      { auto, fandol, mac, windows }
+      { auto, mac, windows, ubuntu, fandol }
       {
         \tl_gset_eq:NN \g_@@_cjk_fontset_tl \l_keys_choice_tl
         \tl_if_eq:NnT \g_@@_cjk_fontset_tl { auto }
@@ -1404,8 +1414,12 @@
               { \tl_gset:Nn \g_@@_cjk_fontset_tl { windows } }
               {
                 \ctex_if_platform_macos:TF
-                  { \tl_gset:Nn \g_@@_cjk_fontset_tl { mac    } }
-                  { \tl_gset:Nn \g_@@_cjk_fontset_tl { fandol } }
+                  { \tl_gset:Nn \g_@@_cjk_fontset_tl { mac } }
+                  {
+                    \fontspec_font_if_exist:nTF { Noto~ Sans~ CJK~ SC }
+                      { \tl_gset:Nn \g_@@_cjk_fontset_tl { ubuntu } }
+                      { \tl_gset:Nn \g_@@_cjk_fontset_tl { fandol } }
+                  }
               }
           }
       },
@@ -1666,6 +1680,32 @@
     \@@_setCJKsansfont:n   { SimHei   }
     \@@_setCJKmonofont:n   { FangSong }
     \@@_set_cjk_font_kai:n { KaiTi    }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_load_cjk_font_ubuntu:}
+% Ubuntu 中文字体配置。宋体、黑体分别使用 Noto Serif CJK SC 和
+% Noto Sans CJK SC；仿宋使用朱雀仿宋；楷体使用文鼎 PL 简中楷。
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_load_cjk_font_ubuntu:
+  {
+    \@@_setCJKmainfont:nn { Noto~ Serif~ CJK~ SC }
+      {
+        UprightFont    = *,
+        BoldFont       = *~ Bold,
+        ItalicFont     = *,
+        BoldItalicFont = *~ Bold
+      }
+    \@@_setCJKsansfont:nn { Noto~ Sans~ CJK~ SC }
+      {
+        UprightFont    = *,
+        BoldFont       = *~ Bold,
+        ItalicFont     = *,
+        BoldItalicFont = *~ Bold
+      }
+    \@@_setCJKmonofont:n   { LXGWZhuqueFangsong-Regular.ttf }
+    \@@_set_cjk_font_kai:n { AR~ PL~ KaitiM~ GB }
   }
 %    \end{macrocode}
 % \end{macro}

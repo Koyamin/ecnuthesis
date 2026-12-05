@@ -35,6 +35,7 @@
   metalogo,
   booktabs,
   multirow,
+  threeparttable,
 }
 \geometry{
   left   = 1.85 in,
