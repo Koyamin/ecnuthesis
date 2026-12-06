@@ -1,0 +1,36 @@
+name: Build
+
+on:
+  push:
+    branches:
+      - dev
+  pull_request:
+    branches:
+      - dev
+  workflow_dispatch:
+    branches:
+      - dev
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Install TeX Live
+      uses: zauguin/install-texlive@v4
+      with:
+        package_file: .github/tl_packages
+
+    - name: Build
+      id: build
+      run: |
+        l3build ctan
+
+    - name: Upload Artifacts
+      uses: actions/upload-artifact@v6
+      with:
+        name: ecnuthesis-build
+        path: |
+          ecnuthesis.pdf
+          ecnuthesis-ctan.zip
+          build/distrib/tds/ecnuthesis.tds.zip
+        if-no-files-found: error
