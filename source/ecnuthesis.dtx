@@ -285,11 +285,9 @@
 %   \end{syntax}
 %   选择是否生成声明页。模板默认不自动生成声明页。
 %   若缺省则不生成声明页，反之则生成声明页。
-%   声明页默认由模板自动生成，也可以使用
-%   \opt{style/declaration-src} 选项，
-%   将指定的 PDF 文件作为声明页插入到文档中。
-% 
-%   若选择不生成声明页，则 \opt{style/declaration-src} 选项将失效。
+%   声明页默认由模板自动生成。
+%   用户也可以使用 \cs{declarationpage} 命令
+%   在正文区手动生成声明页。
 % \end{function}
 %
 %
@@ -598,16 +596,6 @@
 %   否则将使用指定路径所对应的图片文件作为内封面校徽图案插入。
 % \end{function}
 %
-% \begin{function}{style/declaration-src}
-%   \begin{syntax}
-%     \CFGKEY{declaration-src} = \marg{PDF 文件}
-%   \end{syntax}
-%   设置待插入的扫描版声明页 PDF 文件路径，可以是绝对路径或相对路径。
-%   若该值为空，则生成模板预定义的声明页；
-%   否则将使用指定路径所对应的 PDF 文件作为声明页插入。
-% \end{function}
-%
-%
 % \section{编写论文内容}
 %
 % 为符合论文的格式要求，\cls{ecnuthesis} 文档类提供了一系列命令与环境，
@@ -729,16 +717,21 @@
 % 
 % \begin{function}{\declarationpage}
 %   \begin{syntax}
-%     \TNi{declarationpage}
+%     \TNi{declarationpage}\oarg{声明页配置项}
 %   \end{syntax}
-%   生成版权声明页。
+%   生成版权声明页。可选参数支持 \opt{file} 选项，用于指定扫描版声明页
+%   PDF 文件的路径；若未指定，则生成模板预定义的声明页。
+%   使用 \opt{file} 时，须在导言区加载 \pkg{pdfpages} 宏包。
 % \end{function}
 % 
 % \begin{function}{\aideclarationpage}
 %   \begin{syntax}
-%     \TNi{aideclarationpage}
+%     \TNi{aideclarationpage}\oarg{声明页配置项}
 %   \end{syntax}
 %   生成使用人工智能工具声明页。目前仅支持在博士、硕士学位论文中使用。
+%   可选参数支持 \opt{file} 选项，用于指定扫描版声明页 PDF 文件的路径；
+%   若未指定，则生成模板预定义的声明页。
+%   使用 \opt{file} 时，须在导言区加载 \pkg{pdfpages} 宏包。
 % \end{function}
 %
 % \subsection{前置部分}\label{subsubsection:frontmatter}
@@ -854,14 +847,6 @@
 %   \item \pkg{biblatex} 宏包，用于参考文献的格式设置，并依赖 biber 程序。
 %   \item \pkg{hyperref} 宏包，用于提供交叉引用、超链接以及电子书签等功能。
 % \end{itemize}
-%
-% 此外，若指定不同的选项，模板可能会调用其他的宏包。具体而言：
-% \begin{itemize}
-%   \item 若 \cs{ecnusetup} 命令的 \opt{style/declaration-src} 选项指定了
-%   需要插入至论文的 PDF 声明页文件，则本模板还将调用 \pkg{pdfpages} 宏包。
-% \end{itemize}
-%
-%
 %
 % \end{documentation}
 %
@@ -4130,28 +4115,18 @@
 % 
 % \subsubsection{声明页生成命令}
 % 
-% \begin{macro}{style/declaration-src}
 % 定义声明页扫描件路径接口。
 %    \begin{macrocode}
 \tl_new:N \l_@@_declaration_page_tl
-\keys_define:nn { ecnu / style }
-  {
-    declaration-src   .tl_set:N = \l_@@_declaration_page_tl
-  }
 \keys_define:nn { ecnu / customize }
   {
     file      .tl_set:N           = \l_@@_declaration_page_tl ,
     file      .value_required:n   = { true } ,
     file      .groups:n           = { declaration },
   }
-\AtBeginDocument
-  {
-    \tl_if_empty:NF \l_@@_declaration_page_tl
-      { \RequirePackage { pdfpages } }
-  }
+\@@_msg_new:nn { require-pdfpages }
+  { Loading~ an~ external~ declaration~ PDF~ requires~ the~ pdfpages~ package. }
 %    \end{macrocode}
-% \end{macro}
-
 % 
 % \begin{macro}{\declarationpage}
 % 版权声明页生成命令。
@@ -4178,7 +4153,9 @@
               \@@_pdf_bookmark:nn { 0 }
                 { \c_@@_bookmark_name_decl_pg_tl }
             }
-          \includepdf [ pages=- ] { \l_@@_declaration_page_tl }
+          \cs_if_exist:NTF \includepdf
+            { \includepdf [ pages=- ] { \l_@@_declaration_page_tl } }
+            { \@@_error:n { require-pdfpages } }
         }
     \group_end:
   }
@@ -4205,7 +4182,9 @@
               \@@_pdf_bookmark:nn { 0 }
                 { \c_@@_bookmark_name_ai_decl_pg_tl }
             }
-          \includepdf [ pages=- ] { \l_@@_declaration_page_tl }
+          \cs_if_exist:NTF \includepdf
+            { \includepdf [ pages=- ] { \l_@@_declaration_page_tl } }
+            { \@@_error:n { require-pdfpages } }
         }
     \group_end:
   }

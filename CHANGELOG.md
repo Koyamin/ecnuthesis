@@ -10,16 +10,21 @@
 
 - 新增 `openany` 和 `openright` 文档类选项，以支持正文中每一章从奇数页（在右）开始
 - 增加对 LuaTeX 的支持
-- 博士、硕士学位论文支持“使用人工智能工具声明页”
+- 博士、硕士学位论文支持在正文区域以 `\aideclarationpage` 形式生成“使用人工智能工具声明页”
 - 内封面、声明页（包括版权声明页和使用人工智能工具声明页）增加 PDF 书签
-- `\ecnusetup` 命令的 `style/font-cjk` 配置项新增 `ubuntu` 选项。该选项中，正文字体（宋体）选用 Noto Serif CJK SC 字体，无衬线字体（黑体）选用 Noto Sans CJK SC 字体，等宽字体（仿宋）选用朱雀仿宋字体，楷体选用文鼎 PL 简中楷字体。
+- `\ecnusetup` 命令的 `style/font-cjk` 配置项新增 `ubuntu` 选项。该选项中，正文字体（宋体）选用 Noto Serif CJK SC 字体，无衬线字体（黑体）选用 Noto Sans CJK SC 字体，等宽字体（仿宋）选用朱雀仿宋字体，楷体选用文鼎 PL 简中楷字体
 
 ### Changed
 
 - 将 `\ecnusetup` 命令中的 `info/degree` 接口移至文档类选项
 - 将内封面与声明页的页面编号方式更改为使用大写字母
 - 生成内封面的 `\innercover` 命令支持自定义信息栏字段的顺序与标签文字
-- 当 `\ecnusetup` 命令当 `style/font-cjk` 配置项的值为 `auto` 时，若当前系统非 Windows 和 macOS 时，则检测当前操作系统是否存在 Noto Serif CJK SC，若存在则使用 `ubuntu` 选项对应字体，否则使用 `fandol` 选项对应字体。
+- 当 `\ecnusetup` 命令当 `style/font-cjk` 配置项的值为 `auto` 时，若当前系统非 Windows 和 macOS 时，则检测当前操作系统是否存在 Noto Serif CJK SC，若存在则使用 `ubuntu` 选项对应字体，否则使用 `fandol` 选项对应字体
+- 支持正文区域以 `\declarationpage` 形式手动生成版权声明页
+
+## Removed
+
+- 去除 `style/declaration-src` 接口。声明页引入外部 PDF 文件需在 `\declarationpage` 或 `\aideclarationpage` 的可选参数中进行配置，且需要手动在导言区引入 `pdfpages` 宏包
 
 ### Fixed
 
