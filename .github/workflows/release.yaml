@@ -30,4 +30,4 @@ jobs:
         files: |
           ecnuthesis.pdf
           ecnuthesis-ctan.zip
-          ecnuthesis.tds.zip
+          build/distrib/tds/ecnuthesis.tds.zip

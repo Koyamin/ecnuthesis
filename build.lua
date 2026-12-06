@@ -16,5 +16,3 @@ checksuppfiles = {"vi/ecnu-vi-*.pdf"}
 checkengines = {"xetex"}
 stdengine = "xetex"
 checkopts = "-interaction=batchmode"
-
-packtdszip = true
