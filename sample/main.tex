@@ -1,0 +1,426 @@
+% 本模板源代码托管在
+% https://github.com/Koyamin/ecnuthesis
+% 最新的 Release 版本将发布在该仓库.
+%
+\documentclass[type=master,degree=academic,declaration=false,cover=true,twoside,openright]{ecnuthesis}
+% 文档类选项
+%   学历层次
+%     可用选项:
+%       type = bachelor|master|doctor
+%     说明:
+%       bachelor  学士
+%       master    硕士
+%       doctor    博士
+%       (默认选项为 bachelor)
+%   <PG> 学位类型
+%     可用选项:
+%       degree = academic|professional
+%     说明:
+%       academic      学术学位
+%       professional  专业学位
+%       (默认选项为 academic)
+%   单双面模式
+%     可用选项:
+%       oneside|twoside
+%     说明:
+%       oneside   单面模式
+%       twoside   双面模式
+%       (默认选项为 oneside)
+%   模板自动生成内封面
+%     可用选项:
+%       cover = true|false
+%     说明:
+%       true      自动生成内封面
+%       false     不生成内封面
+%       (默认选项为 true)
+%   模板自动生成声明页
+%     可用选项:
+%       declaration = true|false
+%     说明:
+%       true      自动生成声明页
+%       false     不生成声明页
+%       (默认选项为 false)
+% 
+\ecnusetup{
+  % 以下的所有选项中,
+  % 标注 <UG> 表示本科生毕业论文专用 (type=bachelor);
+  % 标注 <PG> 表示博士、硕士学位论文专用 (type=master 或 type=doctor);
+  % 若未标注则表示该字段在本科生毕业论文和博士、硕士学位论文中均可使用.
+  % 
+  info = {
+    clc = {},
+    % <PG> 中图分类号
+    %
+    secret-level = {},
+    % <PG> 密级
+    %
+    title = {基于微信小程序的\\线下课程考勤系统的设计与实现},
+    % 中文标题
+    %
+    title-en = {Design and Implementation of Offline Course Attendance System Based on WeChat Mini Program},
+    % 英文标题
+    %
+    author = {张三},
+    % 作者姓名
+    %
+    author-en = {San Zhang},
+    % <PG> 作者英文姓名
+    %
+    student-id = {10000000000},
+    % 作者学号
+    %
+    department = {计算机科学与技术学院},
+    % 院系名称
+    %
+    department-en = {School of Software Engineering},
+    % <PG> 院系英文名称
+    %
+    major = {软件工程},
+    % 专业名称 (专业学位类别)
+    %
+    major-en = {Computer Science and Technology},
+    % <PG> 专业英文名称 (专业学位类别)
+    %
+    field = {计算机技术},
+    % <PG> 研究方向 (专业学位领域)
+    %
+    field-en = {Computer Technology},
+    % <PG> 研究方向 (专业学位领域) 英文
+    %
+    supervisor = {李四教授},
+    % 指导教师姓名
+    %
+    supervisor-en = {Prof. Si Li},
+    % <PG> 指导教师英文姓名
+    %
+    academic-title = {副教授},
+    % <UG> 指导教师职称
+    %
+    year = 2077,
+    % 论文完成年份
+    %
+    month = 3,
+    % 论文完成月份
+    %
+    graduation-year = 2077,
+    % <UG> 内封面毕业届别
+    % 说明:
+    %   若 graduation-year 字段为空，则内封面毕业届别为 year
+    %
+    keywords = {XML, XSL, 数据批处理, “双赢”},
+    % 中文关键词
+    % 请使用英文逗号 "," 以分隔
+    %
+    keywords-en = {XML, XSL, batch, Win-Win},
+    % 英文关键词
+    % 请使用英文逗号 "," 以分隔
+    %
+  },
+  style = {
+    numbering = arabic,
+    % 章节编号样式
+    % 可用选项:
+    %   numbering = arabic|chinese
+    % 说明:
+    %   arabic    使用数字进行编号 (即理科要求)
+    %   chinese   使用汉字进行编号 (即文科要求)
+    %   (默认选项为 arabic )
+    %
+    font = times,
+    % 西文字体选择
+    % 可用选项:
+    %   font = lm|times|xits
+    % 说明:
+    %   lm        使用 TeX 自带的 Latin Modern 字体
+    %   xits      使用 TeX 自带的 XITS 系列字体
+    %   times     使用 Times 风格的西文字体
+    %   (默认选项为 xits )
+    %
+    font-cjk = ubuntu,
+    % 中文字体选择
+    % 可用选项:
+    %   font-cjk = auto|ubuntu|windows|mac|fandol
+    % 说明:
+    %   fandol    使用 TeX 自带的 fandol 字体
+    %   windows   使用 Windows 系统内的字体 (中易)
+    %   mac       使用 MacOS 系统内的字体
+    %   auto      模板根据操作系统自动选择字体
+    %   (默认选项为 auto )
+    %
+    % footnote = libertinus,
+    % 脚注编号样式选择
+    % 可用选项:
+    %   footnote = plain|libertinus|xits
+    % 说明:
+    %   plain       纯数字
+    %   libertinus  使用 libertinus 字体作为编号数字，可支持 1 至 20 的数字编号
+    %   xits        使用 libertinus 字体作为编号数字，可支持 1 至 9 的数字编号
+    %   (默认选项为 plain )
+    %
+    % logo-src = {ecnu-vi-inner-cover-logo-ug.pdf},
+    % 封面插图数据源
+    %
+    bib-src = {./reference.bib},
+    % 参考文献数据源
+    % 由于 ecnuthesis 使用 biber + biblatex, 所以必须明确给出 .bib 后缀名
+    %
+  }
+}
+
+\usepackage{enumitem}
+\usepackage{mwe}
+
+\begin{document}
+
+% 可以使用 \innercover 命令自定义封面的信息栏字段
+
+% \innercover{
+%   \field[培养单位]{department}
+%   \field{major}
+%   \field{field}
+%   \addfield{研究方向}{大语言模型}
+%   \field{supervisor}
+%   \field{author}
+% }
+
+% \innercover[lang=en]{
+%   \field{department}
+%   \field{major}
+%   \field{field}
+%   \addfield{Research Direction}{Large Language Model}
+%   \field{supervisor}
+%   \field{author}
+% }
+
+\declarationpage
+\aideclarationpage
+
+\frontmatter
+
+\begin{abstract}
+  本文通过一个实际的对日软件外包案件的设计和实现，经历了整个
+  软件开发的过程，包括系统分析、概要设计、详细设计、编码、测试，
+  为某制药企业开发了一个 B2B 的电子商务系统。本系统主要是以
+  该制药企业为购买方，发布企业所需要的货物清单，以本系统为平台，
+  各个供应商进行竞标，由购买方选择购买供应商的货物并下订单发货。
+  由于购买方发布货物需要对大量数据进行操作，因此制作了数据
+  批处理程序，来实现大量数据的导入和导出。系统的在线部分运用了
+  XML 和 XSL 技术，体现了画面实现模版化的优势，使得更有效方便
+  的实现画面重载。该系统的开发过程中，本人主要负责制造在线部分的
+  登陆、Home、估价请求履历检索、取消订单一览、用户信息作成、通知
+  信息作成 6 个模块以及数据批处理部分的供应商 Master 导入程序。
+
+  使用该系统，制药企业可以在众多供应商中选择最价廉物美的原材料，
+  这样大大降低其成本，提高了企业利润。同时，供应商之间也有了
+  相互竞争，可以促进生产，达到“双赢”的效果。
+
+  本文最后说明了对日软件开发过程与当今我国软件开发过程的区别，并
+  对我国今后软件事业做了期望和展望。
+\end{abstract}
+
+\begin{abstractEN}[toc=false]
+  This paper concerns with design and achievement of a software
+  development pro-ject for Japanese company, experence the whole
+  process of software development including system analysis,
+  general design, detail design, coding, testing to develop a
+  B2B E-business system for some Medicine Manufacture Enterprise.
+  In this system, the Medicine Manufacture Enterprise as the buyers
+  publish products list.The suppliers use this system as plat to
+  bit products.Then the buyers select suppliers they need and
+  send order to buy products.This system also has some batches
+  to realize huge data importing and exporting.This system's
+  webs use XML and XSL technologies to realize reloading of
+  web templates. During the development of the system, my duty
+  is to develop six webs and one batch.
+
+  Using this system, Medicine Manufacture Enterprise can select
+  the best and the cheapest products in several suppliers to
+  descreat cost. At the same time, suppliers will bit each other
+  to inprove production and reach \emph{Win-Win}.
+  
+  At the end of this paper, also explain the deference between
+  Janpanese software development processing and Chinese, and
+  give the deep expectance.
+\end{abstractEN}
+
+\tableofcontents
+
+\listoffigures
+
+\listoftables
+
+\mainmatter
+
+\chapter{绪论}
+
+\section{背景}
+
+\subsection{浅谈中国软件}
+
+众所周知，信息产业是……
+
+\subsection{项目背景}
+
+如今，随着互联网的日益流行，……
+
+\subsection{关于 Microsoft Commerce Server 2002}
+
+\subsubsection{简介}
+
+\subsubsection{技术特点}
+
+Microsoft Commerce Server 2002 拥有以下技术特点\footnote{技术特点是指}……
+
+\paragraph{国际性站点支持}
+
+\paragraph{更强大的B2B}
+
+\subsection{关于Commerce Brains}
+
+\subsubsection{项目介绍}
+
+\newpage
+
+所谓 Commerce Brains，就是 B to B 专用的、以 web 为基础的应用程序包\cite{book:begin-c-sharp-xml}。
+Commerce Brains 是由业务组件和 Enterprise Manager 构成的，如图 \ref{fig:component-deployment} 
+组件分布图所示。
+
+\begin{figure}[htb]
+  \centering
+  \includegraphics[width=.5\textwidth]{example-image}
+  \caption{组件分布图}\label{fig:component-deployment}
+\end{figure}
+
+\subsubsection{产品特点}
+
+\subsection{相关工作}
+
+本文的相关工作有：HTML与XML网页程序设计基础\cite{book:html-and-xml-web}、
+ASP网络编程技术与实例\cite{book:ast-web-programming}等。
+
+\subsection{论文组织}
+
+
+
+\chapter{系统分析与设计}
+
+\section{需求分析}
+
+\begin{figure}[htb]
+  \centering
+  \includegraphics[width=.5\textwidth]{example-image}
+  \caption{组件分布图}
+\end{figure}
+
+\section{系统概要}
+
+\section{系统流程}
+
+
+
+\chapter{概要设计}
+
+\section{业务流程}
+
+\section{功能模块介绍}
+
+如图 \ref{fig:system-use-case} 系统用例图所示，系统的业务流程分为两部分，购买 WF 和 In 购买。
+
+\begin{figure}[htb]
+  \centering
+  \includegraphics[width=.5\textwidth]{example-image}
+  \bicaption{系统用例图}{System Use Case}\label{fig:system-use-case}
+\end{figure}
+
+
+
+\chapter{详细设计}
+
+\section{数据库的设计}
+
+\section{详细设计书}
+
+\section{界面设计}
+
+
+
+\chapter{系统实现}
+
+\section{界面}
+
+
+
+\chapter{关键算法与数据结构}
+
+
+
+\chapter{系统测试}
+
+\section{测试计划}
+
+\subsection{单元测试}
+
+
+单元测试主要是对画面显示的测试，主要测试点如表 \ref{table:unit-test-case} 所示。
+
+\begin{table}[htb]
+\centering
+\bicaption{单体测试表}{Unit Test Case}\label{table:unit-test-case}
+\begin{tabular}{|l|l|}
+  \hline
+  输入系 & \begin{tabular}[c]{@{}l@{}}输入正常值\\ （最小值\textless{}值\textless{}最大值）\end{tabular} \\ \hline
+      & \begin{tabular}[c]{@{}l@{}}输入系统异常值\\ （值=最小值-1，值=最大值+1）\end{tabular}  \\ \hline
+      & \begin{tabular}[c]{@{}l@{}}输入系统正常值（边际测试）\\ （值=最小值，值=最大值）\end{tabular} \\ \hline
+      & 未输入值 \\ \hline
+  显示系 & 标题（Title）显示                                                                     \\ \hline
+      & 说明文显示                                                                           \\ \hline
+      & 显示相应业务的左菜单  \\ \hline
+      & 显示Text项目（不换行） \\ \hline
+      & 按需要显示排序按钮 \\ \hline
+      & 添加附件参照  \\ \hline
+  操作系 & IE返回按钮按下后画面迁移                                                                   \\ \hline
+      & IE $\times$按钮按下后，系统终了                                                           \\ \hline
+      & 下一画面迁移按钮按下后的迁移                                                                  \\ \hline
+      & 上一画面迁移按钮按下后的迁移                                                                  \\ \hline
+\end{tabular}
+\end{table}
+
+\subsection{结合测试}
+
+\subsection{模拟测试}
+
+\subsection{随机测试}
+
+
+
+\chapter{测试用例与测试报告}
+
+
+
+\chapter{总结与展望}
+
+
+
+\backmatter
+
+\begin{acknowledgement}[title={后记}]
+  在华东师范大学软件学院学习的四年时间，给我留下了深刻的印象。
+  我得到了许多老师和同学们的帮助和支持，值此论文完成之际，
+  特向他们表示由衷的感谢。
+
+  我还要感谢我的论文指导老师……
+\end{acknowledgement}
+
+\printbibliography
+
+\begin{appendix}
+  \begin{enumerate}
+    \item 部分函数代码
+    
+    \begin{enumerate}[label=(\arabic*)]
+      \item LoadMessageFile函数（过程），用于读取信息XML文件，取得相应节点的内容，并通过引用参数返回值。
+    \end{enumerate}
+  \end{enumerate}
+\end{appendix}
+
+\end{document}

@@ -22,12 +22,29 @@ jobs:
       id: build
       run: |
         l3build ctan
+    - name: Prepare Artifacts
+      run: |
+        mkdir -p dist
+        cp ecnuthesis.pdf dist/
+        cp ecnuthesis-ctan.zip dist/
+        cp build/distrib/tds/ecnuthesis.tds.zip dist/
+    - name: Prepare Sample Archive
+      run: |
+        mkdir -p build/sample
+        cp -a sample/. build/sample/
+        cp -a build/distrib/tds/tex/latex/ecnuthesis/. build/sample/
+        cp ecnuthesis.pdf LICENSE build/sample/
+        (
+          cd build/sample
+          zip -r ../../dist/ecnuthesis-sample.zip .
+        )
     - name: Release
       uses: softprops/action-gh-release@v3
       with:
         body: ${{ github.event.head_commit.message }}
         draft: true
         files: |
-          ecnuthesis.pdf
-          ecnuthesis-ctan.zip
-          build/distrib/tds/ecnuthesis.tds.zip
+          dist/ecnuthesis.pdf
+          dist/ecnuthesis-ctan.zip
+          dist/ecnuthesis.tds.zip
+          dist/ecnuthesis-sample.zip
