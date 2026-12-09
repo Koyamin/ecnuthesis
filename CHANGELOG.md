@@ -6,6 +6,8 @@
 
 ## [Unreleased]
 
+## [1.2] - 2026-12-09
+
 ### Added
 
 - 新增 `openany` 和 `openright` 文档类选项，以支持正文中每一章从奇数页（在右）开始
@@ -138,6 +140,7 @@
 
 在 `style` 设置中增加了 `fontMath` 的设置接口，以便使用者更加方便地更换数学公式字体。
 
+[1.2]: https://github.com/Koyamin/ECNUThesis/releases/tag/v1.2
 [1.1]: https://github.com/Koyamin/ECNUThesis/releases/tag/v1.1
 [1.0]: https://github.com/Koyamin/ECNUThesis/releases/tag/v1.0
 [0.3]: https://github.com/Koyamin/ECNUThesis/releases/tag/v0.3
