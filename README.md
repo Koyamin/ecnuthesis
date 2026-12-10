@@ -1,7 +1,7 @@
 # ecnuthesis
 
 [![](https://img.shields.io/ctan/v/ecnuthesis.svg)](https://www.ctan.org/pkg/ecnuthesis)
-[![](https://img.shields.io/badge/Open%20In-Overleaf-brightgreen.svg)](https://www.overleaf.com/docs?snip_uri=https://github.com/Koyamin/ecnuthesis/releases/download/latest/ecnuthesis-sample.zip&engine=xelatex&main_document=main.tex)
+[![](https://img.shields.io/badge/Open%20In-Overleaf-brightgreen.svg)](https://www.overleaf.com/docs?snip_uri=https://github.com/Koyamin/ecnuthesis/releases/latest/download/ecnuthesis-sample.zip&engine=xelatex&main_document=main.tex)
 
 > Scroll down for the English version of `README.md`.
 
