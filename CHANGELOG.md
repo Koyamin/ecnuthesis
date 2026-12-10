@@ -24,7 +24,7 @@
 - 当 `\ecnusetup` 命令当 `style/font-cjk` 配置项的值为 `auto` 时，若当前系统非 Windows 和 macOS 时，则检测当前操作系统是否存在 Noto Serif CJK SC，若存在则使用 `ubuntu` 选项对应字体，否则使用 `fandol` 选项对应字体
 - 支持正文区域以 `\declarationpage` 形式手动生成版权声明页
 
-## Removed
+### Removed
 
 - 去除 `style/declaration-src` 接口。声明页引入外部 PDF 文件需在 `\declarationpage` 或 `\aideclarationpage` 的可选参数中进行配置，且需要手动在导言区引入 `pdfpages` 宏包
 
