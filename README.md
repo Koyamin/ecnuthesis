@@ -1,29 +1,33 @@
 # ecnuthesis
 
-[![](https://img.shields.io/ctan/v/ecnuthesis.svg)](https://www.ctan.org/pkg/ecnuthesis)
-[![](https://img.shields.io/badge/Open%20In-Overleaf-brightgreen.svg)](https://www.overleaf.com/docs?snip_uri=https://github.com/Koyamin/ecnuthesis/releases/latest/download/ecnuthesis-sample.zip&engine=xelatex&main_document=main.tex)
+[![GitHub Release](https://img.shields.io/github/v/release/Koyamin/ecnuthesis?logo=github)](https://github.com/Koyamin/ecnuthesis/releases/latest)
+[![CTAN](https://img.shields.io/ctan/v/ecnuthesis.svg)](https://www.ctan.org/pkg/ecnuthesis)
+[![Overleaf](https://img.shields.io/badge/Open%20In-Overleaf-brightgreen.svg?logo=overleaf)](https://www.overleaf.com/docs?snip_uri=https://github.com/Koyamin/ecnuthesis/releases/latest/download/ecnuthesis-sample.zip&engine=xelatex&main_document=main.tex)
 
 > Scroll down for the English version of `README.md`.
 
-ecnuthesis（East China Normal University LaTeX Thesis Template）是华东师范大学学位论文模板的 LaTeX 实现，旨在帮助华东师范大学的学生使用 LaTeX 成**博士、硕士学位论文**与**本科生毕业论文**的排版工作。
+ecnuthesis（East China Normal University LaTeX Thesis Template）是华东师范大学学位论文模板的 LaTeX 实现，旨在帮助华东师范大学的学生使用 LaTeX 完成**博士、硕士学位论文**与**本科生毕业论文**的排版工作。
 
 ## 使用 ecnuthesis
 
 ### 使用环境
 
-请安装最新的 TeX Live，并使用 XeLaTeX 进行编译。
+请安装最新的 TeX Live，并使用 XeLaTeX 或 LuaLaTeX 进行编译。
 
 ### 获取模板
 
-- GitHub 仓库的 [Release](https://github.com/Koyamin/ecnuthesis/releases) 中提供了开箱即用的模板，包括具体使用说明以及示例文档。具体而言，每一个 Release 包括以下内容：
-    - `ecnuthesis-sample.zip`：开箱即用的模板压缩包，解压后可直接使用
+- GitHub 仓库的 [Release](https://github.com/Koyamin/ecnuthesis/releases) 页中提供了开箱即用的模板，包括具体使用说明以及示例文档：
+    - `ecnuthesis-sample.zip`：开箱即用的模板示例包，解压后可直接使用
     - `ecnuthesis.pdf`：模板使用说明
     - `ecnuthesis.tds.zip`：安装用压缩包
-- 本模板提供了 [Overleaf 版本](https://www.overleaf.com/latex/templates/ecnuthesis-latex-thesis-template-for-east-china-normal-university/szppdtkvgvpk)，打开链接并登录后即可直接编辑。
+    - `ecnuthesis-ctan.zip`：用于提交至 CTAN 的发布压缩包，供分发与归档使用
+- 本模板通过 [CTAN](https://ctan.org/pkg/ecnuthesis) 分发，可在该页面下载发布包和使用说明。
+- 若希望在线撰写论文，可通过以下平台使用 GitHub 最新发布的示例包创建新项目。
+    - [Overleaf](https://www.overleaf.com/docs?snip_uri=https://github.com/Koyamin/ecnuthesis/releases/latest/download/ecnuthesis-sample.zip&engine=xelatex&main_document=main.tex)
 
-### 使用模板
+### 使用教程
 
-请参阅 [Release](https://github.com/Koyamin/ecnuthesis/releases) 中的 `ecnuthesis.pdf` 文件。
+请参阅 [Release](https://github.com/Koyamin/ecnuthesis/releases) 页的 [ecnuthesis.pdf](https://github.com/Koyamin/ecnuthesis/releases/latest/download/ecnuthesis.pdf)。
 
 ### 帮助
 
@@ -56,19 +60,22 @@ ecnuthesis (East China Normal University LaTeX Thesis Template) is a LaTeX thesi
 
 ### Environment
 
-Please install the latest TeX Live distribution and compile with XeLaTeX.
+Please install the latest TeX Live distribution and compile with XeLaTeX or LuaLaTeX.
 
 ### Obtaining ecnuthesis
 
-- The [Release](https://github.com/Koyamin/ecnuthesis/releases) page on GitHub provides ready-to-use templates, including detailed usage instructions and sample documents. Specifically, each Release includes the following:
-    - `ecnuthesis-sample.zip`: A ready-to-use template archive that can be used directly after extraction
-    - `ecnuthesis.pdf`: Template usage documentation
-    - `ecnuthesis.tds.zip`: Installation archive
-- This template also has an [Overleaf version](https://www.overleaf.com/latex/templates/ecnuthesis-latex-thesis-template-for-east-china-normal-university/szppdtkvgvpk). Open the link and log in to start editing directly.
+- The [Release](https://github.com/Koyamin/ecnuthesis/releases) page on GitHub provides ready-to-use templates, including detailed usage instructions and sample documents:
+    - `ecnuthesis-sample.zip`: A ready-to-use template archive that can be used directly after extraction.
+    - `ecnuthesis.pdf`: Template usage documentation.
+    - `ecnuthesis.tds.zip`: Installation archive.
+    - `ecnuthesis-ctan.zip`: Release archive prepared for submission to CTAN, intended for distribution and archiving.
+- This template is also distributed through [CTAN](https://ctan.org/pkg/ecnuthesis), where the release archive and documentation are available for download.
+- To write online, choose a platform below to create a new project from the sample archive in the latest GitHub release.
+    - [Overleaf](https://www.overleaf.com/docs?snip_uri=https://github.com/Koyamin/ecnuthesis/releases/latest/download/ecnuthesis-sample.zip&engine=xelatex&main_document=main.tex)    
 
-### Using ecnuthesis
+### Guide
 
-Please refer to the `ecnuthesis.pdf` file in the [Release](https://github.com/Koyamin/ecnuthesis/releases).
+Please refer to the [ecnuthesis.pdf](https://github.com/Koyamin/ecnuthesis/releases/latest/download/ecnuthesis.pdf) on the [Release](https://github.com/Koyamin/ecnuthesis/releases) page.
 
 ### Help
 
@@ -79,7 +86,7 @@ If you have any questions while using this template, please visit the [Discussio
 1. The development of this template **has not been authorized** by the relevant departments of East China Normal University, **nor has it been reviewed** by them. Any issues regarding **thesis format review** arising from the use of this template are not the responsibility of the template author.
 2. Using this template is deemed as having read and agreed to all terms of the LaTeX Project Public License (1.3c).
 3. Any individual or organization that modifies or extends this template to create a new specialized template must strictly comply with the LaTeX Project Public License (1.3c). Any disputes arising from violation of the license are not the responsibility of the template author.
-4. If the distribution you are using contains the East China University Logo, please note that the copyright of this logo belongs to East China Normal University. For specific rules regarding the use of the emblem of East China Normal University, please refer to [Provisional Regulations on the Management of the Visual Identity System of East China Normal University (ECNU VI)](https://gzc.ecnu.edu.cn/d8/5a/c10632a120922/page.htm).
+4. If the distribution you are using contains the East China Normal University Logo, please note that the copyright of this logo belongs to East China Normal University. For specific rules regarding the use of the emblem of East China Normal University, please refer to [Provisional Regulations on the Management of the Visual Identity System of East China Normal University (ECNU VI)](https://gzc.ecnu.edu.cn/d8/5a/c10632a120922/page.htm).
 
 ## Changelog
 
@@ -95,4 +102,4 @@ This project is licensed under [LaTeX Project Public License](http://www.latex-p
 
 ---
 
-Copyright (C) 2021&ndash;2026 by Koyamin <contact@koyamin.com>.
+Copyright (C) 2021--2026 by Koyamin &lt;contact@koyamin.com&gt;
