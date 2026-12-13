@@ -17,7 +17,7 @@ checkengines = {"xetex"}
 stdengine = "xetex"
 checkopts = "-interaction=batchmode"
 
-tagfiles = {"*.dtx", "*.ins"}
+tagfiles = {"*.dtx", "*.ins", "README.md", "testfiles/*.lvt"}
 
 function update_tag(file, content, tagname, tagdate)
   if not tagname then
