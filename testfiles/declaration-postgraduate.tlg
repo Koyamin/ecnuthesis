@@ -21,7 +21,7 @@ Completed box being shipped out [2]
 ...\kern 0.0
 ...\kern 18.0675
 ...\kern -1.00374
-...\special{pdf:dest (page.B) [@thispage /XYZ @xpos @ypos null]}
+...\special{pdf:dest (page.b) [@thispage /XYZ @xpos @ypos null]}
 ...\penalty 10000
 ...\glue 0.0 plus 1.0fil minus 1.0fil
 ..\glue 0.0 plus 1.0fil minus 1.0fil

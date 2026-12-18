@@ -32,7 +32,7 @@ Completed box being shipped out [2]
 ...\kern 0.0
 ...\kern 18.0675
 ...\kern -1.00374
-...\special{pdf:dest (page.B) [@thispage /XYZ @xpos @ypos null]}
+...\special{pdf:dest (page.b) [@thispage /XYZ @xpos @ypos null]}
 ...\penalty 10000
 ...\glue 0.0 plus 1.0fil minus 1.0fil
 ..\glue 0.0 plus 1.0fil minus 1.0fil
@@ -831,8 +831,7 @@ Completed box being shipped out [2]
 ......\kern -0.00005
 ......\kern 0.00005
 ......\hbox(0.0+0.0)x60.22499
-.....\kern -0.0002
-.....\kern 0.0002
+.....\kern 0.0
 .....\glue 7.63654 minus 6.0225
 .....\rule(0.0+0.0)x-7.63654
 .....\TU/FandolKai(0)/m/n/12.045 （例
@@ -967,8 +966,7 @@ Completed box being shipped out [2]
 ......\kern -0.00005
 ......\kern 0.00005
 ......\hbox(0.0+0.0)x60.22499
-.....\kern -0.0002
-.....\kern 0.0002
+.....\kern 0.0
 .....\glue 7.63654 minus 6.0225
 .....\rule(0.0+0.0)x-7.63654
 .....\TU/FandolKai(0)/m/n/12.045 （例
@@ -1591,7 +1589,7 @@ Completed box being shipped out [2]
 ....\glue(\parskip) 0.0 plus 1.0
 ....\glue(\parskip) 0.0
 ....\glue(\baselineskip) 10.2141
-....\hbox(9.38306+3.42328)x416.83289, glue set 220.73093fill
+....\hbox(9.38306+3.42328)x416.83289, glue set 248.20293fill
 .....\glue(\leftskip) 0.0 plus 1.0fil
 .....\glue 0.0 plus 1.0fill
 .....\hbox(9.38306+2.15604)x48.18
@@ -1621,16 +1619,15 @@ Completed box being shipped out [2]
 .....\rule(*+*)x0.0
 .....\penalty 10000
 .....\glue -0.24089
-.....\leaders 136.35875
+.....\leaders 108.88675
 ......\rule(-2.92328+3.42328)x*
 .....\glue -0.24089
-.....\kern -135.87697
-.....\hbox(0.0+0.0)x135.87697
+.....\kern -108.40497
+.....\hbox(0.0+0.0)x108.40497
 ......\kern -0.00005
 ......\kern 0.00005
-......\hbox(0.0+0.0)x135.87697
-.....\kern -0.0002
-.....\kern 0.0002
+......\hbox(0.0+0.0)x108.40497
+.....\kern 0.0
 .....\penalty 10000
 .....\glue(\parfillskip) 0.0
 .....\glue(\rightskip) 0.0
@@ -1641,7 +1638,7 @@ Completed box being shipped out [2]
 ....\glue(\parskip) 0.0 plus 1.0
 ....\glue(\parskip) 0.0
 ....\glue(\baselineskip) 9.17572
-....\hbox(9.32283+3.42328)x416.83289, glue set 220.73093fill
+....\hbox(9.32283+3.42328)x416.83289, glue set 248.20293fill
 .....\glue(\leftskip) 0.0 plus 1.0fil
 .....\hbox(0.0+0.0)x0.0
 .....\glue 0.0 plus 1.0fill
@@ -1661,7 +1658,7 @@ Completed box being shipped out [2]
 .....\kern -0.99649
 .....\kern 0.99649
 .....\glue 8.39537 minus 6.0225
-.....\hbox(9.29874+3.42328)x135.87697
+.....\hbox(9.29874+3.42328)x108.40497
 ......\rule(*+*)x0.0
 ......\penalty 10000
 ......\glue -0.24089
@@ -1673,7 +1670,7 @@ Completed box being shipped out [2]
 .......\kern -0.00005
 .......\kern 0.00005
 .......\hbox(0.0+0.0)x36.135
-......\glue 3.912 plus 1.956 minus 1.304
+......\kern 0.0
 ......\TU/FandolSong(0)/m/it/12.045 年
 ......\rule(*+*)x0.0
 ......\penalty 10000
@@ -1686,22 +1683,7 @@ Completed box being shipped out [2]
 .......\kern -0.00005
 .......\kern 0.00005
 .......\hbox(0.0+0.0)x18.06749
-......\glue -0.24089
-......\leaders 4.40845 plus 1.96333 minus 1.30888
-.......\rule(-2.92328+3.42328)x*
-......\glue -0.24089
-......\rule(*+*)x0.0
-......\penalty 10000
-......\glue -0.24089
-......\leaders 4.40845
-.......\rule(-2.92328+3.42328)x*
-......\glue -0.24089
-......\kern -3.92667
-......\hbox(0.0+0.0)x3.92667
-.......\kern -0.00005
-.......\kern 0.00005
-.......\glue 3.92667 plus 1.96333 minus 1.30888
-......\glue 3.92667 plus 1.96333 minus 1.30888
+......\kern 0.0
 ......\TU/FandolSong(0)/m/it/12.045 月
 ......\rule(*+*)x0.0
 ......\penalty 10000
@@ -1714,22 +1696,7 @@ Completed box being shipped out [2]
 .......\kern -0.00005
 .......\kern 0.00005
 .......\hbox(0.0+0.0)x18.06749
-......\glue -0.24089
-......\leaders 4.40845 plus 1.96333 minus 1.30888
-.......\rule(-2.92328+3.42328)x*
-......\glue -0.24089
-......\rule(*+*)x0.0
-......\penalty 10000
-......\glue -0.24089
-......\leaders 4.40845
-.......\rule(-2.92328+3.42328)x*
-......\glue -0.24089
-......\kern -3.92667
-......\hbox(0.0+0.0)x3.92667
-.......\kern -0.00005
-.......\kern 0.00005
-.......\glue 3.92667 plus 1.96333 minus 1.30888
-......\glue 3.92667 plus 1.96333 minus 1.30888
+......\kern 0.0
 ......\TU/FandolSong(0)/m/it/12.045 日
 ......\kern -0.00017
 ......\kern 0.00017

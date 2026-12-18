@@ -4968,7 +4968,7 @@
 % 当设置开启生成封面页或声明页时，模板会在文档前导部分插入前导页（包括封面页和声明页）。
 %    \begin{macrocode}
 \AddToHook { begindocument/end }
-  { \pagenumbering { Alph } }
+  { \pagenumbering { alph } }
 \bool_lazy_or:nnT
   { \g_@@_cover_page_bool } { \g_@@_declaration_page_bool }
   {
