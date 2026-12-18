@@ -713,6 +713,43 @@
 % 其中，\opt{department} 字段的标签被修改为“所在学院”，
 % “班级”为自定义字段，其余字段的值均取自 \opt{info}。
 % 
+% \subsection{答辩委员会成员名单页}\label{subsubsection:committee-page}
+%
+% \begin{function}[added = 2026-12-15]{\committeepage}
+%   \begin{syntax}
+%     \TNi{committeepage}\oarg{声明页配置项}\marg{成员名单}
+%   \end{syntax}
+%   生成博士、硕士学位论文答辩委员会成员名单页。
+%   当 \opt{type=bachelor} 时，模板发出警告并忽略此命令。
+%   成员名单参数可省略，此时生成空白名单页。
+% 
+%   可选参数支持 \opt{file} 选项，用于指定扫描版声明页
+%   PDF 文件的路径；若未指定，则生成模板预定义的声明页。
+%   使用 \opt{file} 时，须在导言区加载 \pkg{pdfpages} 宏包。
+% \end{function}
+% 
+% \begin{function}[added = 2026-12-15]{\committeepage,\committeemember}
+%   \begin{syntax}
+%     \TNi{committeemember}\marg{成员姓名}\marg{成员职称}\marg{成员单位}\marg{备注}
+%   \end{syntax}
+%   博士、硕士学位论文生成答辩委员会成员信息录入命令。
+% 
+%   每个 \cs{committeemember} 按输入顺序添加一行，依次填写姓名、职称、单位和备注。
+%   其中，备注可省略。该命令仅在 \cs{committeepage} 的参数内有效。
+%   成员不足五人时以空行补足五行，超过五人时保留全部成员。
+% 
+%   以下是一个在 \cs{committeepage} 命令中使用 \cs{committeemember} 的例子。
+% \begin{latexcode}[moretexcs={\committeepage,\committeemember}]
+%   \committeepage{
+%     \committeemember{张三}{教授}{清华大学}{主席}
+%     \committeemember{李四}{教授级\\高级工程师}{北京大学}
+%     \committeemember{诸葛孔明}{青年研究员}{复旦大学}
+%     \committeemember{王五}{副教授}{中国科学院\\自动化研究所}
+%   }
+% \end{latexcode}
+% 此时，生成的答辩委员会成员名单页包含四位成员，第五行为空。
+% \end{function}
+%
 % \subsection{声明页}\label{subsubsection:declaration-page}
 % 
 % \begin{function}{\declarationpage}
@@ -729,6 +766,7 @@
 %     \TNi{aideclarationpage}\oarg{声明页配置项}
 %   \end{syntax}
 %   生成使用人工智能工具声明页。目前仅支持在博士、硕士学位论文中使用。
+%   当 \opt{type=bachelor} 时，模板发出警告并忽略此命令。
 %   可选参数支持 \opt{file} 选项，用于指定扫描版声明页 PDF 文件的路径；
 %   若未指定，则生成模板预定义的声明页。
 %   使用 \opt{file} 时，须在导言区加载 \pkg{pdfpages} 宏包。
@@ -3676,10 +3714,11 @@
 %    \end{macrocode}
 % \end{macro}
 % 
-% \subsection{声明页}
+% \subsection{声明页和答辩委员会成员页}
 % 
 % 使用元素模板接口和页面模板接口实现本科生毕业论文和博士、硕士学位
-% 论文的各项声明页，包括版权声明页和使用人工智能工具声明页。
+% 论文的各项声明页，包括版权声明页和使用人工智能工具声明页，以及
+% 博士、硕士学位论文的答辩委员会成员页。
 % 
 % 为了更好地还原学校提供的 Word 模板中所定义的格式，需要精准地设置
 % 声明页中每个元素的字体大小及行距。然而，在 Word 中，若相邻两行的
@@ -4113,30 +4152,146 @@
 %    \end{macrocode}
 % \end{macro}
 % 
-% \subsubsection{声明页生成命令}
-% 
-% 定义声明页扫描件路径接口。
+% \subsubsection{博士、硕士学位论文的答辩委员会成员页}
+%    
+% \begin{macro}{\@@_committee_row:nnnn}
+% 排版答辩委员会成员名单表格中的某一成员行。
 %    \begin{macrocode}
-\tl_new:N \l_@@_declaration_page_tl
-\keys_define:nn { ecnu / customize }
+\seq_new:N \l_@@_committee_rows_seq
+\cs_new_protected:Npn \@@_committee_row:nnnn #1#2#3#4
   {
-    file      .tl_set:N           = \l_@@_declaration_page_tl ,
-    file      .value_required:n   = { true } ,
-    file      .groups:n           = { declaration },
+    \parbox [ c ] [ 1.5 cm ] { 0 pt } { }
+    \@@_fixed_width_center_box:nn { 2.5 cm } {#1} &
+    \@@_fixed_width_center_box:nn { 2.5 cm } {#2} &
+    \@@_fixed_width_center_box:nn { 5 cm   } {#3} &
+    \@@_fixed_width_center_box:nn { 3 cm   } {#4}
+    \\ \hline
   }
-\@@_msg_new:nn { require-pdfpages }
-  { Loading~ an~ external~ declaration~ PDF~ requires~ the~ pdfpages~ package. }
+%    \end{macrocode}
+% \end{macro}
+% 
+% 答辩委员会成员名单页的标题为四号字（$F=\qty{14}{bp}$），
+% 行盒高度为 $H=\qty{31.2}{bp}$。沿用公式
+% \ref{eq:adjacent-baseline-distance} 中的字体度量，标题行盒顶部至
+% 基线、基线至行盒底部的距离分别为
+% \[
+%   \begin{aligned}
+%     t &= \frac{H}{2}+\frac{23}{64}F
+%        = 15.6+\frac{23}{64}\times14 = \qty{20.63125}{bp},\\
+%     b &= \frac{H}{2}-\frac{23}{64}F
+%        = 15.6-\frac{23}{64}\times14 = \qty{10.56875}{bp}.
+%   \end{aligned}
+% \]
+% 标题行盒底部与表格上边框之间有一个行距为文档网格行距
+% $1.25$ 倍的空行，另有 \qty{6}{bp} 的段落间距。因此标题末行
+% 基线至表格上边框的距离为
+% \[
+%   D_{\mathrm{table}} = b + 15.6\times1.25 + 6
+%     = 10.56875 + 19.5 + 6 = \qty{36.06875}{bp}.
+% \]
+% 标题段落结束后，回退末行字盒的实际深度 \tn{prevdepth} 至基线，
+% 再用 \tn{nointerlineskip} 取消表格前的自动行间胶。此处定位的是
+% 表格上边框而非下一行文字的基线，故标题元素的 \opt{bottom-skip}
+% 直接取 $D_{\mathrm{table}}$，无需扣除下一行的行距。
+%    \begin{macrocode}
+\@@_declare_element:nn { committee-pg-title }
+  {
+    content =
+      {
+        \l_@@_info_author_zh_tl
+        \exp_args:NNV \prop_item:Nn \c_@@_thesis_type_prop
+          \g_@@_thesis_type_tl
+        \c_@@_committee_pg_thesis_tl
+        \c_@@_committee_pg_title_tl
+        \par \tex_kern:D -\prevdepth \nointerlineskip
+      },
+    format      = \@@_line_spread:n { 1 }
+                  \@@_fontsize:nn { 14 bp } { 31.2 bp } \bfseries,
+    bottom-skip = 36.06875 bp,
+    align       = center,
+  }
 %    \end{macrocode}
 % 
+% 实现答辩委员会成员名单表格元素。
+%    \begin{macrocode}
+\@@_declare_element:nn { committee-pg-table }
+  {
+    content =
+      {
+        \dim_set:Nn \tabcolsep { 0 pt }
+        \begin{tabular}{|c|c|c|c|}
+          \hline
+          \@@_committee_row:nnnn
+            { \bfseries { \c_@@_committee_pg_name_tl } }
+            { \bfseries { \c_@@_committee_pg_academictitle_tl } }
+            { \bfseries { \c_@@_committee_pg_affiliation_tl } }
+            { \bfseries { \c_@@_committee_pg_notes_tl } }
+          \seq_use:Nn \l_@@_committee_rows_seq { }
+        \end{tabular}
+      },
+    format = \@@_line_spread:n { 1 } \zihao { 4 },
+    align  = center,
+  }
+%    \end{macrocode}
+%
+% 标题上方有两个高度为 \qty{23.4}{bp} 的空行及 \qty{6}{bp} 的段前距，
+% 故版心顶部至标题首行基线的距离为
+% \[
+%   D = 3\times15.6+6+t = \qty{73.43125}{bp}.
+% \]
+% 页面模板在页首插入空盒，已计入 \tn{topskip} 和从空盒基线到标题
+% 首行基线的行距 $H$。因此页面的 \opt{top-skip} 应设置为
+% \[
+%   D-H-\texttt{\string\topskip}
+%   = \qty{42.23125}{bp}-\qty{12}{pt}.
+% \]
+%    \begin{macrocode}
+\@@_declare_page:nn { committee-pg }
+  {
+    element  = { committee-pg-title, committee-pg-table },
+    bookmark = \c_@@_committee_pg_title_tl,
+    top-skip = \dim_eval:n { 42.23125 bp - \topskip },
+  }
+%    \end{macrocode}
+% 
+% \subsubsection{声明页和答辩委员会成员页生成命令}
+% 
+% PDF 扫描件文件路径填写接口。
+%    \begin{macrocode}
+\tl_new:N \l_@@_pdf_file_path_tl
+\keys_define:nn { ecnu / customize }
+  {
+    file      .tl_set:N           = \l_@@_pdf_file_path_tl ,
+    file      .value_required:n   = { true } ,
+    file      .groups:n           = { pdf-file },
+  }
+\@@_msg_new:nn { require-pdfpages }
+  { Loading~ an~ external~ PDF~ requires~ the~ pdfpages~ package. }
+\@@_msg_new:nn { unavailable-for-bachelor }
+  { \token_to_str:N #1~ is~ unavailable~ for~ type=bachelor~ and~ will~ be~ ignored. }
+%    \end{macrocode}
+%    
+% \begin{macro}{\@@_include_pdf_file:}
+% 使用 \pkg{pdfpages} 的 \cs{includepdf} 宏插入 PDF 文件。
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_include_pdf_file:
+  {
+    \cs_if_exist:NTF \includepdf
+      { \includepdf [ pages=- ] { \l_@@_pdf_file_path_tl } }
+      { \@@_error:n { require-pdfpages } }
+  }
+%    \end{macrocode}
+% \end{macro}
+% 
 % \begin{macro}{\declarationpage}
-% 版权声明页生成命令。
+% “版权声明页”生成命令。
 %    \begin{macrocode}
 \NewDocumentCommand \declarationpage { O { } }
   {
     \group_begin:
-      \keys_set_groups:nnnN { ecnu / customize } { declaration }
+      \keys_set_groups:nnnN { ecnu / customize } { pdf-file }
         {#1} \l_@@_tmpa_tl
-      \tl_if_empty:NTF \l_@@_declaration_page_tl
+      \tl_if_empty:NTF \l_@@_pdf_file_path_tl
         {
           \bool_if:NTF \g_@@_is_bachelor_bool
             { \UseInstance { ecnu } { declaration-ug } }
@@ -4153,9 +4308,7 @@
               \@@_pdf_bookmark:nn { 0 }
                 { \c_@@_bookmark_name_decl_pg_tl }
             }
-          \cs_if_exist:NTF \includepdf
-            { \includepdf [ pages=- ] { \l_@@_declaration_page_tl } }
-            { \@@_error:n { require-pdfpages } }
+          \@@_include_pdf_file:
         }
     \group_end:
   }
@@ -4163,30 +4316,61 @@
 % \end{macro}
 % 
 % \begin{macro}{\aideclarationpage}
-% 使用人工智能工具声明页生成命令。
+% “使用人工智能工具声明页”生成命令。
 %    \begin{macrocode}
 \NewDocumentCommand \aideclarationpage { O { } }
   {
-    \group_begin:
-      \keys_set_groups:nnnN { ecnu / customize } { declaration }
-        {#1} \l_@@_tmpa_tl
-      \tl_if_empty:NTF \l_@@_declaration_page_tl
-        {
-          \bool_if:NF \g_@@_is_bachelor_bool
+    \bool_if:NTF \g_@@_is_bachelor_bool
+      { \@@_warning:nn { unavailable-for-bachelor } { \aideclarationpage } }
+      {
+        \group_begin:
+          \keys_set_groups:nnnN { ecnu / customize } { pdf-file }
+            {#1} \l_@@_tmpa_tl
+          \tl_if_empty:NTF \l_@@_pdf_file_path_tl
             { \UseInstance { ecnu } { ai-declaration-pg } }
-        }
-        {
-          \cleardoublepage
-          \bool_if:NF \g_@@_is_bachelor_bool
             {
+              \cleardoublepage
               \@@_pdf_bookmark:nn { 0 }
                 { \c_@@_bookmark_name_ai_decl_pg_tl }
+              \@@_include_pdf_file:
             }
-          \cs_if_exist:NTF \includepdf
-            { \includepdf [ pages=- ] { \l_@@_declaration_page_tl } }
-            { \@@_error:n { require-pdfpages } }
-        }
-    \group_end:
+        \group_end:
+      }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\committeepage,\committeemember}
+% 博士、硕士学位论文的“答辩委员会成员页”生成命令。
+%    \begin{macrocode}
+\NewDocumentCommand \committeepage { O { } +g }
+  {
+    \bool_if:NTF \g_@@_is_bachelor_bool
+      { \@@_warning:nn { unavailable-for-bachelor } { \committeepage } }
+      {
+        \group_begin:
+          \keys_set_groups:nnnN { ecnu / customize } { pdf-file }
+            {#1} \l_@@_tmpa_tl
+          \tl_if_empty:NTF \l_@@_pdf_file_path_tl
+            {
+              \seq_clear:N \l_@@_committee_rows_seq
+              \NewDocumentCommand \committeemember { m m m G { } }
+                {
+                  \seq_put_right:Nn \l_@@_committee_rows_seq
+                    { \@@_committee_row:nnnn {##1} {##2} {##3} {##4} }
+                }
+              \IfValueT {#2} {#2}
+              \int_step_inline:nn { 5 - \seq_count:N \l_@@_committee_rows_seq }
+                { \committeemember { } { } { } { } }
+              \UseInstance { ecnu } { committee-pg }
+            }
+            {
+              \cleardoublepage
+              \@@_pdf_bookmark:nn { 0 } { \c_@@_committee_pg_title_tl }
+              \@@_include_pdf_file:
+            }
+        \group_end:
+      }
   }
 %    \end{macrocode}
 % \end{macro}
@@ -5072,6 +5256,12 @@
   { 学位论文原创性声明和授权使用声明 }
 \tl_const:Nn \c_@@_bookmark_name_ai_decl_pg_tl
   { 使用人工智能工具声明 }
+\tl_const:Nn \c_@@_committee_pg_title_tl         { 答辩委员会成员名单 }
+\tl_const:Nn \c_@@_committee_pg_thesis_tl        { 学位论文 }
+\tl_const:Nn \c_@@_committee_pg_name_tl          { 姓名 }
+\tl_const:Nn \c_@@_committee_pg_academictitle_tl { 职称 }
+\tl_const:Nn \c_@@_committee_pg_affiliation_tl   { 单位 }
+\tl_const:Nn \c_@@_committee_pg_notes_tl         { 备注 }
 \prop_const_from_keyval:Nn \c_@@_thesis_type_prop
   {
     doctor    = 博士,
