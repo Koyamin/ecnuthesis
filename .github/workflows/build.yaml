@@ -1,15 +1,7 @@
 name: Build
 
 on:
-  push:
-    branches:
-      - dev
-  pull_request:
-    branches:
-      - dev
   workflow_dispatch:
-    branches:
-      - dev
 
 jobs:
   build:
