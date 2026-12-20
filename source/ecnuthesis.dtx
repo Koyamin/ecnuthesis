@@ -152,7 +152,7 @@
 %   \ecnusetup{
 %     info/title = {计算机器与智能},
 %     info/author = {艾伦·麦席森·图灵},
-%     style/font-cjk = fandol,
+%     style/font-cjk = yinshui,
 %   }
 %   \begin{document}
 %     \frontmatter
@@ -318,7 +318,7 @@
 %   emph={[2]type,oneside,style,info},
 %   emph={[3]font,font-cjk,title,title-en,author,department,major}]
 %   \ecnusetup{
-%     style = { font = times, font-cjk = fandol },
+%     style = { font = times, font-cjk = yinshui },
 %     info  = {
 %       title       = {计算机器与智能},
 %       title-en    = {Computing Machinery and Intelligence},
@@ -334,7 +334,7 @@
 %   emph={[3]font,font-cjk,title,title-en,author,department,major}]
 %   \ecnusetup{
 %     style/font      = times,
-%     style/font-cjk  = fandol,
+%     style/font-cjk  = yinshui,
 %     info/title      = {计算机器与智能},
 %     info/title-en   = {Computing Machinery and Intelligence},
 %     info/author     = {艾伦·麦席森·图灵},
@@ -521,13 +521,13 @@
 %
 % \begin{function}[updated=2026-12-04]{style/font-cjk}
 %   \begin{syntax}
-%     \CFGKEY{font-cjk} = (auto)|mac|windows|ubuntu|fandol
+%     \CFGKEY{font-cjk} = (auto)|mac|windows|ubuntu|yinshui|fandol
 %   \end{syntax}
 %   设置论文的中文字体。具体的各配置选项及其所对应的中文字体
 %   见表 \ref{table:font-cjk}。默认选项为 \opt{auto}，
 %   此时会根据操作系统自动配置：Windows 系统默认使用 \opt{windows}，
 %   macOS 系统默认使用 \opt{mac}，Ubuntu 系统默认使用 \opt{ubuntu}，
-%   其他情况下则默认使用 \opt{fandol}。
+%   其他情况下则默认使用 \opt{yinshui}。
 % \end{function}
 %
 % \begin{table}[ht]
@@ -544,13 +544,15 @@
 %     \opt{mac}     & 华文宋体-简   & 华文黑体-简    & 华文仿宋     & 华文楷体-简   \\
 %     \opt{ubuntu}  & Noto Serif CJK SC & Noto Sans CJK SC
 %                   & 朱雀仿宋 & 文鼎 PL 简中楷 \\
+%     \opt{yinshui} & 饮水宋体 & 饮水黑体 & 饮水朱雀仿宋 & 饮水文楷 \\
 %     \opt{fandol}\tnote{1} & Fandol 宋体 & Fandol 黑体 & Fandol 仿宋 & Fandol 楷体 \\
 %     \bottomrule
 %     \end{tabular}
 %     \begin{tablenotes}[flushleft]
 %       \footnotesize
 %       \item[1] Fandol 中文字体已于 2026 年 11 月 23 日被 CTAN 标记为
-%         \href{https://www.ctan.org/ctan-ann/id/awRPgHW7Hest3XHp@prptp}{obsolete（废弃）}。
+%         \href{https://www.ctan.org/ctan-ann/id/awRPgHW7Hest3XHp@prptp}{obsolete（废弃）}
+%         并不再由 \TeX{} Live 分发，若需使用该字体请自行安装 Fandol 字体。
 %     \end{tablenotes}
 %   \end{threeparttable}
 % \end{table}
@@ -1428,7 +1430,7 @@
 \keys_define:nn { ecnu / style }
   {
     font-cjk  .choices:nn =
-      { auto, mac, windows, ubuntu, fandol }
+      { auto, mac, windows, ubuntu, yinshui, fandol }
       {
         \tl_gset_eq:NN \g_@@_cjk_fontset_tl \l_keys_choice_tl
         \tl_if_eq:NnT \g_@@_cjk_fontset_tl { auto }
@@ -1441,7 +1443,7 @@
                   {
                     \fontspec_font_if_exist:nTF { Noto~ Sans~ CJK~ SC }
                       { \tl_gset:Nn \g_@@_cjk_fontset_tl { ubuntu } }
-                      { \tl_gset:Nn \g_@@_cjk_fontset_tl { fandol } }
+                      { \tl_gset:Nn \g_@@_cjk_fontset_tl { yinshui } }
                   }
               }
           }
@@ -1457,20 +1459,24 @@
 %   \@@_setsansfont:nn,
 %   \@@_setmonofont:nn,
 %   \@@_setmathfont:nn}
-% 用于设置西文字体的辅助函数。代码来源于 \pkg{fontspec} 和 \pkg{unicode-math}。
+% 在重定义字体命令前保存其副本，供模板和导言区末尾的用户配置调用。
 % \begin{arguments}
 %   \item 字体名
 %   \item 选项
 % \end{arguments}
 %    \begin{macrocode}
+\NewCommandCopy \@@_original_setmainfont: \setmainfont
+\NewCommandCopy \@@_original_setsansfont: \setsansfont
+\NewCommandCopy \@@_original_setmonofont: \setmonofont
+\NewCommandCopy \@@_original_setmathfont: \setmathfont
 \cs_new_protected:Npn \@@_setmainfont:nn #1#2
-  { \__fontspec_main_setmainfont:nn {#2} {#1} }
+  { \@@_original_setmainfont: {#1} [#2] }
 \cs_new_protected:Npn \@@_setsansfont:nn #1#2
-  { \__fontspec_main_setsansfont:nn {#2} {#1} }
+  { \@@_original_setsansfont: {#1} [#2] }
 \cs_new_protected:Npn \@@_setmonofont:nn #1#2
-  { \__fontspec_main_setmonofont:nn {#2} {#1} }
+  { \@@_original_setmonofont: {#1} [#2] }
 \cs_new_protected:Npn \@@_setmathfont:nn #1#2
-  { \__um_setmathfont:nn {#2} {#1} }
+  { \@@_original_setmathfont: {#1} [#2] }
 %    \end{macrocode}
 % \end{macro}
 %
@@ -1621,9 +1627,50 @@
   { \@@_setmathfont:nn { latinmodern-math.otf } { } }
 %    \end{macrocode}
 % \end{macro}
+% 
+% \begin{macro}{\@@_load_cjk_font_yinshui:}
+% 饮水字体。由于其安装在 TeX Live 发行版中，故使用文件名调用。
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_load_cjk_font_yinshui:
+  {
+    \@@_setCJKmainfont:nn { YinshuiSong }
+      {
+        Extension       = .ttf,
+        UprightFont     = *-Regular,
+        BoldFont        = *-Bold,
+        ItalicFont      = *-Regular,
+        BoldItalicFont  = *-Bold
+      }
+    \@@_setCJKsansfont:nn { YinshuiHei }
+      {
+        Extension       = .ttf,
+        UprightFont     = *-Regular,
+        BoldFont        = *-Bold,
+        ItalicFont      = *-Regular,
+        BoldItalicFont  = *-Bold
+      }
+    \@@_setCJKmonofont:nn { YinshuiZhuqueFang }
+      {
+        Extension       = .ttf,
+        UprightFont     = *-Regular,
+        BoldFont        = *-Regular,
+        ItalicFont      = *-Regular,
+        BoldItalicFont  = *-Regular
+      }
+    \@@_set_cjk_font_kai:nn { YinshuiWenKai }
+      {
+        Extension      = .ttf,
+        UprightFont    = *-Regular,
+        BoldFont       = *-Regular,
+        ItalicFont     = *-Regular,
+        BoldItalicFont = *-Regular
+      }
+  }
+%    \end{macrocode}
+% \end{macro}
 %
 % \begin{macro}{\@@_load_cjk_font_fandol:}
-% Fandol 字库中文字体。由于其安装在 TeX 发行版中，故使用文件名调用。
+% Fandol 字体。此处使用文件名调用。
 %    \begin{macrocode}
 \cs_new_protected:Npn \@@_load_cjk_font_fandol:
   {

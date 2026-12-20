@@ -16,13 +16,13 @@
 %% 
 \NeedsTeXFormat{LaTeX2e}
 \RequirePackage{expl3}
-\GetIdInfo $Id: ecnuthesis.dtx 0.4 2026-04-20 15:00:00Z Koyamin <contact@koyamin.com>$
+\GetIdInfo $Id: ecnuthesis.dtx 1.2 2026-12-09 15:00:00Z Koyamin <contact@koyamin.com>$
   {Documentation class for ecnuthesis}
 \ProvidesExplClass{ecnudoc}
   {\ExplFileDate}{\ExplFileVersion}{\ExplFileDescription}
 \LoadClass[a4paper,full]{l3doc}
 \RequirePackage{xparse}
-\RequirePackage[UTF8, heading, scheme=chinese]{ctex}
+\RequirePackage[UTF8, heading, scheme=chinese, fontset=none]{ctex}
 \RequirePackage{
   geometry,
   caption,
@@ -66,6 +66,23 @@
   BoldItalicFont = *tx,
   HyphenChar     = None
 ]{cmun}
+% Yinshui Song
+\setCJKmainfont{YinshuiSong-Regular.ttf}[
+  BoldFont   = YinshuiSong-Bold.ttf,
+  ItalicFont = gkai00mp.ttf
+]
+% Yinshui Hei
+\setCJKsansfont{YinshuiHei-Regular.ttf}[
+  BoldFont = YinshuiHei-Bold.ttf
+]
+% Yinshui Zhuque Fang
+\setCJKmonofont{YinshuiZhuqueFang-Regular.ttf}
+% AR PL KaitiM GB (文鼎 PL 简中楷)
+\setCJKfamilyfont{zhkai}{gkai00mp.ttf}
+\NewDocumentCommand \songti   { } { \CJKfamily { \CJKrmdefault } }
+\NewDocumentCommand \heiti    { } { \CJKfamily { \CJKsfdefault } }
+\NewDocumentCommand \fangsong { } { \CJKfamily { \CJKttdefault } }
+\NewDocumentCommand \kaishu   { } { \CJKfamily { zhkai         } }
 \ctexset {
   section = {
     name        = {第,节},
