@@ -1,0 +1,494 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+Completed box being shipped out [1]
+\vbox(722.98454+0.0)x434.90039
+.\hbox(0.0+0.0)x0.0
+..\kern -72.26999
+..\vbox(0.0+0.0)x0.0, glue set 72.26999fil
+...\kern -72.26999
+...\hbox(0.0+0.0)x0.0
+....\hbox(0.0+0.0)x0.0, glue set 72.26999fil, shifted 72.26999
+.....\kern -72.26999
+.....\special{pdf:put @resources << /ColorSpace @pgfcolorspaces >>}
+.....\glue 0.0 plus 1.0fil minus 1.0fil
+....\glue 0.0 plus 1.0fil minus 1.0fil
+...\glue 0.0 plus 1.0fil minus 1.0fil
+.\vbox(0.0+0.0)x0.0, glue set 29.87573fil
+..\kern 0.0
+..\kern -28.872
+..\kern -1.00374
+..\hbox(0.0+0.0)x0.0, glue set - 17.06377fil
+...\kern 0.0
+...\kern 18.0675
+...\kern -1.00374
+...\special{pdf:dest (page.a) [@thispage /XYZ @xpos @ypos null]}
+...\penalty 10000
+...\glue 0.0 plus 1.0fil minus 1.0fil
+..\glue 0.0 plus 1.0fil minus 1.0fil
+.\glue(\lineskip) 0.0
+.\vbox(722.98454+0.0)x434.90039
+..\glue -28.872
+..\vbox(751.85654+0.0)x416.83289, shifted 18.0675
+...\vbox(12.0+0.0)x416.83289, glue set 12.0fil
+....\glue 0.0 plus 1.0fil
+....\hbox(0.0+0.0)x416.83289
+.....\special{color push gray 0}
+.....\hbox(0.0+0.0)x416.83289
+.....\special{color pop}
+...\glue 16.872
+...\glue(\lineskip) 0.0
+...\vbox(700.50687+0.0)x416.83289, glue set 331.68614fil
+....\write-{}
+....\glue(\topskip) 12.0
+....\hbox(0.0+0.0)x0.0
+....\penalty 10000
+....\glue 30.3896
+....\glue 0.0
+....\special{pdf:dest (section*.1) [@thispage /XYZ @xpos @ypos null]}
+....\penalty 10000
+....\write5{\protect \BOOKMARK [0][-]{ecnu.bookmark.1.0}{\376\377\173\124\217\251\131\324\124\130\117\032\142\020\124\130\124\015\123\125}{}% 1}
+....\special{pdf:dest (ecnu.bookmark.1.0) [@thispage /XYZ @xpos @ypos null]}
+....\penalty 10000
+....\glue(\parskip) 0.0 plus 1.0
+....\glue(\parskip) 0.0
+....\glue(\baselineskip) 19.30211
+....\hbox(12.01488+1.32092)x416.83289, glue set 88.97028fil
+.....\glue(\leftskip) 0.0 plus 1.0fil
+.....\TU/YinshuiSong(0)/b/n/14.05249 张
+.....\glue 0.0 plus 0.8653
+.....\TU/YinshuiSong(0)/b/n/14.05249 三
+.....\glue 0.0 plus 0.8653
+.....\TU/YinshuiSong(0)/b/n/14.05249 硕
+.....\glue 0.0 plus 0.8653
+.....\TU/YinshuiSong(0)/b/n/14.05249 士
+.....\glue 0.0 plus 0.8653
+.....\TU/YinshuiSong(0)/b/n/14.05249 学
+.....\glue 0.0 plus 0.8653
+.....\TU/YinshuiSong(0)/b/n/14.05249 位
+.....\glue 0.0 plus 0.8653
+.....\TU/YinshuiSong(0)/b/n/14.05249 论
+.....\glue 0.0 plus 0.8653
+.....\TU/YinshuiSong(0)/b/n/14.05249 文
+.....\glue 0.0 plus 0.8653
+.....\TU/YinshuiSong(0)/b/n/14.05249 答
+.....\glue 0.0 plus 0.8653
+.....\TU/YinshuiSong(0)/b/n/14.05249 辩
+.....\glue 0.0 plus 0.8653
+.....\TU/YinshuiSong(0)/b/n/14.05249 委
+.....\glue 0.0 plus 0.8653
+.....\TU/YinshuiSong(0)/b/n/14.05249 员
+.....\glue 0.0 plus 0.8653
+.....\TU/YinshuiSong(0)/b/n/14.05249 会
+.....\glue 0.0 plus 0.8653
+.....\TU/YinshuiSong(0)/b/n/14.05249 成
+.....\glue 0.0 plus 0.8653
+.....\TU/YinshuiSong(0)/b/n/14.05249 员
+.....\glue 0.0 plus 0.8653
+.....\TU/YinshuiSong(0)/b/n/14.05249 名
+.....\glue 0.0 plus 0.8653
+.....\TU/YinshuiSong(0)/b/n/14.05249 单
+.....\kern -0.00017
+.....\kern 0.00017
+.....\penalty 10000
+.....\glue(\parfillskip) 0.0
+.....\glue(\rightskip) 0.0 plus 1.0fil
+....\kern -1.32092
+....\rule(0.0+0.0)x*
+....\penalty 10000
+....\glue 36.20401
+....\glue 0.0
+....\glue(\parskip) 0.0 plus 1.0
+....\glue(\parskip) 0.0
+....\hbox(132.4486+126.4261)x416.83289, glue set 23.47351fil
+.....\glue(\leftskip) 0.0 plus 1.0fil
+.....\hbox(132.4486+126.4261)x369.88586
+......\vbox(132.4486+126.4261)x369.88586
+.......\rule(0.4+0.0)x369.88586
+.......\hbox(24.35081+18.32831)x369.88586
+........\glue(\tabskip) 0.0
+........\hbox(24.35081+18.32831)x71.1319
+.........\rule(11.80403+5.05894)x0.0
+.........\glue -0.2
+.........\rule(*+*)x0.4
+.........\glue -0.2
+.........\glue 0.0
+.........\glue 0.0 plus 1.0fil
+.........\glue 0.00002
+.........\vbox(24.35081+18.32831)x0.0, glue set 21.33957fil
+..........\glue 0.0 plus 1.0fil minus 1.0fil
+..........\glue 0.0 plus 1.0fil minus 1.0fil
+.........\vbox(9.65105+3.62854)x71.13188
+..........\hbox(11.98677+1.29282)x71.13188, glue set 21.51346fil
+...........\glue(\leftskip) 0.0 plus 1.0fil
+...........\hbox(0.0+0.0)x0.0
+...........\TU/YinshuiSong(0)/b/n/14.05249 姓
+...........\glue 0.0 plus 0.8653
+...........\TU/YinshuiSong(0)/b/n/14.05249 名
+...........\kern -0.00017
+...........\kern 0.00017
+...........\penalty 10000
+...........\glue(\parfillskip) 0.0
+...........\glue(\rightskip) 0.0 plus 1.0fil
+.........\glue 0.0 plus 1.0fil
+.........\glue 0.0
+.........\glue -0.2
+.........\rule(*+*)x0.4
+.........\glue -0.2
+........\glue(\tabskip) 0.0
+........\hbox(24.35081+18.32831)x71.1319
+.........\glue 0.0
+.........\glue 0.0 plus 1.0fil
+.........\glue 0.00002
+.........\vbox(9.60187+3.57936)x71.13188
+..........\hbox(11.91652+1.26471)x71.13188, glue set 21.51346fil
+...........\glue(\leftskip) 0.0 plus 1.0fil
+...........\hbox(0.0+0.0)x0.0
+...........\TU/YinshuiSong(0)/b/n/14.05249 职
+...........\glue 0.0 plus 0.8653
+...........\TU/YinshuiSong(0)/b/n/14.05249 称
+...........\kern -0.00017
+...........\kern 0.00017
+...........\penalty 10000
+...........\glue(\parfillskip) 0.0
+...........\glue(\rightskip) 0.0 plus 1.0fil
+.........\glue 0.0 plus 1.0fil
+.........\glue 0.0
+.........\glue -0.2
+.........\rule(*+*)x0.4
+.........\glue -0.2
+........\glue(\tabskip) 0.0
+........\hbox(24.35081+18.32831)x142.2638
+.........\glue 0.0
+.........\glue 0.0 plus 1.0fil
+.........\glue 0.00002
+.........\vbox(9.60889+3.58638)x142.26378
+..........\hbox(11.94461+1.25066)x142.26378, glue set 57.0794fil
+...........\glue(\leftskip) 0.0 plus 1.0fil
+...........\hbox(0.0+0.0)x0.0
+...........\TU/YinshuiSong(0)/b/n/14.05249 单
+...........\glue 0.0 plus 0.8653
+...........\TU/YinshuiSong(0)/b/n/14.05249 位
+...........\kern -0.00017
+...........\kern 0.00017
+...........\penalty 10000
+...........\glue(\parfillskip) 0.0
+...........\glue(\rightskip) 0.0 plus 1.0fil
+.........\glue 0.0 plus 1.0fil
+.........\glue 0.0
+.........\glue -0.2
+.........\rule(*+*)x0.4
+.........\glue -0.2
+........\glue(\tabskip) 0.0
+........\hbox(24.35081+18.32831)x85.35828
+.........\glue 0.0
+.........\glue 0.0 plus 1.0fil
+.........\glue 0.00002
+.........\vbox(9.6159+3.59341)x85.35826
+..........\hbox(11.94461+1.26471)x85.35826, glue set 28.62665fil
+...........\glue(\leftskip) 0.0 plus 1.0fil
+...........\hbox(0.0+0.0)x0.0
+...........\TU/YinshuiSong(0)/b/n/14.05249 备
+...........\glue 0.0 plus 0.8653
+...........\TU/YinshuiSong(0)/b/n/14.05249 注
+...........\kern -0.00017
+...........\kern 0.00017
+...........\penalty 10000
+...........\glue(\parfillskip) 0.0
+...........\glue(\rightskip) 0.0 plus 1.0fil
+.........\glue 0.0 plus 1.0fil
+.........\glue 0.0
+.........\glue -0.2
+.........\rule(*+*)x0.4
+.........\glue -0.2
+........\glue(\tabskip) 0.0
+.......\rule(0.4+0.0)x369.88586
+.......\hbox(24.35081+18.32831)x369.88586
+........\glue(\tabskip) 0.0
+........\hbox(24.35081+18.32831)x71.1319, glue set 35.56595fil
+.........\rule(11.80403+5.05894)x0.0
+.........\glue -0.2
+.........\rule(*+*)x0.4
+.........\glue -0.2
+.........\glue 0.0
+.........\glue 0.0 plus 1.0fil
+.........\glue 0.00002
+.........\vbox(24.35081+18.32831)x0.0, glue set 21.33957fil
+..........\glue 0.0 plus 1.0fil minus 1.0fil
+..........\glue 0.0 plus 1.0fil minus 1.0fil
+.........\vbox(3.01125+-3.01125)x0.0
+.........\glue 0.0 plus 1.0fil
+.........\glue 0.0
+.........\glue -0.2
+.........\rule(*+*)x0.4
+.........\glue -0.2
+........\glue(\tabskip) 0.0
+........\hbox(24.35081+18.32831)x71.1319, glue set 35.56595fil
+.........\glue 0.0
+.........\glue 0.0 plus 1.0fil
+.........\glue 0.00002
+.........\vbox(3.01125+-3.01125)x0.0
+.........\glue 0.0 plus 1.0fil
+.........\glue 0.0
+.........\glue -0.2
+.........\rule(*+*)x0.4
+.........\glue -0.2
+........\glue(\tabskip) 0.0
+........\hbox(24.35081+18.32831)x142.2638, glue set 71.1319fil
+.........\glue 0.0
+.........\glue 0.0 plus 1.0fil
+.........\glue 0.00002
+.........\vbox(3.01125+-3.01125)x0.0
+.........\glue 0.0 plus 1.0fil
+.........\glue 0.0
+.........\glue -0.2
+.........\rule(*+*)x0.4
+.........\glue -0.2
+........\glue(\tabskip) 0.0
+........\hbox(24.35081+18.32831)x85.35828, glue set 42.67914fil
+.........\glue 0.0
+.........\glue 0.0 plus 1.0fil
+.........\glue 0.00002
+.........\vbox(3.01125+-3.01125)x0.0
+.........\glue 0.0 plus 1.0fil
+.........\glue 0.0
+.........\glue -0.2
+.........\rule(*+*)x0.4
+.........\glue -0.2
+........\glue(\tabskip) 0.0
+.......\rule(0.4+0.0)x369.88586
+.......\hbox(24.35081+18.32831)x369.88586
+........\glue(\tabskip) 0.0
+........\hbox(24.35081+18.32831)x71.1319, glue set 35.56595fil
+.........\rule(11.80403+5.05894)x0.0
+.........\glue -0.2
+.........\rule(*+*)x0.4
+.........\glue -0.2
+.........\glue 0.0
+.........\glue 0.0 plus 1.0fil
+.........\glue 0.00002
+.........\vbox(24.35081+18.32831)x0.0, glue set 21.33957fil
+..........\glue 0.0 plus 1.0fil minus 1.0fil
+..........\glue 0.0 plus 1.0fil minus 1.0fil
+.........\vbox(3.01125+-3.01125)x0.0
+.........\glue 0.0 plus 1.0fil
+.........\glue 0.0
+.........\glue -0.2
+.........\rule(*+*)x0.4
+.........\glue -0.2
+........\glue(\tabskip) 0.0
+........\hbox(24.35081+18.32831)x71.1319, glue set 35.56595fil
+.........\glue 0.0
+.........\glue 0.0 plus 1.0fil
+.........\glue 0.00002
+.........\vbox(3.01125+-3.01125)x0.0
+.........\glue 0.0 plus 1.0fil
+.........\glue 0.0
+.........\glue -0.2
+.........\rule(*+*)x0.4
+.........\glue -0.2
+........\glue(\tabskip) 0.0
+........\hbox(24.35081+18.32831)x142.2638, glue set 71.1319fil
+.........\glue 0.0
+.........\glue 0.0 plus 1.0fil
+.........\glue 0.00002
+.........\vbox(3.01125+-3.01125)x0.0
+.........\glue 0.0 plus 1.0fil
+.........\glue 0.0
+.........\glue -0.2
+.........\rule(*+*)x0.4
+.........\glue -0.2
+........\glue(\tabskip) 0.0
+........\hbox(24.35081+18.32831)x85.35828, glue set 42.67914fil
+.........\glue 0.0
+.........\glue 0.0 plus 1.0fil
+.........\glue 0.00002
+.........\vbox(3.01125+-3.01125)x0.0
+.........\glue 0.0 plus 1.0fil
+.........\glue 0.0
+.........\glue -0.2
+.........\rule(*+*)x0.4
+.........\glue -0.2
+........\glue(\tabskip) 0.0
+.......\rule(0.4+0.0)x369.88586
+.......\hbox(24.35081+18.32831)x369.88586
+........\glue(\tabskip) 0.0
+........\hbox(24.35081+18.32831)x71.1319, glue set 35.56595fil
+.........\rule(11.80403+5.05894)x0.0
+.........\glue -0.2
+.........\rule(*+*)x0.4
+.........\glue -0.2
+.........\glue 0.0
+.........\glue 0.0 plus 1.0fil
+.........\glue 0.00002
+.........\vbox(24.35081+18.32831)x0.0, glue set 21.33957fil
+..........\glue 0.0 plus 1.0fil minus 1.0fil
+..........\glue 0.0 plus 1.0fil minus 1.0fil
+.........\vbox(3.01125+-3.01125)x0.0
+.........\glue 0.0 plus 1.0fil
+.........\glue 0.0
+.........\glue -0.2
+.........\rule(*+*)x0.4
+.........\glue -0.2
+........\glue(\tabskip) 0.0
+........\hbox(24.35081+18.32831)x71.1319, glue set 35.56595fil
+.........\glue 0.0
+.........\glue 0.0 plus 1.0fil
+.........\glue 0.00002
+.........\vbox(3.01125+-3.01125)x0.0
+.........\glue 0.0 plus 1.0fil
+.........\glue 0.0
+.........\glue -0.2
+.........\rule(*+*)x0.4
+.........\glue -0.2
+........\glue(\tabskip) 0.0
+........\hbox(24.35081+18.32831)x142.2638, glue set 71.1319fil
+.........\glue 0.0
+.........\glue 0.0 plus 1.0fil
+.........\glue 0.00002
+.........\vbox(3.01125+-3.01125)x0.0
+.........\glue 0.0 plus 1.0fil
+.........\glue 0.0
+.........\glue -0.2
+.........\rule(*+*)x0.4
+.........\glue -0.2
+........\glue(\tabskip) 0.0
+........\hbox(24.35081+18.32831)x85.35828, glue set 42.67914fil
+.........\glue 0.0
+.........\glue 0.0 plus 1.0fil
+.........\glue 0.00002
+.........\vbox(3.01125+-3.01125)x0.0
+.........\glue 0.0 plus 1.0fil
+.........\glue 0.0
+.........\glue -0.2
+.........\rule(*+*)x0.4
+.........\glue -0.2
+........\glue(\tabskip) 0.0
+.......\rule(0.4+0.0)x369.88586
+.......\hbox(24.35081+18.32831)x369.88586
+........\glue(\tabskip) 0.0
+........\hbox(24.35081+18.32831)x71.1319, glue set 35.56595fil
+.........\rule(11.80403+5.05894)x0.0
+.........\glue -0.2
+.........\rule(*+*)x0.4
+.........\glue -0.2
+.........\glue 0.0
+.........\glue 0.0 plus 1.0fil
+.........\glue 0.00002
+.........\vbox(24.35081+18.32831)x0.0, glue set 21.33957fil
+..........\glue 0.0 plus 1.0fil minus 1.0fil
+..........\glue 0.0 plus 1.0fil minus 1.0fil
+.........\vbox(3.01125+-3.01125)x0.0
+.........\glue 0.0 plus 1.0fil
+.........\glue 0.0
+.........\glue -0.2
+.........\rule(*+*)x0.4
+.........\glue -0.2
+........\glue(\tabskip) 0.0
+........\hbox(24.35081+18.32831)x71.1319, glue set 35.56595fil
+.........\glue 0.0
+.........\glue 0.0 plus 1.0fil
+.........\glue 0.00002
+.........\vbox(3.01125+-3.01125)x0.0
+.........\glue 0.0 plus 1.0fil
+.........\glue 0.0
+.........\glue -0.2
+.........\rule(*+*)x0.4
+.........\glue -0.2
+........\glue(\tabskip) 0.0
+........\hbox(24.35081+18.32831)x142.2638, glue set 71.1319fil
+.........\glue 0.0
+.........\glue 0.0 plus 1.0fil
+.........\glue 0.00002
+.........\vbox(3.01125+-3.01125)x0.0
+.........\glue 0.0 plus 1.0fil
+.........\glue 0.0
+.........\glue -0.2
+.........\rule(*+*)x0.4
+.........\glue -0.2
+........\glue(\tabskip) 0.0
+........\hbox(24.35081+18.32831)x85.35828, glue set 42.67914fil
+.........\glue 0.0
+.........\glue 0.0 plus 1.0fil
+.........\glue 0.00002
+.........\vbox(3.01125+-3.01125)x0.0
+.........\glue 0.0 plus 1.0fil
+.........\glue 0.0
+.........\glue -0.2
+.........\rule(*+*)x0.4
+.........\glue -0.2
+........\glue(\tabskip) 0.0
+.......\rule(0.4+0.0)x369.88586
+.......\hbox(24.35081+18.32831)x369.88586
+........\glue(\tabskip) 0.0
+........\hbox(24.35081+18.32831)x71.1319, glue set 35.56595fil
+.........\rule(11.80403+5.05894)x0.0
+.........\glue -0.2
+.........\rule(*+*)x0.4
+.........\glue -0.2
+.........\glue 0.0
+.........\glue 0.0 plus 1.0fil
+.........\glue 0.00002
+.........\vbox(24.35081+18.32831)x0.0, glue set 21.33957fil
+..........\glue 0.0 plus 1.0fil minus 1.0fil
+..........\glue 0.0 plus 1.0fil minus 1.0fil
+.........\vbox(3.01125+-3.01125)x0.0
+.........\glue 0.0 plus 1.0fil
+.........\glue 0.0
+.........\glue -0.2
+.........\rule(*+*)x0.4
+.........\glue -0.2
+........\glue(\tabskip) 0.0
+........\hbox(24.35081+18.32831)x71.1319, glue set 35.56595fil
+.........\glue 0.0
+.........\glue 0.0 plus 1.0fil
+.........\glue 0.00002
+.........\vbox(3.01125+-3.01125)x0.0
+.........\glue 0.0 plus 1.0fil
+.........\glue 0.0
+.........\glue -0.2
+.........\rule(*+*)x0.4
+.........\glue -0.2
+........\glue(\tabskip) 0.0
+........\hbox(24.35081+18.32831)x142.2638, glue set 71.1319fil
+.........\glue 0.0
+.........\glue 0.0 plus 1.0fil
+.........\glue 0.00002
+.........\vbox(3.01125+-3.01125)x0.0
+.........\glue 0.0 plus 1.0fil
+.........\glue 0.0
+.........\glue -0.2
+.........\rule(*+*)x0.4
+.........\glue -0.2
+........\glue(\tabskip) 0.0
+........\hbox(24.35081+18.32831)x85.35828, glue set 42.67914fil
+.........\glue 0.0
+.........\glue 0.0 plus 1.0fil
+.........\glue 0.00002
+.........\vbox(3.01125+-3.01125)x0.0
+.........\glue 0.0 plus 1.0fil
+.........\glue 0.0
+.........\glue -0.2
+.........\rule(*+*)x0.4
+.........\glue -0.2
+........\glue(\tabskip) 0.0
+.......\rule(0.4+0.0)x369.88586
+.....\penalty 10000
+.....\glue(\parfillskip) 0.0
+.....\glue(\rightskip) 0.0 plus 1.0fil
+....\rule(0.0+0.0)x*
+....\penalty 10000
+....\glue 0.0
+....\glue 0.0
+....\rule(0.0+0.0)x*
+....\penalty 10000
+....\glue 0.0
+....\glue 0.0
+....\glue 0.0 plus 1.0fil
+....\glue 0.0
+....\glue 0.0 plus 0.0001fil
+...\glue(\baselineskip) 22.47768
+...\hbox(0.0+0.0)x416.83289
+....\special{color push gray 0}
+....\hbox(0.0+0.0)x416.83289
+....\special{color pop}
+.\kern 0.0

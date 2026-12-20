@@ -136,14 +136,16 @@
     %   times     使用 Times 风格的西文字体
     %   (默认选项为 xits )
     %
-    font-cjk = ubuntu,
+    font-cjk = auto,
     % 中文字体选择
     % 可用选项:
-    %   font-cjk = auto|ubuntu|windows|mac|fandol
+    %   font-cjk = auto|ubuntu|windows|mac|yinshui|fandol
     % 说明:
-    %   fandol    使用 TeX 自带的 fandol 字体
-    %   windows   使用 Windows 系统内的字体 (中易)
     %   mac       使用 MacOS 系统内的字体
+    %   windows   使用 Windows 系统内的字体 (中易)
+    %   ubuntu    使用 ubuntu 系统内的字体
+    %   yinshui   使用 TeX Live 分发的饮水字体
+    %   fandol    使用 fandol 字体 (该字体已被标为废弃并不再由 TeX Live 分发, 若需使用请自行安装 fandol 宏包)
     %   auto      模板根据操作系统自动选择字体
     %   (默认选项为 auto )
     %

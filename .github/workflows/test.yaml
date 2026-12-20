@@ -2,8 +2,8 @@ name: Automated Testing
 
 on:
   push:
-    branches:
-      - "dev"
+    branches-ignore:
+      - main
 
 jobs:
   test-ecnuthesis:

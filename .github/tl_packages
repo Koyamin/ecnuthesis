@@ -26,7 +26,6 @@ epstopdf-pkg
 everysel
 fancyhdr
 fancyvrb
-fandol
 footmisc
 framed
 geometry
@@ -69,4 +68,5 @@ units
 xcolor
 xits
 xstring
+yinshui
 zhlipsum

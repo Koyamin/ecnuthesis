@@ -1,16 +1,14 @@
 This is a generated file for the l3build validation system.
 Don't change this file in any respect.
 Package fontspec Info: 
-(fontspec)             Script 'CJK' not explicitly supported within font 'FandolKai-Regular'. Check the typeset output, and if it is okay then ignore this warning. Otherwise a different font should be chosen.
-Package fontspec Info: 
-(fontspec)             Font family 'FandolKai(0)' created for font 'FandolKai' with options [Script={CJK},Extension={.otf},UprightFont={*-Regular},BoldItalicFont={*-Regular},BoldFont={*-Regular},ItalicFont={*-Regular}].
+(fontspec)             Font family 'YinshuiWenKai(0)' created for font 'YinshuiWenKai' with options [Script={CJK},Extension={.ttf},UprightFont={*-Regular},BoldItalicFont={*-Regular},BoldFont={*-Regular},ItalicFont={*-Regular}].
 (fontspec)              
 (fontspec)              This font family consists of the following NFSS series/shapes:
 (fontspec)              
-(fontspec)             - 'normal' (m/n) with NFSS spec.: <->"[FandolKai-Regular.otf]/OT:script=hani;language=dflt;"
-(fontspec)             - 'bold' (b/n) with NFSS spec.: <->"[FandolKai-Regular.otf]/OT:script=hani;language=dflt;"
-(fontspec)             - 'italic' (m/it) with NFSS spec.: <->"[FandolKai-Regular.otf]/OT:script=hani;language=dflt;"
-(fontspec)             - 'bold italic' (b/it) with NFSS spec.: <->"[FandolKai-Regular.otf]/OT:script=hani;language=dflt;"
+(fontspec)             - 'normal' (m/n) with NFSS spec.: <->"[YinshuiWenKai-Regular.ttf]/OT:script=hani;language=dflt;"
+(fontspec)             - 'bold' (b/n) with NFSS spec.: <->"[YinshuiWenKai-Regular.ttf]/OT:script=hani;language=dflt;"
+(fontspec)             - 'italic' (m/it) with NFSS spec.: <->"[YinshuiWenKai-Regular.ttf]/OT:script=hani;language=dflt;"
+(fontspec)             - 'bold italic' (b/it) with NFSS spec.: <->"[YinshuiWenKai-Regular.ttf]/OT:script=hani;language=dflt;"
 Completed box being shipped out [1]
 \vbox(732.943+3.25217)x454.106
 .\hbox(0.0+0.0)x0.0
@@ -40,14 +38,14 @@ Completed box being shipped out [1]
 .\vbox(732.943+3.25217)x454.106
 ..\glue -28.87198
 ..\vbox(761.81497+3.25217)x441.01773, shifted 13.08827
-...\vbox(12.0+0.0)x441.01773, glue set 1.15953fil
+...\vbox(12.0+0.0)x441.01773, glue set 1.09625fil
 ....\glue 0.0 plus 1.0fil
-....\hbox(10.84047+0.0)x441.01773
+....\hbox(10.90375+0.0)x441.01773
 .....\special{color push gray 0}
-.....\hbox(10.84047+0.0)x441.01773
-......\hbox(10.84047+0.0)x441.01773
-.......\vbox(10.84047+0.0)x441.01773
-........\hbox(7.5883+3.25217)x441.01773
+.....\hbox(10.90375+0.0)x441.01773
+......\hbox(10.90375+0.0)x441.01773
+.......\vbox(10.90375+0.0)x441.01773
+........\hbox(7.65158+3.25217)x441.01773
 .........\hbox(0.0+0.0)x0.0, glue set - 441.01773fil
 ..........\vbox(0.0+0.0)x441.01773
 ...........\hbox(0.0+0.0)x441.01773, glue set 220.50887fil
@@ -57,53 +55,53 @@ Completed box being shipped out [1]
 ............\glue(\rightskip) 0.0 plus 1.0fil
 ..........\glue 0.0 plus 1.0fil minus 1.0fil
 .........\glue 0.0 plus 1.0fill
-.........\vbox(7.5883+3.25217)x441.01773
-..........\hbox(7.5883+3.25217)x441.01773, glue set 121.13776fil
+.........\vbox(7.65158+3.25217)x441.01773
+..........\hbox(7.65158+3.25217)x441.01773, glue set 121.13776fil
 ...........\glue(\leftskip) 0.0 plus 1.0fil
 ...........\hbox(0.0+0.0)x0.0
-...........\TU/FandolHei(0)/m/n/9.03374 基
+...........\TU/YinshuiHei(0)/m/n/9.03374 基
 ...........\glue 0.0 plus 0.35722
-...........\TU/FandolHei(0)/m/n/9.03374 于
+...........\TU/YinshuiHei(0)/m/n/9.03374 于
 ...........\glue 0.0 plus 0.35722
-...........\TU/FandolHei(0)/m/n/9.03374 微
+...........\TU/YinshuiHei(0)/m/n/9.03374 微
 ...........\glue 0.0 plus 0.35722
-...........\TU/FandolHei(0)/m/n/9.03374 信
+...........\TU/YinshuiHei(0)/m/n/9.03374 信
 ...........\glue 0.0 plus 0.35722
-...........\TU/FandolHei(0)/m/n/9.03374 小
+...........\TU/YinshuiHei(0)/m/n/9.03374 小
 ...........\glue 0.0 plus 0.35722
-...........\TU/FandolHei(0)/m/n/9.03374 程
+...........\TU/YinshuiHei(0)/m/n/9.03374 程
 ...........\glue 0.0 plus 0.35722
-...........\TU/FandolHei(0)/m/n/9.03374 序
+...........\TU/YinshuiHei(0)/m/n/9.03374 序
 ...........\glue 0.0 plus 0.35722
-...........\TU/FandolHei(0)/m/n/9.03374 的
+...........\TU/YinshuiHei(0)/m/n/9.03374 的
 ...........\glue 0.0 plus 0.35722
-...........\TU/FandolHei(0)/m/n/9.03374 线
+...........\TU/YinshuiHei(0)/m/n/9.03374 线
 ...........\glue 0.0 plus 0.35722
-...........\TU/FandolHei(0)/m/n/9.03374 下
+...........\TU/YinshuiHei(0)/m/n/9.03374 下
 ...........\glue 0.0 plus 0.35722
-...........\TU/FandolHei(0)/m/n/9.03374 课
+...........\TU/YinshuiHei(0)/m/n/9.03374 课
 ...........\glue 0.0 plus 0.35722
-...........\TU/FandolHei(0)/m/n/9.03374 程
+...........\TU/YinshuiHei(0)/m/n/9.03374 程
 ...........\glue 0.0 plus 0.35722
-...........\TU/FandolHei(0)/m/n/9.03374 考
+...........\TU/YinshuiHei(0)/m/n/9.03374 考
 ...........\glue 0.0 plus 0.35722
-...........\TU/FandolHei(0)/m/n/9.03374 勤
+...........\TU/YinshuiHei(0)/m/n/9.03374 勤
 ...........\glue 0.0 plus 0.35722
-...........\TU/FandolHei(0)/m/n/9.03374 系
+...........\TU/YinshuiHei(0)/m/n/9.03374 系
 ...........\glue 0.0 plus 0.35722
-...........\TU/FandolHei(0)/m/n/9.03374 统
+...........\TU/YinshuiHei(0)/m/n/9.03374 统
 ...........\glue 0.0 plus 0.35722
-...........\TU/FandolHei(0)/m/n/9.03374 的
+...........\TU/YinshuiHei(0)/m/n/9.03374 的
 ...........\glue 0.0 plus 0.35722
-...........\TU/FandolHei(0)/m/n/9.03374 设
+...........\TU/YinshuiHei(0)/m/n/9.03374 设
 ...........\glue 0.0 plus 0.35722
-...........\TU/FandolHei(0)/m/n/9.03374 计
+...........\TU/YinshuiHei(0)/m/n/9.03374 计
 ...........\glue 0.0 plus 0.35722
-...........\TU/FandolHei(0)/m/n/9.03374 与
+...........\TU/YinshuiHei(0)/m/n/9.03374 与
 ...........\glue 0.0 plus 0.35722
-...........\TU/FandolHei(0)/m/n/9.03374 实
+...........\TU/YinshuiHei(0)/m/n/9.03374 实
 ...........\glue 0.0 plus 0.35722
-...........\TU/FandolHei(0)/m/n/9.03374 现
+...........\TU/YinshuiHei(0)/m/n/9.03374 现
 ...........\kern -0.00017
 ...........\kern 0.00017
 ...........\rule(7.5883+3.25217)x0.0
@@ -601,8 +599,8 @@ Completed box being shipped out [1]
 ....\glue 0.0
 ....\glue(\parskip) 0.0 plus 1.0
 ....\glue(\parskip) 0.0
-....\glue(\baselineskip) 10.95042
-....\hbox(7.43025+2.10786)x441.01773, glue set 233.96481fil
+....\glue(\baselineskip) 9.38005
+....\hbox(9.00063+2.10786)x441.01773, glue set 234.77635fil
 .....\TU/lmr/bx/n/10.53937 Keywords:
 .....\glue 5.3821 plus 4.03656 minus 0.67276
 .....\TU/lmr/m/n/10.53937 XML,
@@ -611,17 +609,17 @@ Completed box being shipped out [1]
 .....\glue 3.50961 plus 1.7548 minus 1.16986
 .....\TU/lmr/m/n/10.53937 batch,
 .....\glue 3.50961 plus 2.1935 minus 0.93588
-.....\glue 7.27217 minus 5.2697
-.....\rule(0.0+0.0)x-7.27217
-.....\TU/FandolSong(0)/m/n/10.53937 ‘
+.....\glue 8.0837 minus 7.18785
+.....\rule(0.0+0.0)x-8.0837
+.....\TU/YinshuiSong(0)/m/n/10.53937 ‘
 .....\penalty 10000
 .....\glue 0.0
 .....\TU/lmr/m/n/10.53937 Win-Win
 .....\penalty 10000
-.....\TU/FandolSong(0)/m/n/10.53937 ’
-.....\rule(0.0+0.0)x-7.27216
-.....\kern 0.00044
-.....\kern -0.00044
+.....\TU/YinshuiSong(0)/m/n/10.53937 ’
+.....\rule(0.0+0.0)x-8.0837
+.....\kern 0.00049
+.....\kern -0.00049
 .....\kern -0.12538
 .....\kern 0.12538
 .....\penalty 10000

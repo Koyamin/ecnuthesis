@@ -1,10 +1,20 @@
 # ChangeLog
 
-此处记载了 ECNUThesis 中所有值得留意的改动。
+此处记载了 ecnuthesis 中所有值得留意的改动。
 
 记载格式参照 [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)。
 
 ## [Unreleased]
+
+### Added
+
+- 博士、硕士学位论文新增“答辩委员会成员页”(#41)
+- `style/font-cjk` 新增 `yinshui` 选项，以支持调用[饮水字体](https://github.com/CTeX-org/yinshui)
+
+### Changed
+
+- `\frontmatter` 命令前的页面页码以小写字母表示
+- Linux 系统下 `style/font-cjk` 的默认值由 `fandol` 改为 `yinshui`
 
 ## [1.2] - 2026-12-09
 
