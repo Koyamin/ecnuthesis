@@ -579,6 +579,59 @@
 %   \bottomrule
 %   \end{tabular}
 % \end{table}
+% 
+% \begin{function}[added = 2026-12-23]{style/float}
+%   \begin{syntax}
+%     \CFGKEY{float} = \marg{键值对列表}
+%     \CFGKEY{float}/\meta{key} = \meta{value}
+%   \end{syntax}
+%   设置浮动体的编号样式。该选项包含若干子选项，
+%   可统一设置图表的编号样式，也可分别设置插图和表格的编号样式。
+% \end{function}
+% 
+% \begin{function}[added = 2026-12-23]{
+%   style/float/num-level,
+%   style/float/figure-num-level,
+%   style/float/table-num-level
+% }
+%   \begin{syntax}
+%     \CFGKEY{float}/\CFGKEY{num-level}        = global|(chapter)|section
+%     \CFGKEY{float}/\CFGKEY{figure-num-level} = global|(chapter)|section
+%     \CFGKEY{float}/\CFGKEY{table-num-level}  = global|(chapter)|section
+%   \end{syntax}
+%   设置浮动体的编号层级。
+%   其中，\opt{num-level} 同时设置插图和表格的编号层级，
+%   \opt{figure-num-level} 和 \opt{table-num-level}
+%   分别设置插图和表格的编号层级。支持的选项为：
+%   \begin{optdesc}
+%     \item[global] 全文连续编号，如图 1、图 2。
+%     \item[chapter] 按章编号，如图 1.1、图 1.2。
+%     \item[section] 按节编号，如图 1.1.1、图 1.1.2。
+%   \end{optdesc}
+%   各子选项按书写顺序依次生效，后设置的选项将覆盖先前的相应设置。
+% \end{function}
+% 
+% \begin{function}[added = 2026-12-23]{
+%   style/float/label-sep,
+%   style/float/figure-label-sep,
+%   style/float/table-label-sep
+% }
+%   \begin{syntax}
+%     \CFGKEY{float}/\CFGKEY{label-sep}        = \marg{分隔符}
+%     \CFGKEY{float}/\CFGKEY{figure-label-sep} = \marg{分隔符}
+%     \CFGKEY{float}/\CFGKEY{table-label-sep}  = \marg{分隔符}
+%   \end{syntax}
+%   设置浮动体编号中各级序号之间的分隔符。
+%   本科生毕业论文默认为短横线“\texttt{-}”，
+%   研究生学位论文默认为句点“\texttt{.}”。
+%   当编号层级为 \opt{global} 时，该选项无效。
+%
+%   \opt{label-sep} 同时设置插图和表格的编号分隔符，
+%   \opt{figure-label-sep} 和 \opt{table-label-sep}
+%   分别设置插图和表格的编号分隔符。
+% 
+%   各子选项按书写顺序依次生效，后设置的选项将覆盖先前的相应设置。
+% \end{function}
 %
 % \begin{function}{style/bib-src}
 %   \begin{syntax}
@@ -2338,19 +2391,84 @@
 \captionsetup [ table  ] [ bi-second ] { name=Table  }
 %    \end{macrocode}
 % 
-% \begin{macro}{\@makefntext}
-% 在本科生毕业论文中，图表的编号格式需要重新定义。
+% \begin{macro}{\ECNU@counterwithin}
+% 计数器从属关系设置宏。
 %    \begin{macrocode}
-\bool_if:NT \g_@@_is_bachelor_bool
+\NewDocumentCommand \ECNU@counterwithin
+  { s O{ - } O{ \arabic } m m }
   {
-    \cs_set:Npn \thefigure
-      {  \thechapter - \int_to_arabic:n { \c@figure } }
-    \cs_set:Npn \thetable
-      {  \thechapter - \int_to_arabic:n { \c@table  } }
+    \@ifbothcounters {#4} {#5}
+      {
+        \@addtoreset {#4} {#5}
+        \IfBooleanF {#1}
+          {
+            \exp_args:Nco \cs_gset:Npn { the #4 }
+              { \cs:w the #5 \cs_end: #2 #3 {#4} }
+          }
+      }
   }
 %    \end{macrocode}
 % \end{macro}
 % 
+% \begin{macro}{
+%   \l_@@_float_figure_sep_tl,
+%   \l_@@_float_table_sep_tl
+% }
+% 定义浮动体标签设置接口。
+% 选择编号层级时先解除按节和按章重置的关系，恢复全文连续编号，
+% 再按需设置新的层级。
+%    \begin{macrocode}
+\tl_new:N \l_@@_float_figure_sep_tl
+\tl_new:N \l_@@_float_table_sep_tl
+\keys_define:nn { ecnu / style }
+  { float .meta:nn = { ecnu / style / float } {#1} }
+\clist_map_inline:nn { figure, table }
+  {
+    \keys_define:nn { ecnu / style / float }
+      {
+        #1-label-sep .tl_set:c = { l_@@_float_ #1 _sep_tl },
+        #1-num-level .choices:nn = { global, chapter, section }
+          {
+            \counterwithout* {#1} { section }
+            \counterwithout  {#1} { chapter }
+            \str_if_eq:nnF {##1} { global }
+              {
+                \ECNU@counterwithin* {#1} {##1}
+                \cs_gset:cpn { the #1 }
+                  {
+                    \int_compare:nNnT { \c@chapter } > { 0 }
+                      { \thechapter \tl_use:c { l_@@_float_ #1 _sep_tl } }
+                    \str_if_eq:nnT {##1} { section }
+                      {
+                        \int_compare:nNnT { \c@chapter + \c@section } > { 0 }
+                          { \arabic { section } \tl_use:c { l_@@_float_ #1 _sep_tl } }
+                      }
+                    \arabic {#1}
+                  }
+              }
+          }
+      }
+  }
+\keys_define:nn { ecnu / style / float }
+  {
+    label-sep .meta:n =
+      {
+        figure-label-sep = {#1},
+        table-label-sep = {#1}
+      },
+    label-sep .initial:n =
+      { \bool_if:NTF \g_@@_is_bachelor_bool { - } { . } },
+    num-level .meta:n =
+      {
+        figure-num-level = {#1},
+        table-num-level = {#1}
+      },
+    num-level .initial:n = chapter
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+%
 % \subsection{自定义模板接口}
 % 
 % \subsubsection{元素模板接口}
