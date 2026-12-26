@@ -557,7 +557,7 @@
 %   未指定时，分别使用编译论文时的年份和月份。
 % \end{function}
 %
-% \begin{function}[EXP]{info/graduation-year}
+% \begin{function}{info/graduation-year}
 %   \begin{syntax}
 %     \CFGKEY{graduation-year} = \meta{毕业年份}
 %   \end{syntax}
@@ -1395,11 +1395,15 @@
   }
 %    \end{macrocode}
 % \end{macro}
+% 
+% \subsection{消息管理}
 %
-% \begin{macro}{\@@_msg_new:nn,
-%   \@@_error:n,\@@_error:nn,\@@_error:nx,\@@_error:nnn,\@@_error:nnnn,
-%   \@@_warning:n,\@@_warning:nn,\@@_warning:nxx,
-%   \@@_info:nx}
+% \begin{macro}{
+%   \@@_msg_new:nn,
+%   \@@_error:n,\@@_error:nn,\@@_error:nx,\@@_error:nnn,
+%   \@@_warning:n,\@@_warning:nn,\@@_warning:ne,\@@_warning:nnn,
+%   \@@_info:nx
+% }
 % 各种信息函数的缩略形式。
 %    \begin{macrocode}
 \cs_new_protected:Npn \@@_msg_new:nn  { \msg_new:nnn      { ecnuthesis } }
@@ -1407,13 +1411,52 @@
 \cs_new_protected:Npn \@@_error:nn    { \msg_error:nnn    { ecnuthesis } }
 \cs_new_protected:Npn \@@_error:nx    { \msg_error:nnx    { ecnuthesis } }
 \cs_new_protected:Npn \@@_error:nnn   { \msg_error:nnnn   { ecnuthesis } }
-\cs_new_protected:Npn \@@_error:nnnn  { \msg_error:nnnnn  { ecnuthesis } }
 \cs_new_protected:Npn \@@_warning:n   { \msg_warning:nn   { ecnuthesis } }
 \cs_new_protected:Npn \@@_warning:nn  { \msg_warning:nnn  { ecnuthesis } }
-\cs_new_protected:Npn \@@_warning:nxx { \msg_warning:nnxx { ecnuthesis } }
+\cs_new_protected:Npn \@@_warning:ne  { \msg_warning:nne  { ecnuthesis } }
+\cs_new_protected:Npn \@@_warning:nnn { \msg_warning:nnnn { ecnuthesis } }
 \cs_new_protected:Npn \@@_info:nx     { \msg_info:nnx     { ecnuthesis } }
 %    \end{macrocode}
 % \end{macro}
+% 
+% 指定了未知的文档类选项时，报告错误并指出选项名。
+%    \begin{macrocode}
+\@@_msg_new:nn { unknown-option }
+  { Unknown~ class~ option~ `\l_keys_key_str'. }
+%    \end{macrocode}
+%    
+% 指定了无效的选项值时，报告错误并指出键名和无效的值。
+%    \begin{macrocode}
+\@@_msg_new:nn { unknown-value }
+  { Invalid~ value~ `\tl_to_str:V \l_keys_value_tl'~ for~ key~ `#1'. }
+%    \end{macrocode}
+% 
+% 当文档类选项、配置项或命令不适用于当前论文类型时，发出消息并忽略该选项。
+%    \begin{macrocode}
+\@@_msg_new:nn { ignored-for-type }
+  {
+    #1~ will~ be~ ignored~ 
+    when~ `type'~ is~ `\g_@@_thesis_type_tl'.
+  }
+%    \end{macrocode}
+%    
+% 使用 \cs{field} 时，若省略字段标签且当前内封面未定义相应的默认标签，
+% 则报告错误并提示用户检查字段名或使用 \cs{addfield} 添加自定义字段。
+%    \begin{macrocode}
+\@@_msg_new:nn { missing-cover-field-label }
+  {
+    No~ default~ label~ is~ defined~ for~ field~ `#1'~
+    on~ this~ inner~ cover. \\
+    Check~ the~ field~ name~ or~ use~ "\token_to_str:N \addfield"~
+    to~ add~ a~ custom~ field.
+  }
+%    \end{macrocode}
+%
+% 插入外部 PDF 文件时，若未加载 \pkg{pdfpages} 宏包，则报告错误。
+%    \begin{macrocode}
+\@@_msg_new:nn { require-pdfpages }
+  { Loading~ an~ external~ PDF~ requires~ the~ pdfpages~ package. }
+%    \end{macrocode}
 %
 % \subsection{选项处理}
 %
@@ -1434,6 +1477,8 @@
           { \bool_set_true:N \g_@@_is_bachelor_bool }
           { \bool_set_false:N \g_@@_is_bachelor_bool }
       },
+    type / unknown .code:n =
+      { \@@_error:nn { unknown-value } { type } },
     type .value_required:n  = true,
     type .initial:n         = master,
 %    \end{macrocode}
@@ -1445,6 +1490,8 @@
     degree          .choices:nn   =
       { academic, professional }
       { \tl_set_eq:NN \l_@@_degree_type_tl \l_keys_choice_tl },
+    degree / unknown .code:n =
+      { \@@_error:nn { unknown-value } { degree } },
     degree          .value_required:n = true,
     degree          .initial:n = academic,
 %    \end{macrocode}
@@ -1511,8 +1558,6 @@
 %    \begin{macrocode}
     unknown .code:n = { \@@_error:n { unknown-option } }
   }
-\@@_msg_new:nn { unknown-option }
-  { Class~ option~ " \l_keys_key_str "~ is~ unknown. }
 %    \end{macrocode}
 %
 % 将文档类选项传给 \opt{ecnu/option}。
@@ -1694,6 +1739,8 @@
     font  .choices:nn =
       { lm, times, xits }
       { \tl_gset_eq:NN \g_@@_fontset_tl \l_keys_choice_tl },
+    font / unknown .code:n =
+      { \@@_error:nn { unknown-value } { style/font } },
     font  .value_required:n = true,
     font  .initial:n  = lm
   }
@@ -1724,6 +1771,8 @@
               }
           }
       },
+    font-cjk / unknown .code:n =
+      { \@@_error:nn { unknown-value } { style/font-cjk } },
     font-cjk  .value_required:n = true,
     font-cjk  .initial:n  = auto
   }
@@ -2396,12 +2445,11 @@
 %
 % 处理未知选项。
 %    \begin{macrocode}
-    numbering / unknown   .code:n = { \@@_error:n { unknown-value } },
+    numbering / unknown .code:n =
+      { \@@_error:nn { unknown-value } { style/numbering } },
     numbering .value_required:n = true,
     numbering .initial:n = arabic
   }
-\@@_msg_new:nn { unknown-value }
-  { The~ value~ " \l_keys_value_tl "~ is~ unknown. }
 %    \end{macrocode}
 % 
 % \begin{macro}{\@@_pdf_bookmark:nn}
@@ -2530,6 +2578,8 @@
       {
         \tl_set_eq:NN \l_@@_fn_style_tl \l_keys_choice_tl
       },
+    footnote / unknown .code:n =
+      { \@@_error:nn { unknown-value } { style/footnote } },
     footnote  .value_required:n = true,
     footnote  .initial:n = plain
   }
@@ -2688,7 +2738,9 @@
                     \arabic {#1}
                   }
               }
-          }
+          },
+        #1-num-level / unknown .code:n =
+          { \@@_error:nn { unknown-value } { style/float/#1-num-level } },
       }
   }
 \keys_define:nn { ecnu / style / float }
@@ -2975,7 +3027,9 @@
 % 论文的中英文标题。
 %    \begin{macrocode}
     title           .code:n       = { \@@_set_title:nn { title_zh } {#1} },
+    title           .initial:n    = { ( \c_@@_thesis_title_tl ) },
     title-en        .code:n       = { \@@_set_title:nn { title_en } {#1} },
+    title-en        .initial:n    = { ( \c_@@_thesis_title_en_tl ) },
 %    \end{macrocode}
 % \end{macro}
 %
@@ -3037,7 +3091,19 @@
 % 论文中英文关键词。
 %    \begin{macrocode}
     keywords        .clist_set:N  = \l_@@_info_keywords_zh_clist,
+    keywords        .initial:n    =
+      {
+        \c_@@_name_keywords_zh_tl 1,
+        \c_@@_name_keywords_zh_tl 2,
+        \c_@@_name_keywords_zh_tl 3
+      },
     keywords-en     .clist_set:N  = \l_@@_info_keywords_en_clist,
+    keywords-en     .initial:n    =
+      {
+        \c_@@_name_keywords_en_tl 1,
+        \c_@@_name_keywords_en_tl 2,
+        \c_@@_name_keywords_en_tl 3
+      },,
 %    \end{macrocode}
 % \end{macro}
 %
@@ -3107,6 +3173,31 @@
   }
 %    \end{macrocode}
 % \end{macro}
+% 
+% 根据学位等级 \opt{type} 的值的不同，重新定义不适用的配置项。
+% 若用户设置了此类配置项，则发出警告并忽略该设置。
+%    \begin{macrocode}
+\bool_if:NTF \g_@@_is_bachelor_bool
+  {
+    \clist_set:Nn \l_tmpa_clist
+      {
+        clc, secret-level, author-en, department-en, major-en,
+        field, field-en, supervisor-en
+      }
+  }
+  { \clist_set:Nn \l_tmpa_clist { academic-title } }
+\clist_map_inline:Nn \l_tmpa_clist
+  {
+    \keys_define:nn { ecnu / info }
+      {
+        #1 .code:n =
+          {
+            \@@_warning:ne { ignored-for-type }
+              { Key~ `info/#1'~ in~ "\token_to_str:N \ecnusetup" }
+          }
+      }
+  }
+%    \end{macrocode}
 %
 % \subsubsection{定义内部函数}
 %
@@ -4042,8 +4133,6 @@
   { \l_@@_info_studentid_zh_tl }
 \prop_gput:Nnn \c_@@_cover_info_value_prop { zh / academic-title }
   { \l_@@_info_academictitle_zh_tl }
-\@@_msg_new:nn { unknown-cover-info-field }
-  { Cover~ info~ field~ "#1"~ is~ unknown. }
 %    \end{macrocode}
 % \end{macro}
 %    
@@ -4072,7 +4161,7 @@
             _prop
           }
           \l_@@_tmpc_tl \l_@@_tmpa_tl
-          { \@@_error:nn { unknown-cover-info-field } {#2} }
+          { \@@_error:nn { missing-cover-field-label } {#2} }
       }
       { \tl_set:Nn \l_@@_tmpa_tl {#1} }
     \prop_get:NVN \c_@@_cover_info_value_prop
@@ -4111,7 +4200,14 @@
         }
         {#2}
       \bool_if:NTF \g_@@_is_bachelor_bool
-        { \UseInstance { ecnu } { cover-ug } }
+        {
+          \tl_if_eq:NnTF \l_@@_env_lang_tl { en }
+            {
+              \@@_warning:ne { ignored-for-type }
+                { Command~ "\token_to_str:N \innercover[lang=en]" }
+            }
+            { \UseInstance { ecnu } { cover-ug } }
+        }
         {
           \exp_args:Nne \UseInstance { ecnu }
             { cover-pg- \l_@@_env_lang_tl }
@@ -4672,10 +4768,6 @@
     file      .value_required:n   = { true } ,
     file      .groups:n           = { pdf-file },
   }
-\@@_msg_new:nn { require-pdfpages }
-  { Loading~ an~ external~ PDF~ requires~ the~ pdfpages~ package. }
-\@@_msg_new:nn { unavailable-for-bachelor }
-  { \token_to_str:N #1~ is~ unavailable~ for~ type=bachelor~ and~ will~ be~ ignored. }
 %    \end{macrocode}
 %    
 % \begin{macro}{\@@_include_pdf_file:}
@@ -4728,7 +4820,10 @@
 \NewDocumentCommand \aideclarationpage { O { } }
   {
     \bool_if:NTF \g_@@_is_bachelor_bool
-      { \@@_warning:nn { unavailable-for-bachelor } { \aideclarationpage } }
+      {
+        \@@_warning:ne { ignored-for-type } 
+          { Command~ "\token_to_str:N \aideclarationpage" }
+      }
       {
         \group_begin:
           \keys_set_groups:nnnN { ecnu / customize } { pdf-file }
@@ -4753,7 +4848,10 @@
 \NewDocumentCommand \committeepage { O { } +g }
   {
     \bool_if:NTF \g_@@_is_bachelor_bool
-      { \@@_warning:nn { unavailable-for-bachelor } { \committeepage } }
+      {
+        \@@_warning:ne { ignored-for-type } 
+          { Command~ "\token_to_str:N \committeepage" }
+      }
       {
         \group_begin:
           \keys_set_groups:nnnN { ecnu / customize } { pdf-file }
@@ -4767,7 +4865,8 @@
                     { \@@_committee_row:nnnn {##1} {##2} {##3} {##4} }
                 }
               \IfValueT {#2} {#2}
-              \int_step_inline:nn { 5 - \seq_count:N \l_@@_committee_rows_seq }
+              \int_step_inline:nn
+                { 5 - \seq_count:N \l_@@_committee_rows_seq }
                 { \committeemember { } { } { } { } }
               \UseInstance { ecnu } { committee-pg }
             }
@@ -4818,6 +4917,8 @@
     lang    .choices:nn       = 
       { zh, en }
       { \tl_set_eq:NN \l_@@_env_lang_tl \l_keys_choice_tl },
+    lang / unknown .code:n =
+      { \@@_error:nn { unknown-value } { lang } },
     lang    .value_required:n = true,
     lang    .initial:n        = zh,
     lang    .groups:n         = { lang },
@@ -5462,30 +5563,6 @@
   }
 %    \end{macrocode}
 % \end{macro}
-%
-% 文档类初始设置。
-%    \begin{macrocode}
-\keys_set:nn { ecnu / info }
-  {
-    clc             = { (分类号) },
-    secret-level    = { },
-    title           = { (中文标题) },
-    title-en        = { (English~Title) },
-    author          = { (作者姓名) },
-    author-en       = { (Author~Name) },
-    student-id      = { (学号) },
-    department      = { (学院) },
-    department-en   = { (Department) },
-    major           = { (专业) },
-    major-en        = { (Major) },
-    supervisor      = { (导师姓名) },
-    supervisor-en   = { (Supervisor) },
-    academic-title  = { (导师职称) },
-    keywords        = { 关键词1, 关键词2, 关键词3 },
-    keywords-en     = { keyword1, keyword2, keyword3 }
-  }
-%    \end{macrocode}
-%
 %
 %    \begin{macrocode}
 %</class>
