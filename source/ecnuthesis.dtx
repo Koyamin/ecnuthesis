@@ -54,17 +54,23 @@
 %
 % \cls{ecnuthesis} （\textbf{E}ast \textbf{C}hina 
 % \textbf{N}ormal \textbf{U}niversity \LaTeX{} \textbf{Thesis} 
-% Template）是华东师范大学学位论文模板的 \LaTeX 实现，
-% 旨在帮助华东师范大学的学生使用 \LaTeX{}
-% 完成博士、硕士学位论文与本科生毕业论文的排版工作。
+% Template）是华东师范大学学位论文模板的一个 \LaTeX{} 实现，
+% 旨在帮助华东师范大学的学生使用 \LaTeX{} 完成博士、硕士学位论文
+% 与本科生毕业论文的排版工作。
 %
-% 本模板根据华东师范大学研究生院发布的
-% 《\href{https://yjsy.ecnu.edu.cn/6e/bf/c42090a683711/page.htm}{华东师范大学博士、硕士学位论文基本格式要求}》
-% （发布于 2025 年 4 月 25 日）与
-% 《\href{https://bksy.ecnu.edu.cn/d4/be/c40573a513214/page.htm}{华东师范大学本科生毕业论文（设计）格式要求}》
-% （发布于 2021 年 11 月 10 日）制作而成，实现了包括
-% 内封面、声明页、目录、摘要、正文、参考文献、附录、致谢等要素。
+% 本 \LaTeX{} 模板根据华东师范大学研究生院于 2026 年 9 月 7 日发布的
+% \href{https://yjsy.ecnu.edu.cn/6e/bf/c42090a683711/page.htm}{《华东师范大学博士、硕士学位论文基本格式要求》}以及
+% 华东师范大学本科生院于 2021 年 11 月 10 日发布的
+% \href{https://bksy.ecnu.edu.cn/d4/be/c40573a513214/page.htm}{《华东师范大学本科生毕业论文（设计）格式要求》}制作，
+% 实现了内封面、声明页、目录、摘要、正文、参考文献、附录、致谢等关键内容，并提供了易用的配置接口。
 % 
+% 本模板的源代码托管在 GitHub 仓库 
+% \href{https://github.com/koyamin/ecnuthesis}{Koyamin/ecnuthesis} 中。
+% 若在使用本模板的过程中有疑问，请移步
+% \href{https://github.com/Koyamin/ecnuthesis/discussions}{Discussions} 进行讨论。
+% 若在使用模板时发现本模板与学校的论文格式要求不符，抑或是对本模板有改进意见或建议，欢迎提交
+% \href{https://github.com/Koyamin/ecnuthesis/issues}{Issues} 或
+% \href{https://github.com/Koyamin/ecnuthesis/pulls}{Pull Requests}。
 %
 % \section{声明}
 %
@@ -80,34 +86,60 @@
 %   \item 任何个人或组织在修改、扩展本模板并生成新的专用模板时，需严格遵守
 %     \LaTeX{} Project Public License (1.3c) 协议。
 %     因违反协议而导致的任何纠纷争端与本模板作者无关。
+%   \item 若您使用的分发版中存在华东师范大学的校徽图案，请注意：该图案的版权归
+%     华东师范大学所有。关于校徽图案的具体使用规定，请参阅
+%    \href{https://gzc.ecnu.edu.cn/d8/5a/c10632a120922/page.htm}{《华东师范大学视觉形象识别系统(ECNU VI)管理暂行规定》}。
 % \end{enumerate}
 %
 %
-% \section{模板的获取与使用}
+% \section{获取与使用模板}
 %
 % \subsection{获取模板}
 %
-% 本模板的源代码托管在 GitHub 仓库 
-% \href{https://github.com/koyamin/ecnuthesis}{Koyamin/ecnuthesis} 中。
-% 用户可通过以下方式获得本模板：
+% \subsubsection{在本机安装与更新模板}\label{subsubsection:install-and-update}
 %
-% \begin{itemize}
-%   \item GitHub 仓库的 Release 中提供了开箱即用的模板，仅需从 Release 中下载 zip 文件即可。
-%   将下载至本地的 zip 文件解压缩后，打开解压缩得到的文件夹，
-%   使用该文件夹目录中的 \file{thesis.tex} 来编写论文。
+% \TeX{} Live 和 MiK\TeX{} 均已收录 \cls{ecnuthesis}，
+% 建议使用发行版自带的包管理器安装和更新模板。
 %
-%   \item 本模板提供了 \href{https://www.overleaf.com/latex/templates/ecnuthesis-latex-thesis-template-for-east-china-normal-university/szppdtkvgvpk}{Overleaf 版本}，
-%   打开链接并登录后即可直接编辑。
+% 若您使用 \TeX{} Live，则可在终端中运行以下命令安装模板：
+% \begin{shellcode}[morekeywords={tlmgr}]
+%   $ tlmgr install ecnuthesis
+% \end{shellcode}
+% 若已安装模板，可运行以下命令更新：
+% \begin{shellcode}[morekeywords={tlmgr}]
+%   $ tlmgr update ecnuthesis
+% \end{shellcode}
+% 
+% 若您使用 MiK\TeX{}，则可打开 MiK\TeX{} Console，在 Packages
+% 页面搜索并安装 \cls{ecnuthesis}。如需更新，请在 Updates
+% 页面检查更新，选中 \cls{ecnuthesis} 后执行更新。
 %
-%   \item 可通过源代码 \file{ecnuthesis.dtx} 与 \file{ecnuthesis.ins} 生成
-%   模板文档类 \file{ecnuthesis.cls} 文件。需在项目目录下运行以下命令生成
-%   \file{ecnuthesis.cls} 文件：
-% \begin{shellcode}
+% 您也可以从 \href{https://github.com/Koyamin/ecnuthesis/releases}{GitHub Releases}
+% 下载所需版本的 \file{ecnuthesis.tds.zip}，以手动安装模板。
+%
+% \subsubsection{直接使用示例项目}\label{subsubsection:sample}
+%
+% 源代码仓库中已包含一份开箱即用的示例项目压缩包，可在本地或 Overleaf 上直接使用。
+% 
+% 您可从 GitHub Releases 下载示例项目文件
+% \href{https://github.com/Koyamin/ecnuthesis/releases/latest/download/ecnuthesis-sample.zip}{\file{ecnuthesis-sample.zip}}，
+% 解压后打开主文件 \file{main.tex} 并在该文件内撰写论文内容，最后使用 \XeLaTeX{} 或 \LuaLaTeX{} 编译该文件。
+% 
+% 您也可以登录 Overleaf，并
+% \href{https://www.overleaf.com/docs?snip_uri=https://github.com/Koyamin/ecnuthesis/releases/latest/download/ecnuthesis-sample.zip&engine=xelatex&main_document=main.tex}{在 Overleaf 中打开示例包}，
+% 即可从示例项目文件压缩包创建项目并在 Overleaf 编译，无需手动下载和上传文件。
+%
+% \subsubsection{从源代码生成模板}
+%
+% 您可以直接从源代码生成论文模板。具体而言，可在
+% \href{https://github.com/Koyamin/ecnuthesis}{GitHub 仓库}下载源代码，
+% 随后在 \file{source} 目录下运行以下命令：
+% \begin{shellcode}[morekeywords={xetex}]
 %   $ xetex ecnuthesis.ins
 % \end{shellcode}
-%   待 \file{ecnuthesis.cls} 文件生成完毕后，即可载入该文档类撰写论文。
-% \end{itemize}
-%
+% 该命令从 \file{ecnuthesis.dtx} 和 \file{ecnuvi.dtx} 中提取
+% \file{ecnuthesis.cls}、\file{ecnuthesis.def} 和 \file{ecnuvi.sty}。
+% 将这三个文件复制到论文主文件所在的目录，即可使用源代码所生成的模板。
 %
 % \subsection{模板组成}
 %
@@ -121,8 +153,9 @@
 % \begin{tabular}{lll}
 %   \toprule
 %   \textbf{类别} & \textbf{文件} & \textbf{说明} \\ \midrule
-%   开发文件 & \file{ecnuthesis.dtx} & DOCSTRIP 源文件  \\
-%           & \file{ecnuthesis.ins} & DOCSTRIP 驱动文件   \\ \midrule
+%   开发文件 & \file{ecnuthesis.ins} & DOCSTRIP 驱动文件 \\
+%           & \file{ecnuthesis.dtx} & 模板 DOCSTRIP 源文件 \\
+%           & \file{ecnuvi.dtx} & 校徽绘制宏包 DOCSTRIP 源文件 \\ \midrule
 %   文档类 & \file{ecnuthesis.cls} & \cls{ecnuthesis} 文档类文件 \\
 %         & \file{ecnuthesis.def} & 文档类名称配置 \\ \midrule
 %   视觉形象系统 & \file{ecnuvi.sty} & 校徽绘制宏包 \\ \midrule
@@ -136,11 +169,11 @@
 %
 % \subsection{使用模板编写论文}
 %
-% 以下内容需要用户具有处理一般的 \LaTeX 文档的能力。如果从未接触
+% 以下内容需要用户具有处理一般的 \LaTeX{} 文档的能力。如果从未接触
 % 过 \TeX{} 和 \LaTeX{}，建议先学习相关的基础知识。
 %
 %
-% 以下是一份 \TeX 源文件，该文件展示了 \cls{ecnuthesis} 文档类最基本的用法。
+% 以下是一份 \TeX{} 源文件，该文件展示了 \cls{ecnuthesis} 文档类最基本的用法。
 %
 % \begin{latexcode}[moretexcs={\ecnusetup,\tableofcontents,\chapter},
 %   moretexcs={[2]\frontmatter,\mainmatter},
@@ -167,129 +200,179 @@
 %
 % \subsection{编译文档}\label{subsection:compile-doc}
 %
-% \cls{ecnuthesis} 支持使用 \XeLaTeX 和 \LuaLaTeX 编译。
+% \cls{ecnuthesis} 支持使用 \XeLaTeX{} 和 \LuaLaTeX{} 编译。
 % 为了生成正确的目录、脚注以及交叉引用，您至少需要连续编译两次。
 %
-% 假设编写论文所使用的 \TeX 源文件名为 \file{thesis.tex}。
-% 若使用 \XeLaTeX 编译论文，请在命令行中执行
-% \begin{shellcode}
-%   $ xelatex thesis
-%   $ biber thesis    # 若引用了参考文献, 请执行该命令
-%   $ xelatex thesis
-% \end{shellcode}
-% 或者这样使用 \pkg{latexmk}：
-% \begin{shellcode}
+% 假设编写论文所使用的 \TeX{} 源文件名为 \file{thesis.tex}。
+% 若使用 \XeLaTeX{} 编译论文，请在命令行中执行
+% \begin{shellcode}[morekeywords={latexmk}]
 %   $ latexmk -xelatex thesis
 % \end{shellcode}
+% 或者使用
+% \begin{shellcode}[morekeywords={xelatex,biber}]
+%   $ xelatex thesis
+%   $ biber thesis    # 若引用了参考文献, 请执行该命令
+%   $ xelatex thesis
+%   $ xelatex thesis
+% \end{shellcode}
+% 
 % 若使用 \LuaLaTeX 编译论文，请在命令行中执行
-% \begin{shellcode}
+% \begin{shellcode}[morekeywords={latexmk}]
+%   $ latexmk -lualatex thesis
+% \end{shellcode}
+% 或者使用
+% \begin{shellcode}[morekeywords={lualatex,biber}]
 %   $ lualatex thesis
 %   $ biber thesis    # 若引用了参考文献, 请执行该命令
 %   $ lualatex thesis
-% \end{shellcode}
-% 或者这样使用 \pkg{latexmk}：
-% \begin{shellcode}
-%   $ latexmk -lualatex thesis
+%   $ lualatex thesis
 % \end{shellcode}
 %
-% \section{配置文档类}
+% \section{使用文档类}
 %
-% 为了使用户更方便地使用本模板编写论文，\cls{ecnuthesis} 提供
-% 了若干易于使用的命令、环境和配置项，包括载入文档类时可配置的文档类选项、
-% 配置论文信息与格式的导言区命令，以及编写论文时可能会使用到的命令与环境。
-%
-% 本模板所提供的命令、配置项或环境可以分为以下三类：
+% \cls{ecnuthesis} 提供了多种设置论文信息、调整排版格式及
+% 组织论文内容的方式。本章将介绍以下三类接口：
 % \begin{itemize}
-% \item 名字后带有 \rexptarget\rexpstar{} 标记的，表示只有在博士、硕士学位论文中方为有效；
-% \item 名字后带有 \exptarget\expstar{} 标记的，表示只有在本科生毕业论文中方为有效；
-% \item 名字后不带有特殊标记的，表示该选项在所有类型的论文中均为有效。
+%   \item 文档类选项，在载入文档类时指定，用于设置论文类型、
+%     排版模式等基本属性；
+%   \item 配置项，通过 \cs{ecnusetup} 命令设置，用于录入论文
+%     基本信息及调整排版格式；
+%   \item 命令与环境，用于生成论文的各个组成部分，
+%     部分命令与环境还支持通过可选参数进行局部设置。
 % \end{itemize}
-% 后续文档将在使用说明中对某些特殊的选项加以说明。
+%
+% 文档类选项、配置项以及部分命令与环境的可选参数采用
+% \emph{键值对}（key-value pair）的形式，即
+% \kvopt{\meta{键}}{\meta{值}}。
+% 其中，键（key）表示选项的名称，值（value）表示该选项的
+% 具体设置。例如，在文档类选项 \opt{type=master} 中，
+% \opt{type} 为键，表示论文类型；\opt{master} 为值，
+% 表示硕士学位论文。
+% 多个键值对之间使用半角逗号分隔，组成键值对列表。
+%
+% 本章采用以下约定描述各接口的使用语法：
+% \begin{itemize}
+%   \item 等宽字体表示命令、环境、选项及其可选值；
+%   \item 尖括号 \meta{参数} 表示需要用户填写的内容；
+%   \item 花括号 \marg{参数} 表示使用花括号包裹的参数；
+%   \item 方括号 \oarg{参数} 表示可选参数；
+%   \item 竖线 \texttt{\textbar} 用于分隔互斥的可选值，
+%     其中以粗体标出的值为默认值。
+% \end{itemize}
+% 实际使用时，无需输入尖括号及用于分隔可选值的竖线。
+% 若省略可选参数，则应同时省略其两侧的方括号。
+% 
+% 部分选项仅用于控制某项功能的启用与否，
+% 这类选项称为\emph{布尔型选项}。
+% 布尔型选项有且仅有两个可选值，即 \opt{true}（启用）和
+% \opt{false}（禁用）。
+% 当选项值为 \opt{true} 时，可省略等号及其后的选项值。
+% 若未指定某个选项，则模板采用该选项的默认值。
+% 需要注意的是，省略整个选项与仅省略选项值的含义可能不同。
+%
+% 部分接口仅适用于特定类型的论文。本章在接口名称后使用以下标记
+% 表示其适用范围：
+% \begin{itemize}
+%   \item \exptarget\expstar{} 表示仅适用于本科生毕业论文；
+%   \item \rexptarget\rexpstar{} 表示仅适用于博士、硕士学位论文。
+% \end{itemize}
+% 未标记的接口适用于所有类型的论文。若同一接口在不同类型的论文中
+% 具有不同的行为，将在相应的接口说明中另行指出。
 %
 % \subsection{文档类选项}\label{subsection:template-option}
 %
-% 文档类选项是指在载入文档类的时候需要指定的选项。载入文档类时，
-% 用户可通过指定文档类选项来设置论文最基本的要素，包括论文类型、单双面
-% 模式、每一章的起始位置、是否生成封面以及声明页等。
-% 
+% 文档类选项是指在载入文档类的时候需要指定的选项。
+% 载入文档类时，用户可通过指定文档类选项来设置论文
+% 最基本的要素，包括论文学位等级、单双面排版模式等
+% 基本属性。
 % \begin{latexcode}[emph={[1]ecnuthesis}]
 %   \documentclass(*\oarg{文档类选项}*){ecnuthesis}
 % \end{latexcode}
-% 
-% 文档类选项的形式通常为 \kvopt{\meta{key}}{\meta{value}}，
-% 不同的文档类选项之间使用半角逗号（即“|,|”）分隔。
-% 一些文档类选项为布尔型，它们只能在 |true| 和 |false|
-% 中取值。对于这些选项，\kvopt{\meta{选项}}{true} 中的 |=true|
-% 可以被省略。
+% 多个文档类选项之间使用半角逗号分隔。
 %
 % \begin{function}{type}
 %   \begin{syntax}
-%     \OPTKEY{type} = bachelor|master|doctor
+%     \OPTKEY{type} = <bachelor|(master)|doctor>
 %   \end{syntax}
-%   选择论文学位类型。该选项有三个可选值，这三个可选值的含义分别为：
+%   设置论文的学位等级。学位等级可划分为学士、硕士、博士三级。
 %   \begin{optdesc}
 %     \item[bachelor] 表示本科生毕业论文。
 %     \item[master] 表示硕士学位论文。
 %     \item[doctor] 表示博士学位论文。
 %   \end{optdesc}
+% 
+%   论文的学位等级将决定内封面、声明页、页眉页脚及章节标题等部分
+%   的排版格式，同时决定部分配置项、命令与环境的适用范围。
 % \end{function}
 % 
 % \begin{function}[rEXP]{degree}
 %   \begin{syntax}
-%     \CFGKEY{degree} = (academic)|professional
+%     \OPTKEY{degree} = <(academic)|professional>
 %   \end{syntax}
-%   博士、硕士学位论文的学位类型。该文档类选项仅在博士、硕士学位论文中方为有效。
+%   设置博士、硕士学位论文的学位类型。学位类型包括学术学位、专业学位等类型。
 %   \begin{optdesc}
 %     \item[academic] 表示学术学位。
 %     \item[professional] 表示专业学位。
 %   \end{optdesc}
-%   
+% 
+%   博士、硕士学位论文的学位类型将决定内封面中部分信息字段的名称。
+%   例如，学术学位论文中的“专业”和“研究方向”在专业学位论文中
+%   分别对应“专业学位类别”和“专业学位领域”。
 % \end{function}
 % 
 % \begin{function}{oneside,twoside}
-%   指定论文的排版模式。该选项会影响页码样式，还会影响某些部分的开始位置。
-%   模板默认的排版模式为双面模式（\opt{twoside}）。
-%
-%   具体而言，在双面模式（\opt{twoside}）下，
-%   摘要、内封面、目录、参考文献、附录、致谢等部分均会强制从奇数页（右侧）开始，
-%   这意味着若这些部分结束在奇数页结束时，模板会自动插入一个空白偶数页；
-%   而在单页模式（\opt{oneside}）下，则这些部分可以从任意页面开始。
-%   此外，在双面模式下，博士、硕士学位论文的页码将分别按照左右侧排列。
+%   设置论文的单双面排版模式。
 % 
-%   使用双面模式适合双面打印纸质版论文；使用单面模式适合提交电子版论文。
+%   \opt{oneside} 表示单面排版模式。奇数页与偶数页采用相同的页面布局，
+%   各组成部分可从任意一页开始。
+% 
+%   \opt{twoside} 表示双面排版模式。内封面、摘要、目录、附录和致谢等
+%   部分从奇数页开始，必要时自动插入空白偶数页。
+%
+%   在双面排版模式下，博士、硕士学位论文的页码位于页面外侧，
+%   即奇数页居右、偶数页居左；在单面排版模式下，博士、硕士学位论文的
+%   页码位于页面底部居中。正文中各章的起始位置由 \opt{openany} 
+%   和 \opt{openright} 选项控制。
 % \end{function}
 %
 % \begin{function}{openany,openright}
-%   指定正文章标题的开始位置。模板默认使用 \opt{openany}，即新的章标题
-%   从任意位置（下一页）开始。
-%
-%   具体而言，若设置 \opt{openright}，则正文中每一章（即使用 \cs{chapter} 命令时）
-%   将会强制从奇数页（右侧）开始，这意味着若上一章在奇数页结束时，
-%   模板会自动插入一个空白偶数页；而若设置 \opt{openany}，则每一章可从任意页面开始。
+%   设置正文章标题的开始位置。
+%   
+%   \opt{openany} 表示新的一章从下一页开始，不区分奇偶页。
 % 
-%   \opt{openright} 选项只有在双面模式（\opt{twoside}）下才会生效；
-%   在单面模式（\opt{oneside}）下，\opt{openright} 选项将不起作用。
+%   \opt{openright} 表示新的一章从奇数页开始。若上一章
+%   结束于奇数页，则自动插入一个空白偶数页。该选项仅在
+%   双面排版模式下生效。在单面排版模式下，两种设置的效果相同。
 % \end{function}
 %
 % \begin{function}{cover}
 %   \begin{syntax}
-%     \OPTKEY{cover} = (true)|false
+%     \OPTKEY{cover} = <(true)|false>
 %   \end{syntax}
-%   选择是否生成封面页。模板默认自动生成封面页。
-%   若设置 \opt{cover=true}，模板将自动生成封面页；反之则不生成封面页。
+%   设置是否自动生成内封面。
+% 
+%   启用该选项时，模板在文档开始处自动生成内封面。
+%   本科生毕业论文生成中文内封面；
+%   博士、硕士学位论文依次生成中文和英文内封面。
+% 
+%   若需自定义内封面的内容或位置，可关闭该选项，
+%   并使用 \cs{innercover} 命令手动生成内封面。
+%   详见第 \ref{subsection:innercover} 节。
 % \end{function}
 %
 % \begin{function}{declaration}
 %   \begin{syntax}
-%     \OPTKEY{declaration} = true|(false)
+%     \OPTKEY{declaration} = <true|(false)>
 %   \end{syntax}
-%   选择是否生成声明页。模板默认不自动生成声明页。
-%   若缺省则不生成声明页，反之则生成声明页。
-%   声明页默认由模板自动生成。
-%   用户也可以使用 \cs{declarationpage} 命令
-%   在正文区手动生成声明页。
+%   设置是否自动生成声明页。
+% 
+%   启用该选项时，模板在文档开始处自动生成声明页。
+%   若同时启用 \opt{cover} 选项，则声明页位于内封面之后。
+% 
+%   若需自行指定声明页的位置，或使用 \pkg{pdfpages} 宏包插入
+%   已签署的声明页，可关闭该选项，并使用 \cs{declarationpage} 命令。
+%   详见第 \ref{subsubsection:declaration-page} 节。
 % \end{function}
-%
 %
 % \subsection{配置命令}\label{subsection:template-config-command}
 %
@@ -300,17 +383,15 @@
 %   \begin{syntax}
 %     \TNi{ecnusetup}\marg{键值对列表}
 %   \end{syntax}
-%   \cs{ecnusetup} 命令用于配置相关自定义选项。
-%   载入 \cls{ecnuthesis} 文档类后，本小节中的所有选项均可使用
-%   \cs{ecnusetup} 命令配置。
-%   该命令须写在导言区中。
+%   设置论文的基本信息及排版格式。该命令应在导言区使用。
+% 
+%   \meta{键值对列表} 中等号两侧的空格不影响配置结果。
+%   若配置项的值包含半角逗号，应使用花括号将整个值包裹起来。
+%   键值对列表中不应出现空行。
+% 
+%   \cs{ecnusetup} 命令可多次使用。若同一配置项被重复设置，
+%   则以最后一次设置的值为准。
 % \end{function}
-%
-% \cs{ecnusetup} 的参数是一组由半角逗号（即“|,|”）分隔的选项列表，
-% 列表中的选项通常为 \kvopt{\meta{key}}{\meta{value}} 的形式，我们称这种
-% 形式为键值，由键值组成的选项列表称为键值列表。键值中的 |=| 周围的
-% 空格不影响设置，但是键值列表之间不可以出现多余的空行。对于同一个选项，后面的
-% 设置将会覆盖前一个设置。
 %
 % 一些选项包含若干子选项（例如 \opt{style} 选项和 \opt{info} 选项）。
 % 此时，可选择这两种等价的设置方式来配置论文：
@@ -362,136 +443,138 @@
 %   \begin{syntax}
 %     \CFGKEY{clc} = \marg{中图分类号}
 %   \end{syntax}
-%   中图分类号（CLC）。
+%   设置论文的《中国图书馆分类法》分类号（CLC）。
 % \end{function}
 %
 % \begin{function}[rEXP]{info/secret-level}
 %   \begin{syntax}
 %     \CFGKEY{secret-level} = \marg{密级}
 %   \end{syntax}
-%   密级。
+%   设置论文的密级。默认为空。
 % \end{function}
 %
 % \begin{function}{info/title,info/title-en}
 %   \begin{syntax}
-%     \CFGKEY{title} = \marg{中文标题}
-%     \CFGKEY{title-en} = \marg{外文标题}
+%     \CFGKEY{title} = \marg{中文题目}
+%     \CFGKEY{title-en} = \marg{英文题目}
 %   \end{syntax}
-%   论文的中外文标题。可以在标题内部使用换行命令 |\\|。
+%   设置论文的中文题目和英文题目。题目较长时，可使用|\\|手动指定内封面中题目的换行位置。
 % \end{function}
 %
 % \begin{function}{info/author}
 %   \begin{syntax}
 %     \CFGKEY{author} = \marg{中文姓名}
 %   \end{syntax}
-%   作者的中文姓名。
+%   设置论文作者的中文姓名。
 % \end{function}
 %
 % \begin{function}[rEXP]{info/author-en}
 %   \begin{syntax}
-%     \CFGKEY{author-en} = \marg{外文姓名}
+%     \CFGKEY{author-en} = \marg{英文姓名}
 %   \end{syntax}
-%   作者的外文姓名。
+%   设置论文作者的英文姓名。用于英文内封面。
 % \end{function}
 % 
 % \begin{function}{info/student-id}
 %   \begin{syntax}
 %     \CFGKEY{student-id} = \marg{学号}
 %   \end{syntax}
-%   作者的学号。
+%   设置论文作者的学号。
 % \end{function}
 %
 % \begin{function}{info/department}
 %   \begin{syntax}
 %     \CFGKEY{department} = \marg{院系中文名称}
 %   \end{syntax}
-%   作者所在院系的中文名称。
+%   设置论文作者所在院系的中文名称。
 % \end{function}
 %
 % \begin{function}[rEXP]{info/department-en}
 %   \begin{syntax}
-%     \CFGKEY{department-en} = \marg{院系外文名称}
+%     \CFGKEY{department-en} = \marg{院系英文名称}
 %   \end{syntax}
-%   作者所在院系的外文名称。
+%   设置论文作者所在院系的英文名称。用于英文内封面。
 % \end{function}
 %
 % \begin{function}{info/major}
 %   \begin{syntax}
 %     \CFGKEY{major} = \marg{专业中文名称}
 %   \end{syntax}
-%   作者所在专业的中文名称。
+%   设置论文作者所学专业的中文名称。
+% 
+%   对于专业学位论文，该配置项用于填写“专业学位类别”。
 % \end{function}
 %
 % \begin{function}[rEXP]{info/major-en}
 %   \begin{syntax}
-%     \CFGKEY{major-en} = \marg{专业外文名称}
+%     \CFGKEY{major-en} = \marg{专业英文名称}
 %   \end{syntax}
-%   作者所在专业的外文名称。
+%   设置论文作者所学专业的英文名称。
+% 
+%   对于专业学位论文，该配置项用于填写“专业学位类别”。
 % \end{function}
 %
 % \begin{function}[rEXP]{info/field,info/field-en}
 %   \begin{syntax}
 %     \CFGKEY{field} = \marg{研究方向中文名称}
-%     \CFGKEY{field-en} = \marg{研究方向外文名称}
+%     \CFGKEY{field-en} = \marg{研究方向英文名称}
 %   \end{syntax}
-%   作者所在研究方向的中外文名称。用于填写博士、硕士学位论文内封面
-%   中的“研究方向”信息（学术学位）或“专业学位领域”信息（专业学位）。
+%   设置论文作者研究方向的中文名称和英文名称。
+% 
+%   对于学术学位论文，该两个配置项用于填写研究方向；
+%   对于专业学位论文，则用于填写专业学位领域。
 % \end{function}
 %
 % \begin{function}{info/supervisor}
 %   \begin{syntax}
 %     \CFGKEY{supervisor} = \marg{指导教师中文姓名}
 %   \end{syntax}
-%   论文指导教师姓名。用于填写内封面的“指导教师”信息。
+%   设置指导教师的中文姓名。
 % \end{function}
 %
 % \begin{function}[rEXP]{info/supervisor-en}
 %   \begin{syntax}
-%     \CFGKEY{supervisor-en} = \marg{指导教师外文姓名}
+%     \CFGKEY{supervisor-en} = \marg{指导教师英文姓名}
 %   \end{syntax}
-%   论文指导教师姓名。用于填写内封面的“指导教师”信息。
+%   设置指导教师的英文姓名。用于英文内封面。
 % \end{function}
 %
 % \begin{function}[EXP]{info/academic-title}
 %   \begin{syntax}
 %     \CFGKEY{academic-title} = \marg{职称}
 %   \end{syntax}
-%   论文指导教师职称。用于填写内封面的“职称”信息。
+%   设置指导教师的职称，例如“教授”或“副教授”。
 % \end{function}
 %
-% \begin{function}{info/year}
+% \begin{function}{info/year,info/month}
 %   \begin{syntax}
-%     \CFGKEY{year} = \meta{论文完成年份}
+%     \CFGKEY{year}   = \meta{论文完成年份}
+%     \CFGKEY{month}  = \meta{论文完成月份}
 %   \end{syntax}
-%   论文完成年份。用于填写内封面底部的年份信息。
-%   若该选项被省略，模板将调用当前年份。请注意，该选项没有花括号。
-% \end{function}
-%
-% \begin{function}{info/month}
-%   \begin{syntax}
-%     \CFGKEY{month} = \meta{论文完成月份}
-%   \end{syntax}
-%   论文完成月份。用于填写内封面底部的月份信息。
-%   若该选项被省略，模板将调用当前月份。请注意，该选项没有花括号。
+%   设置论文的完成年份和月份，用于生成内封面底部的日期。
+% 
+%   年份和月份均使用阿拉伯数字填写。
+%   未指定时，分别使用编译论文时的年份和月份。
 % \end{function}
 %
 % \begin{function}[EXP]{info/graduation-year}
 %   \begin{syntax}
 %     \CFGKEY{graduation-year} = \meta{毕业年份}
 %   \end{syntax}
-%   内封面毕业届别。用于填写内封面左上角的届别信息。
-%   若该选项被省略，模板将调用 \opt{year} 字段的值；
-%   若 \opt{year} 选项也被省略，模板将调用当前年份。
-%   请注意，该选项没有花括号。
+%   设置论文作者的毕业届别，用于生成内封面左上角的届别信息。
+%
+%   未指定时，默认使用 \opt{info/year} 的值。
+%   若同时省略 \opt{info/year}，则使用编译论文时的年份。
 % \end{function}
 %
 % \begin{function}{info/keywords,info/keywords-en}
 %   \begin{syntax}
 %     \CFGKEY{keywords} = \marg{中文关键词}
-%     \CFGKEY{keywords-en} = \marg{外文关键词}
+%     \CFGKEY{keywords-en} = \marg{英文关键词}
 %   \end{syntax}
-%   中外文关键词列表，用于填写中外文摘要页的关键词信息。
-%   请使用半角逗号（即“|,|”）分隔关键词。
+%   设置论文的中文关键词和英文关键词。
+% 
+%   各关键词之间使用半角逗号分隔，整个关键词列表使用花括号包裹。
 % \end{function}
 %
 % \subsubsection{论文格式设置}
@@ -510,24 +593,36 @@
 %
 % \begin{function}{style/numbering}
 %   \begin{syntax}
-%     \CFGKEY{numbering} = (arabic)|chinese
+%     \CFGKEY{numbering} = <(arabic)|chinese>
 %   \end{syntax}
-%   设置论文的章节编号样式。
+%   设置各级章节标题的编号样式。
 %   \begin{optdesc}
-%     \item[arabic] 使用阿拉伯数字进行编号（即理科要求）。
-%     \item[chinese] 使用中文数字进行编号（即文科要求）。
+%     \item[arabic] 采用以阿拉伯数字为主的章节编号样式，
+%       适用于理科论文。
+%     \item[chinese] 采用以中文数字为主的章节编号样式，
+%       适用于文科论文。
 %   \end{optdesc}
+% 
+%   各级标题的编号形式及排版格式随论文类型而异。
 % \end{function}
 %
 % \begin{function}[updated=2026-12-04]{style/font-cjk}
 %   \begin{syntax}
-%     \CFGKEY{font-cjk} = (auto)|mac|windows|ubuntu|yinshui|fandol
+%     \CFGKEY{font-cjk} = <(auto)|mac|windows|ubuntu|yinshui|fandol>
 %   \end{syntax}
-%   设置论文的中文字体。具体的各配置选项及其所对应的中文字体
-%   见表 \ref{table:font-cjk}。默认选项为 \opt{auto}，
-%   此时会根据操作系统自动配置：Windows 系统默认使用 \opt{windows}，
-%   macOS 系统默认使用 \opt{mac}，Ubuntu 系统默认使用 \opt{ubuntu}，
-%   其他情况下则默认使用 \opt{yinshui}。
+%   设置论文使用的中文字体方案。各字体方案所使用的字体
+%   见表 \ref{table:font-cjk}。
+% 
+%   选择 \opt{auto} 时，模板按照以下顺序确定字体方案：
+%   \begin{enumerate}
+%     \item 在 Windows 系统中使用 \opt{windows}；
+%     \item 在 macOS 系统中使用 \opt{mac}；
+%     \item 在其他系统中，若检测到 Noto Sans CJK SC 字体，
+%       则使用 \opt{ubuntu}；
+%     \item 若以上条件均不满足，则使用 \opt{yinshui}。
+%   \end{enumerate}
+% 
+%   手动指定字体方案时，请确保编译环境中已安装相应的字体。
 % \end{function}
 %
 % \begin{table}[ht]
@@ -552,17 +647,17 @@
 %       \footnotesize
 %       \item[1] Fandol 中文字体已于 2026 年 11 月 23 日被 CTAN 标记为
 %         \href{https://www.ctan.org/ctan-ann/id/awRPgHW7Hest3XHp@prptp}{obsolete（废弃）}
-%         并不再由 \TeX{} Live 分发，若需使用该字体请自行安装 Fandol 字体。
+%         并不再由 \TeX{} Live 分发。若需使用 \opt{fandol} 选项，请自行安装 Fandol 字体。
 %     \end{tablenotes}
 %   \end{threeparttable}
 % \end{table}
 %
 % \begin{function}{style/font}
 %   \begin{syntax}
-%     \CFGKEY{font} = times|(xits)|lm
+%     \CFGKEY{font} = <(lm)|times|xits>
 %   \end{syntax}
-%   设置论文的西文和数学字体。默认选项为 \opt{xits}。具体的各配置选项及其所对应的西文字体
-%   与数学字体见表 \ref{table:font} 。
+%   设置论文使用的西文字体和数学字体。各字体方案所使用的衬线字体、
+%   无衬线字体、等宽字体及数学字体见表 \ref{table:font}。
 % \end{function}
 %
 % \begin{table}[ht]
@@ -580,13 +675,19 @@
 %   \end{tabular}
 % \end{table}
 % 
-% \begin{function}[added = 2026-12-23]{style/float}
+% \begin{function}{style/footnote}
 %   \begin{syntax}
-%     \CFGKEY{float} = \marg{键值对列表}
-%     \CFGKEY{float}/\meta{key} = \meta{value}
+%     \CFGKEY{footnote} = <(plain)|xits|libertinus>
 %   \end{syntax}
-%   设置浮动体的编号样式。该选项包含若干子选项，
-%   可统一设置图表的编号样式，也可分别设置插图和表格的编号样式。
+%   设置脚注的编号样式。脚注在每页重新编号。
+%   \begin{optdesc}
+%     \item[plain] 使用普通阿拉伯数字。
+%     \item[xits] 使用 XITS 字体中的带圈数字和带圈字母。
+%       前 9 个脚注使用带圈数字，随后依次使用带圈小写字母和带圈大写字母。
+%     \item[libertinus] 使用 Libertinus Serif 字体中的带圈数字
+%       和带圈字母。前 20 个脚注使用带圈数字，
+%       随后依次使用带圈小写字母和带圈大写字母。
+%   \end{optdesc}
 % \end{function}
 % 
 % \begin{function}[added = 2026-12-23]{
@@ -595,20 +696,22 @@
 %   style/float/table-num-level
 % }
 %   \begin{syntax}
-%     \CFGKEY{float}/\CFGKEY{num-level}        = global|(chapter)|section
-%     \CFGKEY{float}/\CFGKEY{figure-num-level} = global|(chapter)|section
-%     \CFGKEY{float}/\CFGKEY{table-num-level}  = global|(chapter)|section
+%     \CFGKEY{num-level}        = <global|(chapter)|section>
+%     \CFGKEY{figure-num-level} = <global|(chapter)|section>
+%     \CFGKEY{table-num-level}  = <global|(chapter)|section>
 %   \end{syntax}
 %   设置浮动体的编号层级。
-%   其中，\opt{num-level} 同时设置插图和表格的编号层级，
+%   \opt{num-level} 可同时设置插图和表格的编号层级；而
 %   \opt{figure-num-level} 和 \opt{table-num-level}
-%   分别设置插图和表格的编号层级。支持的选项为：
+%   分别设置插图和表格的编号层级。
+%   各配置项按书写顺序依次生效，后设置的值覆盖先前的相应设置。
+% 
 %   \begin{optdesc}
 %     \item[global] 全文连续编号，如图 1、图 2。
 %     \item[chapter] 按章编号，如图 1.1、图 1.2。
 %     \item[section] 按节编号，如图 1.1.1、图 1.1.2。
 %   \end{optdesc}
-%   各子选项按书写顺序依次生效，后设置的选项将覆盖先前的相应设置。
+%   以上编号的分隔符可通过以下的 \opt{label-sep} 等配置项调整。
 % \end{function}
 % 
 % \begin{function}[added = 2026-12-23]{
@@ -617,311 +720,421 @@
 %   style/float/table-label-sep
 % }
 %   \begin{syntax}
-%     \CFGKEY{float}/\CFGKEY{label-sep}        = \marg{分隔符}
-%     \CFGKEY{float}/\CFGKEY{figure-label-sep} = \marg{分隔符}
-%     \CFGKEY{float}/\CFGKEY{table-label-sep}  = \marg{分隔符}
+%     \CFGKEY{label-sep}        = \marg{分隔符}
+%     \CFGKEY{figure-label-sep} = \marg{分隔符}
+%     \CFGKEY{table-label-sep}  = \marg{分隔符}
 %   \end{syntax}
 %   设置浮动体编号中各级序号之间的分隔符。
-%   本科生毕业论文默认为短横线“\texttt{-}”，
-%   研究生学位论文默认为句点“\texttt{.}”。
-%   当编号层级为 \opt{global} 时，该选项无效。
-%
-%   \opt{label-sep} 同时设置插图和表格的编号分隔符，
+%   \opt{label-sep} 可同时设置插图和表格的编号分隔符；而
 %   \opt{figure-label-sep} 和 \opt{table-label-sep}
 %   分别设置插图和表格的编号分隔符。
-% 
-%   各子选项按书写顺序依次生效，后设置的选项将覆盖先前的相应设置。
+%   各配置项按书写顺序依次生效，后设置的值覆盖先前的相应设置。
+%
+%   默认分隔符随论文类型而异：
+%   \begin{itemize}
+%     \item 本科生毕业论文使用短横线 \texttt{-}，如“图 1-1”；
+%     \item 博士、硕士学位论文使用句点 \texttt{.}，如“图 1.1”。
+%   \end{itemize}
+%   当编号层级为 \opt{global} 时，该配置项不影响编号结果。
 % \end{function}
+% 
+% 以下设置使插图按节编号、表格按章编号，
+% 并统一使用短横线作为编号分隔符。
+% \begin{latexcode}[moretexcs={\ecnusetup},
+%   emph={[2]style,float},
+%   emph={[3]num-level,figure-num-level,label-sep}]
+%   \ecnusetup{
+%     style/float = {
+%       num-level        = chapter,
+%       figure-num-level = section,
+%       label-sep        = {-},
+%     },
+%   }
+% \end{latexcode}
+% 此时，第 2 章第 3 节的第一幅插图编号为“图 2-3-1”，
+% 第 2 章的第一张表格编号为“表 2-1”。
+% 若交换 \opt{num-level} 和 \opt{figure-num-level}
+% 的设置顺序，则两者均按章编号。
 %
 % \begin{function}{style/bib-src}
 %   \begin{syntax}
 %     \CFGKEY{bib-src} = \marg{文件}
 %   \end{syntax}
-%   设置参考文献文件路径，可以是绝对路径或相对路径。
-%   由于参考文献使用 biber 进行处理，故必须明确给出该数据源文件的
-%   \file{.bib} 后缀名。
+%   指定参考文献数据源文件的路径。
+%   文件路径可以是绝对路径或相对路径，须包含 \file{.bib} 扩展名。
+%
+%   模板使用 \pkg{biblatex} 管理参考文献，并使用 Biber
+%   处理参考文献数据。参考文献列表由 \cs{printbibliography}
+%   命令生成。
 % \end{function}
 %
 % \begin{function}{style/logo-src}
 %   \begin{syntax}
 %     \CFGKEY{logo-src} = \marg{文件}
 %   \end{syntax}
-%   设置内封面校徽图案文件路径，可以是绝对路径或相对路径。
-%   若该值为空，则模板会调用模板附带的 \pkg{ecnuvi} 宏包绘制校徽图案；
-%   否则将使用指定路径所对应的图片文件作为内封面校徽图案插入。
+%   指定内封面所使用的校徽图案文件。
+%   文件路径可以是绝对路径或相对路径。
+%
+%   未指定该配置项或将其设置为空时，模板使用随附的
+%   \pkg{ecnuvi} 宏包绘制校徽图案。
+%   指定文件路径后，模板使用相应的图片文件。
 % \end{function}
 %
-% \section{编写论文内容}
+% \subsection{编写论文内容}
 %
-% 为符合论文的格式要求，\cls{ecnuthesis} 文档类提供了一系列命令与环境，
-% 方便用户完成学位论文内容的撰写工作。
-%
-% 一篇学位论文的内容通常由若干部分组成：
-% \begin{itemize}
+% 一篇学位论文通常由以下部分组成：
+% \begin{enumerate}
 %   \item 内封面；
-%   \item 论文原创性声明与论文使用授权声明页；
-%   \item 前置部分：中外文摘要、目录（包括插图目录和表格目录）；
-%   \item 正文部分：各个章节；
-%   \item 后置部分：参考文献、附录、后记（致谢）。
-% \end{itemize}
-% 本节将根据以上若干部分，分别介绍 \cls{ecnuthesis} 文档类所提供的
-% 相关命令与环境。
-% 
-% \subsection{标题配置项}
-% 
-% 本节所提供的部分环境提供\oarg{标题配置项}，用于进行局部的、与标题相关的设置。
-% 用户可使用逗号分隔的键值对列表作为可选参数传入该环境。
-% 
-% \begin{function}[added = 2026-05-28]{title}
-%   \begin{syntax}
-%     \CFG{title} = \marg{自定义标题}
-%   \end{syntax}
-%   设置该环境的标题。
-% \end{function}
-% 
-% \begin{function}[added=2026-05-28]{toc}
-%   \begin{syntax}
-%     \CFG{toc} = (true)|false
-%   \end{syntax}
-%   设置该环境的标题是否在目录中出现。默认在目录中出现。
-% \end{function}
-% 
-% \subsection{内封面}\label{subsection:innercover}
+%   \item 声明页；
+%   \item 答辩委员会成员名单页；
+%   \item 前置部分，包括中英文摘要、目录、插图目录和表格目录；
+%   \item 正文部分，包括论文的各章、节及其内容；
+%   \item 后置部分，包括参考文献、附录、致谢或后记。
+% \end{enumerate}
 %
-% 模板默认根据论文类型自动生成内封面。然而，有些院系可能对内封面的信息栏内容
-% 的排列顺序和预设标签文字有特殊的要求，或要求在内封面的信息栏中增加一些新的信息。
-% 为此，模板提供了 \cs{innercover} 命令，支持用户使用命令手动生成内封面，
-% 并支持用户自定义内封面的信息、排列顺序或字段的预设标签。
-% 若需调整内封面信息栏的字段、排列顺序或预设标签，可设置文档类选项
-% \opt{cover=false}，并在文档正文中、\cs{frontmatter} 之前
-% 使用 \cs{innercover} 命令手动生成内封面。
+% 各部分的具体组成及排列顺序取决于论文类型和所在院系的要求。
+% 本节介绍用于生成上述各部分的命令与环境。
+% 
+% \subsubsection{内封面}\label{subsection:innercover}
+%
+% 模板默认根据论文类型和学位类型自动生成内封面。
+% 若需调整内封面的生成位置、信息栏内容或字段排列顺序，
+% 可在载入文档类时设置 \opt{cover=false}，
+% 并使用以下命令手动生成内封面。
 %
 % \begin{function}{\innercover}
 %   \begin{syntax}
-%     \TNi{innercover}\oarg{lang=<(zh)|en>}
-%     \TNi{innercover}\oarg{lang=<(zh)|en>}\marg{信息栏内容}
+%     \TNi{innercover}[\CFGKEY{lang}=<(zh)|en>]
+%     \TNi{innercover}[\CFGKEY{lang}=<(zh)|en>]\marg{信息栏内容}
 %   \end{syntax}
-%   生成论文内封面。
+%   在当前位置生成一页内封面。
 %
-%   第一个参数为可选参数，用于指定内封面的语言，默认为
-%   \opt{lang=zh}。仅当 \opt{type=master} 或
-%   \opt{type=doctor} 时，\opt{lang=en} 方为有效。
+%   \meta{信息栏内容} 由若干 \cs{field} 和 \cs{addfield}
+%   命令组成，用于指定信息栏中的字段及其排列顺序。
+%   该参数可省略。省略时，模板根据论文类型、学位类型及
+%   内封面语言生成默认的信息栏。
 %
-%   第二个参数用于指定内封面信息栏的内容，由若干
-%   \cs{field} 和 \cs{addfield} 命令组成，以控制信息栏中
-%   各项信息的内容及排列顺序。此参数可省略，省略时将根据
-%   论文类型、学位类型及内封面语言采用相应的默认信息栏配置。
+%   \begin{optdesc}
+%     \item[lang] 指定内封面的语言。
+%       \opt{zh} 和 \opt{en} 分别表示中文和英文。
+%       英文内封面仅适用于博士、硕士学位论文。
+%   \end{optdesc}
 % \end{function}
 %
-% \begin{function}[added = 2026-10-06]{\field}
+% \begin{function}[added=2026-10-06]{\field}
 %   \begin{syntax}
 %     \TNi{field}\oarg{字段标签}\marg{字段名}
 %   \end{syntax}
-%   在内封面信息栏中插入一个预定义的信息字段。该命令仅可在
-%   \cs{innercover} 命令的 \meta{信息栏内容} 参数中使用。
+%   在内封面信息栏中插入一个预定义字段。
+%   该命令仅可在 \cs{innercover} 的
+%   \meta{信息栏内容} 参数中使用。
 %
-%   \meta{字段名} 用于指定待插入的信息字段，其可用取值取决于
-%   论文类型及学位类型，详见表 \ref{table:innercover-fields}。
-%   可选参数 \meta{字段标签} 用于覆盖该字段的默认标签，
-%   不影响字段值。若省略此参数，则使用该字段的默认标签。
+%   \meta{字段名} 指定待插入的字段。
+%   字段值取自 \opt{info} 配置组中的相应配置项，
+%   并根据内封面语言选择中文或英文内容。
+%   各预定义字段及其中文默认标签见表~\ref{table:innercover-fields}。
+%   \meta{字段标签} 用于指定字段的显示名称，不改变字段值。
+%   若省略该参数，则使用相应字段的默认标签。
 % \end{function}
-%
+% 
 % \begin{table}[htbp]
-%   \caption{内封面预定义信息字段及其中文默认标签}
+%   \caption{内封面预定义字段及其中文默认标签}
 %   \label{table:innercover-fields}
 %   \centering \small
 %   \begin{tabular}{@{}cccc@{}}
 %     \toprule
-%     \multirow{2}{*}{\textbf{字段名}} & \multirow{2}{*}{\textbf{\opt{type=bachelor}}} 
-%           & \multicolumn{2}{c}{\textbf{\opt{type=master}或\opt{type=doctor}}} \\
-%           &  & \opt{degree=academic}    & \opt{degree=professional}    \\ \midrule
-%     \opt{author}          & 姓名 & 学位申请人 & 学位申请人 \\
-%     \opt{student-id}      & 学号 & - & - \\
-%     \opt{department}      & 学院 & 院系 & 院系 \\
-%     \opt{major}           & 专业 & 专业 & 专业学位类别 \\
-%     \opt{field}           & - & 研究方向 & 专业学位领域 \\
-%     \opt{supervisor}      & 指导教师 & 指导教师 &指导教师 \\
-%     \opt{academic-title}  & 职称 & - & - \\ \bottomrule
+%     \multirow{2}{*}{\textbf{字段名}}
+%       & \multirow{2}{*}{\textbf{本科生毕业论文}}
+%       & \multicolumn{2}{c}{\textbf{博士、硕士学位论文}} \\
+%     \cmidrule(lr){3-4}
+%       & & 学术学位 & 专业学位 \\ \midrule
+%     \opt{author}         & 姓名     & 学位申请人 & 学位申请人 \\
+%     \opt{student-id}     & 学号     & ---        & --- \\
+%     \opt{department}     & 学院     & 院系       & 院系 \\
+%     \opt{major}          & 专业     & 专业       & 专业学位类别 \\
+%     \opt{field}          & ---      & 研究方向   & 专业学位领域 \\
+%     \opt{supervisor}     & 指导教师 & 指导教师   & 指导教师 \\
+%     \opt{academic-title} & 职称     & ---        & --- \\
+%     \bottomrule
 %   \end{tabular}
 % \end{table}
 %
-% \begin{function}[added = 2026-10-06]{\addfield}
+% \begin{function}[added=2026-10-06]{\addfield}
 %   \begin{syntax}
 %     \TNi{addfield}\marg{字段标签}\marg{字段值}
 %   \end{syntax}
-%   在内封面信息栏中插入一个自定义的信息字段。该命令仅可在
-%   \cs{innercover} 的 \meta{信息栏内容} 参数中使用。
-%   字段标签和字段值均由用户直接指定，不受预定义信息字段
-%   的限制。
+%   在内封面信息栏中插入一个自定义字段。
+%   该命令仅可在 \cs{innercover} 的
+%   \meta{信息栏内容} 参数中使用。
+%
+%   \meta{字段标签} 和 \meta{字段值} 分别指定字段的名称和内容，
+%   均由用户直接填写，不受预定义字段的限制。
 % \end{function}
 % 
-% 以下是一个在 \cs{innercover} 命令中使用 \cs{field} 和 \cs{addfield} 的例子。
+% 例如，对于博士、硕士学位论文，可使用以下命令依次生成
+% 中文和英文内封面。
+% \begin{latexcode}[moretexcs={\innercover},emph={[2]lang}]
+%   \innercover
+%   \innercover[lang=en]
+% \end{latexcode}
+% 若需自定义内封面的信息栏，可作如下设置：
 % \begin{latexcode}[moretexcs={\innercover,\field,\addfield}]
-%   \innercover{%
+%   \innercover{
 %     \field{author}
 %     \field[所在学院]{department}
 %     \addfield{研究方向}{大语言模型}
 %     \field{supervisor}
 %   }
 % \end{latexcode}
-% 此时，生成的中文内封面的信息栏仅包含上述四个字段，并按指定顺序排列。
-% 其中，\opt{department} 字段的标签被修改为“所在学院”，
-% “班级”为自定义字段，其余字段的值均取自 \opt{info}。
-% 
-% \subsection{答辩委员会成员名单页}\label{subsubsection:committee-page}
 %
-% \begin{function}[added = 2026-12-15]{\committeepage}
-%   \begin{syntax}
-%     \TNi{committeepage}\oarg{声明页配置项}\marg{成员名单}
-%   \end{syntax}
-%   生成博士、硕士学位论文答辩委员会成员名单页。
-%   当 \opt{type=bachelor} 时，模板发出警告并忽略此命令。
-%   成员名单参数可省略，此时生成空白名单页。
+% 此时，中文内封面的信息栏仅包含上述四个字段，
+% 并按命令的书写顺序排列。其中，\opt{department} 字段的
+% 标签被替换为“所在学院”，“研究方向”为自定义字段，
+% 其余字段的值均取自 \opt{info} 配置组。
 % 
-%   可选参数支持 \opt{file} 选项，用于指定扫描版声明页
-%   PDF 文件的路径；若未指定，则生成模板预定义的声明页。
-%   使用 \opt{file} 时，须在导言区加载 \pkg{pdfpages} 宏包。
+% \subsubsection{声明页}\label{subsubsection:declaration-page}
+%
+% 模板支持根据预设格式生成声明页，也支持插入已签署的声明页
+% PDF 文件。
+% 
+% \begin{function}{\declarationpage}
+%   \begin{syntax}
+%     \TNi{declarationpage}[\CFGKEY{file}=\meta{文件路径}]
+%   \end{syntax}
+%   在当前位置生成论文原创性声明与论文使用授权声明页。
+%
+%   \begin{optdesc}
+%     \item[file] 指定声明页的 PDF 文件路径。
+%       指定该选项后，模板直接插入相应文件的全部页面。
+%       若省略该选项，则根据论文类型生成预设的声明页。
+%       使用该选项前，须在导言区载入 \pkg{pdfpages} 宏包。
+%   \end{optdesc}
 % \end{function}
 % 
-% \begin{function}[added = 2026-12-15]{\committeepage,\committeemember}
+% \begin{function}[rEXP]{\aideclarationpage}
 %   \begin{syntax}
-%     \TNi{committeemember}\marg{成员姓名}\marg{成员职称}\marg{成员单位}\marg{备注}
+%     \TNi{aideclarationpage}[\CFGKEY{file}=\meta{文件路径}]
 %   \end{syntax}
-%   博士、硕士学位论文生成答辩委员会成员信息录入命令。
+%   在当前位置生成使用人工智能工具声明页。
+%
+%   \begin{optdesc}
+%     \item[file] 指定使用人工智能工具声明页的 PDF 文件路径。
+%       指定该选项后，模板直接插入相应文件的全部页面。
+%       若省略该选项，则生成预设的声明页。
+%       使用该选项前，须在导言区载入 \pkg{pdfpages} 宏包。
+%   \end{optdesc}
+% \end{function}
 % 
-%   每个 \cs{committeemember} 按输入顺序添加一行，依次填写姓名、职称、单位和备注。
-%   其中，备注可省略。该命令仅在 \cs{committeepage} 的参数内有效。
-%   成员不足五人时以空行补足五行，超过五人时保留全部成员。
+% \subsubsection{答辩委员会成员名单页}\label{subsubsection:committee-page}
 % 
-%   以下是一个在 \cs{committeepage} 命令中使用 \cs{committeemember} 的例子。
+% 模板支持根据预设格式生成博士、硕士学位论文的答辩委员会成员名单页，
+% 也支持插入已签署的声明页 PDF 文件。
+%
+% \begin{function}[rEXP,added=2026-12-15]{\committeepage}
+%   \begin{syntax}
+%     \TNi{committeepage}
+%     \TNi{committeepage}\marg{成员名单}
+%     \TNi{committeepage}[\CFGKEY{file}=\meta{文件路径}]
+%   \end{syntax}
+%   在当前位置生成答辩委员会成员名单页。
+%
+%   \meta{成员名单} 由若干 \cs{committeemember} 命令组成，
+%   各成员按录入顺序排列。成员不足五人时，模板以空行补足五行；
+%   超过五人时，保留全部成员信息。若省略该参数，
+%   则生成一页包含五个空行的名单页。
+%
+%   \begin{optdesc}
+%     \item[file] 指定答辩委员会成员名单页的 PDF 文件路径。
+%       指定该选项后，模板直接插入相应文件的全部页面，
+%       并忽略 \meta{成员名单} 参数。
+%       使用该选项前，须在导言区载入 \pkg{pdfpages} 宏包。
+%   \end{optdesc}
+% \end{function}
+% 
+% \begin{function}[rEXP,added=2026-12-15]{\committeemember}
+%   \begin{syntax}
+%     \TNi{committeemember}\marg{姓名}\marg{职称}\marg{单位}
+%     \TNi{committeemember}\marg{姓名}\marg{职称}\marg{单位}\marg{备注}
+%   \end{syntax}
+%   向答辩委员会成员名单中添加一名成员。
+%   该命令仅可在 \cs{committeepage} 的
+%   \meta{成员名单} 参数中使用。
+%
+%   前三个参数分别指定成员的姓名、职称和工作单位。
+%   若职称或工作单位名称较长，可使用|\\|手动指定换行位置。
+%   第四个参数用于指定成员的备注信息，例如“主席”。
+%   若省略该参数，则相应的单元格留空。
+% \end{function}
+% 
+% 例如，以下命令生成一页包含四名成员的答辩委员会成员名单，
+% 其中第一名成员的备注为“主席”，第五行留空。
 % \begin{latexcode}[moretexcs={\committeepage,\committeemember}]
 %   \committeepage{
 %     \committeemember{张三}{教授}{清华大学}{主席}
 %     \committeemember{李四}{教授级\\高级工程师}{北京大学}
-%     \committeemember{诸葛孔明}{青年研究员}{复旦大学}
-%     \committeemember{王五}{副教授}{中国科学院\\自动化研究所}
+%     \committeemember{王五}{研究员}{复旦大学}
+%     \committeemember{赵六}{副教授}{中国科学院\\自动化研究所}
 %   }
 % \end{latexcode}
-% 此时，生成的答辩委员会成员名单页包含四位成员，第五行为空。
-% \end{function}
+% 若已有答辩委员会成员名单页的扫描件，
+% 可使用以下命令直接插入相应的 PDF 文件。
+% \begin{latexcode}[moretexcs={\committeepage},emph={[2]file}]
+%   \committeepage[file={committee.pdf}]
+% \end{latexcode}
 %
-% \subsection{声明页}\label{subsubsection:declaration-page}
-% 
-% \begin{function}{\declarationpage}
-%   \begin{syntax}
-%     \TNi{declarationpage}\oarg{声明页配置项}
-%   \end{syntax}
-%   生成版权声明页。可选参数支持 \opt{file} 选项，用于指定扫描版声明页
-%   PDF 文件的路径；若未指定，则生成模板预定义的声明页。
-%   使用 \opt{file} 时，须在导言区加载 \pkg{pdfpages} 宏包。
-% \end{function}
-% 
-% \begin{function}{\aideclarationpage}
-%   \begin{syntax}
-%     \TNi{aideclarationpage}\oarg{声明页配置项}
-%   \end{syntax}
-%   生成使用人工智能工具声明页。目前仅支持在博士、硕士学位论文中使用。
-%   当 \opt{type=bachelor} 时，模板发出警告并忽略此命令。
-%   可选参数支持 \opt{file} 选项，用于指定扫描版声明页 PDF 文件的路径；
-%   若未指定，则生成模板预定义的声明页。
-%   使用 \opt{file} 时，须在导言区加载 \pkg{pdfpages} 宏包。
-% \end{function}
 %
-% \subsection{前置部分}\label{subsubsection:frontmatter}
+% \subsubsection{前置部分}\label{subsubsection:frontmatter}
 %
-% 前置部分包括中外文摘要、目录（包括插图目录和表格目录）。
+% 前置部分通常包括中英文摘要、目录、插图目录和表格目录。
 %
 % \begin{function}{\frontmatter}
 %   \begin{syntax}
 %     \TNii{frontmatter}
 %   \end{syntax}
-%   用于声明论文前置部分开始。
-%   使用 \cs{frontmatter} 命令后，前置部分的页码采用大写罗马字母，
-%   并且与正文分开计数。
+%   开始论文的前置部分。
+%
+%   该命令使后续内容另起一页，并将页码重置为大写罗马数字，
+%   从 I 开始计数。在双面排版模式下，前置部分从奇数页开始。
 % \end{function}
 %
-% \begin{function}{\tableofcontents,\listoftables,\listoffigures}
-%   用于生成目录、插图目录以及表格目录。
+% \begin{function}{\tableofcontents,\listoffigures,\listoftables}
+%   \begin{syntax}
+%     \TNii{tableofcontents}
+%     \TNii{listoffigures}
+%     \TNii{listoftables}
+%   \end{syntax}
+%   分别生成论文目录、插图目录和表格目录。
+%
+%   \cs{tableofcontents} 根据论文中的各级标题生成目录；
+%   \cs{listoffigures} 和 \cs{listoftables} 根据插图和表格的
+%   题注生成相应的目录。
+%
+%   首次编译或修改章节标题、题注及其排列顺序后，
+%   可能需要多次编译以更新目录及页码。
 % \end{function}
 %
 % \begin{function}[updated=2026-05-28]{abstract,abstractEN}
 %   \begin{syntax}
-%     \BEV{abstract}\oarg{标题配置项}
+%     \BEV{abstract}[\CFGKEY{title}=\meta{标题},\CFGKEY{toc}=<true|false>]
 %     \  \meta{中文摘要}
 %     \EEV{abstract}
-%     \BEV{abstractEN}\oarg{标题配置项}
-%     \  \meta{外文摘要}
+%     \BEV{abstractEN}[\CFGKEY{title}=\meta{标题},\CFGKEY{toc}=<true|false>]
+%     \  \meta{英文摘要}
 %     \EEV{abstractEN}
 %   \end{syntax}
-%   中外文摘要页环境。该环境会在摘要页的末尾自动添加关键词。
+%   分别排印中文摘要和英文摘要。
+%
+%   \begin{optdesc}
+%     \item[title] 指定摘要页的标题。
+%       本科生毕业论文默认使用相应语言的论文题目；
+%       博士、硕士学位论文默认分别使用“中文摘要”和“ABSTRACT”。
+%     \item[toc] 控制是否将摘要加入目录。
+%       本科生毕业论文默认为 \opt{true}，
+%       博士、硕士学位论文默认为 \opt{false}。
+%       设置为 \opt{false} 时，仍保留相应的 PDF 书签。
+%   \end{optdesc}
 % \end{function}
 %
-% \subsection{正文部分}\label{subsubsection:mainmatter}
+% \subsubsection{正文部分}\label{subsubsection:mainmatter}
+%
+% 正文部分由若干章、节及其下级标题组成。
+% 可使用 \cs{chapter}、\cs{section}、\cs{subsection} 等
+% 命令组织正文内容。
 %
 % \begin{function}{\mainmatter}
 %   \begin{syntax}
 %     \TNii{mainmatter}
 %   \end{syntax}
-%   用于声明论文正文部分开始。使用 \cs{mainmatter} 命令后，
-%   正文部分的页码采用阿拉伯数字。
+%   开始论文的正文部分。
+%
+%   该命令使后续内容另起一页，并将页码重置为阿拉伯数字，
+%   从 1 开始计数。在双面排版模式下，正文部分从奇数页开始。
 % \end{function}
 %
 % \begin{function}[EXP]{\bicaption}
 %   \begin{syntax}
-%     \TNi{bicaption}\marg{中文题注}\marg{外文题注}
+%     \TNi{bicaption}\marg{中文题注}\marg{英文题注}
 %   \end{syntax}
-%   本科生毕业论文中插图和表格的中外文对照题注。
-%   与 \cs{caption} 命令类似，仅需在 \env{figure} 和 \env{table}
-%   环境中的合适位置编写该命令即可。
-%   以下是一个使用中外文对照题注的示例：
-% \begin{latexcode}[moretexcs={\includegraphics,\bicaption},emph={[1]figure}]
-%   \begin{figure}[htb]
-%     \centering
-%     \includegraphics[width=.5\textwidth]{component-deployment.png}
-%     \bicaption{组件分布图}{Component Deployment}
-%   \end{figure}
-% \end{latexcode}
+%   为插图或表格添加中英文对照题注。
+% 
+%   该命令由 \pkg{bicaption} 宏包提供，
+%   可在 \env{figure} 或 \env{table} 等浮动体环境中使用，
+%   两个参数分别指定中文题注和英文题注。中英文题注共用同一编号。
 % \end{function}
 %
+% \subsubsection{后置部分}\label{subsubsection:backmatter}
 %
-% \subsection{后置部分}\label{subsubsection:backmatter}
-%
-% 后置部分包括参考文献列表、附录以及致谢等。
+% 后置部分通常包括参考文献、附录、致谢或后记。
 %
 % \begin{function}{\backmatter}
 %   \begin{syntax}
 %     \TNii{backmatter}
 %   \end{syntax}
-%   用于声明论文后置部分开始。
+%   开始论文的后置部分。
+%
+%   该命令使后续内容另起一页，并调整章节标题的编号方式。
+%   后置部分的章标题不再编号，节标题采用独立的阿拉伯数字编号。
+%
+%   后置部分沿用正文部分的页码。
+%   在双面排版模式下，后置部分从奇数页开始。
 % \end{function}
 %
 % \begin{function}{\printbibliography}
 %   \begin{syntax}
 %     \TNi{printbibliography}
 %   \end{syntax}
-%   用于生成参考文献列表。
+%   在当前位置生成参考文献列表。
+%
+%   参考文献数据源由 \opt{style/bib-src} 指定。
+%   默认情况下，参考文献列表仅包含论文中已引用的文献。
+%
+%   该命令由 \pkg{biblatex} 宏包提供。
+%   使用参考文献时，需调用 Biber 处理文献数据，
+%   具体编译方法见第~\ref{subsection:compile-doc}~节。
 % \end{function}
 %
 % \begin{function}[updated=2026-05-28]{appendix}
 %   \begin{syntax}
-%     \BEV{appendix}\oarg{标题配置项}
-%     \  \meta{附录}
+%     \BEV{appendix}[\CFGKEY{title}=\meta{标题},\CFGKEY{toc}=<(true)|false>]
+%     \  \meta{附录内容}
 %     \EEV{appendix}
 %   \end{syntax}
-%   附录环境。
+%   排印论文附录页。
+%
+%   每次进入该环境时，节编号重新计数。
+%   本科生毕业论文的附录正文采用五号字。
+%
+%   \begin{optdesc}
+%     \item[title] 指定附录页的标题，默认为“附录”。
+%     \item[toc] 控制是否将附录标题加入目录。设置为 \opt{false} 时，
+%       仍保留相应的 PDF 书签。
+%   \end{optdesc}
 % \end{function}
 %
 % \begin{function}[updated=2026-05-28]{acknowledgement}
 %   \begin{syntax}
-%     \BEV{acknowledgement}\oarg{标题配置项}
-%     \  \meta{致谢}
+%     \BEV{acknowledgement}[\CFGKEY{title}=\meta{标题},\CFGKEY{toc}=<(true)|false>]
+%     \  \meta{致谢内容}
 %     \EEV{acknowledgement}
 %   \end{syntax}
-%   致谢环境。
+%   排印论文的致谢页。
+%
+%   \begin{optdesc}
+%     \item[title] 指定致谢页的标题。
+%       本科生毕业论文默认为“致谢”，
+%       博士、硕士学位论文默认为“后记”。
+%     \item[toc] 控制是否将标题加入目录。
+%       设置为 \opt{false} 时，仍保留相应的 PDF 书签。
+%   \end{optdesc}
 % \end{function}
 %
 % \section{宏包依赖情况}
+% 
+% 本节将列出 \cls{ecnuthesis} 直接依赖的文档类及宏包，
+% 不包括由这些文档类和宏包间接载入的依赖项。
 %
+% \subsection{基本依赖}
+% 
 % \cls{ecnuthesis} 在任何情况下均会显式调用以下宏包或文档类：
 % \begin{itemize}
 %   \item \pkg{xparse} 宏包、\pkg{xtemplate} 宏包以及 \pkg{l3keys2e} 宏包，
@@ -932,13 +1145,23 @@
 %   \item \pkg{geometry} 宏包，用于调整页面尺寸。
 %   \item \pkg{fancyhdr} 宏包，用于设置页眉和页脚。
 %   \item \pkg{footmisc} 宏包，用于设置脚注。
+%   \item \pkg{graphicx} 宏包，用于提供图形插入及变换功能。
 %   \item \pkg{caption} 宏包，用于设置图片与表格的题注。
-%   \item \pkg{bicaption} 宏包，用于支持中外文对照版题注。
+%   \item \pkg{bicaption} 宏包，用于支持中英文对照版题注。
 %   \item \pkg{xcolor} 宏包，用于提供彩色支持。
-%   \item \pkg{xeCJKfntef} 宏包，用于实现内封面页的中文下划线。
 %   \item \pkg{titletoc} 宏包，用于设置目录格式。
 %   \item \pkg{biblatex} 宏包，用于参考文献的格式设置，并依赖 biber 程序。
 %   \item \pkg{hyperref} 宏包，用于提供交叉引用、超链接以及电子书签等功能。
+% \end{itemize}
+% 
+% \subsection{条件依赖}
+%
+% \cls{ecnuthesis} 会根据编译引擎及用户的配置，自动载入以下宏包：
+% \begin{itemize}
+%   \item \pkg{xeCJKfntef} 宏包，使用 \XeLaTeX{} 编译时载入，
+%     用于处理中文下划线。
+%   \item \pkg{ulem} 宏包，使用 \LuaLaTeX{} 编译时载入，
+%     用于处理下划线。
 % \end{itemize}
 %
 % \end{documentation}
@@ -2385,7 +2608,7 @@
   }
 %    \end{macrocode}
 %
-% 设置外文标题的名称。
+% 设置英文标题的名称。
 %    \begin{macrocode}
 \captionsetup [ figure ] [ bi-second ] { name=Figure }
 \captionsetup [ table  ] [ bi-second ] { name=Table  }
@@ -2640,8 +2863,8 @@
 %   \l_@@_info_academictitle_zh_tl,
 %   \l_@@_info_keywords_zh_clist,
 %   \l_@@_info_keywords_en_clist}
-% 封面所需的一些字段（中外文标题、作者姓名、学号、院系、专业、
-% 导师姓名、导师职称、中外文关键词）。
+% 封面所需的一些字段（中英文标题、作者姓名、学号、院系、专业、
+% 导师姓名、导师职称、中英文关键词）。
 %    \begin{macrocode}
 \clist_map_inline:nn
   {
@@ -2730,7 +2953,7 @@
 % \end{macro}
 %
 % \begin{macro}{info/title,info/title-en}
-% 论文的中外文标题。
+% 论文的中英文标题。
 %    \begin{macrocode}
     title           .code:n       = { \@@_set_title:nn { title_zh } {#1} },
     title-en        .code:n       = { \@@_set_title:nn { title_en } {#1} },
@@ -2792,7 +3015,7 @@
 % \end{macro}
 %
 % \begin{macro}{info/keywords,info/keywords-en}
-% 论文中外文关键词。
+% 论文中英文关键词。
 %    \begin{macrocode}
     keywords        .clist_set:N  = \l_@@_info_keywords_zh_clist,
     keywords-en     .clist_set:N  = \l_@@_info_keywords_en_clist,
@@ -3146,7 +3369,7 @@
 % \end{macro}
 %
 % \begin{macro}{\@@_pg_title_fixed_ht_box:nnn}
-% 博士、硕士学位论文封面中外文标题盒子（带下划线）。
+% 博士、硕士学位论文封面中英文标题盒子（带下划线）。
 % \begin{arguments}
 %   \item 标题容器排版宽度
 %   \item 标题容器每行标题盒子的固定高度
@@ -3205,7 +3428,7 @@
 % \end{macro}
 %
 % \begin{macro}{\@@_cover_pg_title:,\@@_cover_pg_title_en:}
-% 博士、硕士学位论文封面中外文标题部件。
+% 博士、硕士学位论文封面中英文标题部件。
 %    \begin{macrocode}
 \cs_new_protected:Npn \@@_cover_pg_title:
   {
@@ -3684,7 +3907,7 @@
   }
 %    \end{macrocode}
 %
-% 博士、硕士学位论文外文内封面。
+% 博士、硕士学位论文英文内封面。
 %    \begin{macrocode}
 \@@_declare_element:nn { cover-pg-en-top }
   {
@@ -4816,7 +5039,7 @@
 %
 % \begin{environment}{abstract}
 % \begin{environment}{abstractEN}
-% 定义中外文摘要环境。
+% 定义中英文摘要环境。
 %    \begin{macrocode}
 \RenewDocumentEnvironment { abstract } { O { } }
   { \@@_abstract_begin:n {#1} } { \@@_abstract_end: }
@@ -4827,7 +5050,7 @@
 % \end{environment}
 %
 % \begin{macro}{\@@_abstract_begin:n,\@@_abstract_en_begin:n}
-% 中外文摘要页环境起始部分。在环境起始部分手动添加中外文标题。
+% 中英文摘要页环境起始部分。在环境起始部分手动添加中英文标题。
 %
 % 在本科生毕业论文中，需将“摘要”（“Abstract”）添加至目录；摘要部分字体大小为五号。
 %    \begin{macrocode}
@@ -4915,7 +5138,7 @@
 % \end{macro}
 %
 % \begin{macro}{\@@_keywords:nNnn}
-% 中外文摘要页关键词。
+% 中英文摘要页关键词。
 %    \begin{macrocode}
 \cs_new_protected:Npn \@@_keywords:nNnn #1#2#3#4
   {

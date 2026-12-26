@@ -27,7 +27,7 @@ ecnuthesis（East China Normal University LaTeX Thesis Template）是华东师�
 
 ### 使用教程
 
-请参阅 [Release](https://github.com/Koyamin/ecnuthesis/releases) 页的 [ecnuthesis.pdf](https://github.com/Koyamin/ecnuthesis/releases/latest/download/ecnuthesis.pdf)。
+请参阅 [Release](https://github.com/Koyamin/ecnuthesis/releases) 页的模板使用文档 `ecnuthesis.pdf`。
 
 ### 帮助
 
@@ -75,7 +75,7 @@ Please install the latest TeX Live distribution and compile with XeLaTeX or LuaL
 
 ### Guide
 
-Please refer to the [ecnuthesis.pdf](https://github.com/Koyamin/ecnuthesis/releases/latest/download/ecnuthesis.pdf) on the [Release](https://github.com/Koyamin/ecnuthesis/releases) page.
+Please refer to the documentation file `ecnuthesis.pdf` on the [Release](https://github.com/Koyamin/ecnuthesis/releases) page.
 
 ### Help
 

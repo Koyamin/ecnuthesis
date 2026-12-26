@@ -38,8 +38,9 @@
   threeparttable,
 }
 \geometry{
-  left   = 1.85 in,
-  right  = 0.85 in,
+  left   = 2 in,
+  right  = 0.70 in,
+  marginparwidth = 135 pt,
   top    = 1.25 in,
   bottom = 1.00 in
 }
@@ -92,16 +93,29 @@
     runin         = false,
   }
 }
-\definecolor{color-ecnu-red}{RGB}{164,31,53}
-\definecolor{color-ecnu-dark-gray}{RGB}{85,87,89}
-\definecolor{color-ecnu-bronze}{RGB}{134,117,77}
-\definecolor{color-ecnu-light-gray}{RGB}{142,144,144}
-\definecolor{color-ecnu-pink}{RGB}{255,99,125}
-\definecolor{color-ecnu-purple}{RGB}{170,123,201}
-\definecolor{color-ecnu-blue}{RGB}{64,180,229}
-\definecolor{color-ecnu-teal}{RGB}{34,211,197}
-\definecolor{color-ecnu-lime}{RGB}{207,219,0}
-\definecolor{color-ecnu-orange}{RGB}{255,184,25}
+% ECNU Theme Colors
+\definecolor{color-ecnu-red}        {RGB}{164,31,53}
+\definecolor{color-ecnu-dark-gray}  {RGB}{85,87,89}
+\definecolor{color-ecnu-bronze}     {RGB}{134,117,77}
+\definecolor{color-ecnu-light-gray} {RGB}{142,144,144}
+\definecolor{color-ecnu-pink}       {RGB}{255,99,125}
+\definecolor{color-ecnu-purple}     {RGB}{170,123,201}
+\definecolor{color-ecnu-blue}       {RGB}{64,180,229}
+\definecolor{color-ecnu-teal}       {RGB}{34,211,197}
+\definecolor{color-ecnu-lime}       {RGB}{207,219,0}
+\definecolor{color-ecnu-orange}     {RGB}{255,184,25}
+% Code colors for ecnuthesis
+\colorlet{color-code-background}    {color-ecnu-light-gray!6!white}
+\colorlet{color-code-border}        {color-ecnu-red}
+\colorlet{color-code-text}          {color-ecnu-dark-gray!60!black}
+\colorlet{color-code-comment}       {color-ecnu-dark-gray!80!white}
+\colorlet{color-code-string}        {color-ecnu-teal!50!black}
+\colorlet{color-code-command}       {color-ecnu-red}
+\colorlet{color-code-kernel}        {color-ecnu-purple!70!black}
+\colorlet{color-code-function}      {color-ecnu-blue!60!black}
+\colorlet{color-code-environment}   {color-ecnu-teal!50!black}
+\colorlet{color-code-key}           {color-ecnu-red!85!white}
+\colorlet{color-code-value}         {color-ecnu-teal!50!black}
 \ifxetex
   \let\ecnudocverbaddon\xeCJKVerbAddon
   \def\ecnudisableecglue{\xeCJKsetup{CJKecglue}}
@@ -134,7 +148,10 @@
 \ctex_patch_cmd_once:NnnnTF \__codedoc_function_descr_start:w
   { }
   { \noindent }
-  { \skip_vertical:n { -\parskip } \noindent }
+  {
+    \dim_zero:N \parindent
+    \skip_vertical:n { -\parskip } \noindent
+  }
   { \iow_term:n { *** ~ SUCCESS ~ *** } }
   { \iow_term:n { *** ~ FAIL ~ *** } }
 % l3doc 会在 function 环境的 syntax 和 descr 盒子中间加上 medskipamount 的距离。
@@ -308,24 +325,26 @@
   {\texttt{#1\breakablethinspace=\breakablethinspace#2}}
 % \env{syntax} 中高亮显示键名
 \DeclareDocumentCommand\OPTKEY{m}
-  {\textcolor{color-ecnu-red}{#1}}
+  {\textcolor{color-code-key}{#1}}
 \DeclareDocumentCommand\CFG{m}
-  {\textcolor{color-ecnu-red}{#1}}
+  {\textcolor{color-code-key}{#1}}
 \DeclareDocumentCommand\CFGKEY{m}
-  {\textcolor{color-ecnu-red}{#1}}
+  {\textcolor{color-code-key}{#1}}
 \DeclareDocumentCommand\TNi{m}
-  {\textcolor{color-ecnu-blue!70!violet}{\tn{#1}}}
+  {\textcolor{color-code-kernel}{\tn{#1}}}
 \DeclareDocumentCommand\TNii{m}
-  {\textcolor{color-ecnu-bronze!70!color-ecnu-red}{\tn{#1}}}
+  {\textcolor{color-code-command}{\tn{#1}}}
 \DeclareDocumentCommand\ENV{m}
-  {\textcolor{color-ecnu-orange!70!color-ecnu-red}{#1}}
+  {\textcolor{color-code-environment}{#1}}
 \DeclareDocumentCommand\BEV{m}
   {\TNi{begin}\{\ENV{#1}\}}
 \DeclareDocumentCommand\EEV{m}
   {\TNi{end}\{\ENV{#1}\}}
 % 定义若干代码样式
 \lstdefinestyle{style@base}{
-  basicstyle        = \small\ttfamily\color{color-ecnu-dark-gray!55!black},
+  basicstyle        = \small\ttfamily\color{color-code-text},
+  frame             = l,
+  rulecolor         = \color{color-code-border},
   columns           = flexible,
   keepspaces        = true,
   lineskip          = 0 pt,
@@ -337,28 +356,26 @@
   showstringspaces  = false,
   gobble            = 4,
   escapeinside      = {(*}{*)},
-  backgroundcolor   = \color{color-ecnu-light-gray!5},
-  stringstyle       = \color{green!40!black!100},
-  commentstyle      = \slshape\color{color-ecnu-light-gray!70}
+  backgroundcolor   = \color{color-code-background},
+  stringstyle       = \color{color-code-string},
+  commentstyle      = \slshape\color{color-code-comment},
 }
 \lstdefinestyle{style@shell}{
-  style     = style@base,
-  frame     = l,
-  rulecolor = \color{color-ecnu-red},
-  language  = bash,
+  style        = style@base,
+  language     = bash,
+  alsoletter   = {-},
+  keywordstyle = \color{color-code-command},
 }
 \lstdefinestyle{style@latex}{
   style       = style@base,
-  frame       = l,
-  rulecolor   = \color{color-ecnu-red},
   language    = [LaTeX]TeX,
   alsoletter  = {*, -},
-  texcsstyle  = *\color{color-ecnu-blue!70!violet},
-  texcsstyle  = *[2]\color{color-ecnu-bronze!70!color-ecnu-red},
-  texcsstyle  = *[3]\color{red!40!black},
-  emphstyle   = [1]\color{color-ecnu-orange!70!color-ecnu-red},
-  emphstyle   = [2]\color{color-ecnu-red!70},
-  emphstyle   = [3]\color{color-ecnu-red!70},
+  texcsstyle  = *\color{color-code-kernel},
+  texcsstyle  = *[2]\color{color-code-command},
+  texcsstyle  = *[3]\color{color-code-function},
+  emphstyle   = [1]\color{color-code-environment},
+  emphstyle   = [2]\color{color-code-key},
+  emphstyle   = [3]\color{color-code-key},
 }
 \lstnewenvironment{latexcode}[1][]{%
   \lstset{style=style@latex, #1}}{}
