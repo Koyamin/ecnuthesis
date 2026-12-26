@@ -9,6 +9,7 @@
 ### Added
 
 - 新增 `style/float` 接口，支持统一或分别设置图、表的编号层级（全文、章、节）以及编号分隔符
+- 新增宋体、黑体、仿宋、楷书字体切换命令
 
 ## [1.3] - 2026-12-20
 
@@ -156,9 +157,9 @@
 
 在 `style` 设置中增加了 `fontMath` 的设置接口，以便使用者更加方便地更换数学公式字体。
 
-[1.3]: https://github.com/Koyamin/ECNUThesis/releases/tag/v1.3
-[1.2]: https://github.com/Koyamin/ECNUThesis/releases/tag/v1.2
-[1.1]: https://github.com/Koyamin/ECNUThesis/releases/tag/v1.1
-[1.0]: https://github.com/Koyamin/ECNUThesis/releases/tag/v1.0
-[0.3]: https://github.com/Koyamin/ECNUThesis/releases/tag/v0.3
-[0.1.5]: https://github.com/Koyamin/ECNUThesis/releases/tag/v0.1.5
+[1.3]: https://github.com/Koyamin/ecnuthesis/releases/tag/v1.3
+[1.2]: https://github.com/Koyamin/ecnuthesis/releases/tag/v1.2
+[1.1]: https://github.com/Koyamin/ecnuthesis/releases/tag/v1.1
+[1.0]: https://github.com/Koyamin/ecnuthesis/releases/tag/v1.0
+[0.3]: https://github.com/Koyamin/ecnuthesis/releases/tag/v0.3
+[0.1.5]: https://github.com/Koyamin/ecnuthesis/releases/tag/v0.1.5
