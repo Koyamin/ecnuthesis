@@ -2886,7 +2886,7 @@ Completed box being shipped out [2]
 ....\hbox(59.42732+53.40483)x416.83289
 .....\glue(\leftskip) 0.0 plus 1.0fil
 .....\vbox(59.42732+53.40483)x416.83289
-......\hbox(9.03375+3.42328)x416.83289, glue set 11.19766fil
+......\hbox(9.03375+3.42328)x416.83289, glue set 13.64279fil
 .......\glue(\leftskip) 0.0 plus 1.0fil
 .......\hbox(0.0+0.0)x0.0
 .......\hbox(9.03375+3.01123)x126.38815
@@ -2896,14 +2896,14 @@ Completed box being shipped out [2]
 .......\rule(*+*)x0.0
 .......\penalty 10000
 .......\glue -0.24089
-.......\leaders 268.5312
+.......\leaders 263.64095
 ........\rule(-2.92328+3.42328)x*
 .......\glue -0.24089
-.......\kern -268.04942
-.......\hbox(8.4315+2.42104)x268.04942
+.......\kern -263.15916
+.......\hbox(8.4315+2.42104)x263.15916
 ........\kern -0.00005
 ........\kern 0.00005
-........\hbox(8.4315+2.42104)x268.04942
+........\hbox(8.4315+2.42104)x263.15916
 .........\glue 0.0 plus 1.0fil
 .........\TU/lmr/bx/n/12.045 School
 .........\glue 4.51688 plus 2.25844 minus 1.50562
@@ -2915,9 +2915,7 @@ Completed box being shipped out [2]
 .........\glue 4.51688 plus 2.25844 minus 1.50562
 .........\TU/lmr/bx/n/12.045 and
 .........\glue 4.51688 plus 2.25844 minus 1.50562
-.........\TU/lmr/bx/n/12.045 Tec
-.........\glue 4.51688 plus 2.25844 minus 1.50562
-.........\TU/lmr/bx/n/12.045 hnology
+.........\TU/lmr/bx/n/12.045 Technology
 .........\kern -0.0002
 .........\kern 0.0002
 .........\glue 0.0 plus 1.0fil
@@ -2929,7 +2927,7 @@ Completed box being shipped out [2]
 ......\glue(\parskip) 0.0
 ......\glue(\parskip) 0.0
 ......\glue(\baselineskip) 13.26309
-......\hbox(8.40741+3.42328)x416.83289, glue set 11.19766fil
+......\hbox(8.40741+3.42328)x416.83289, glue set 13.64279fil
 .......\glue(\leftskip) 0.0 plus 1.0fil
 .......\hbox(0.0+0.0)x0.0
 .......\hbox(8.26286+2.40898)x126.38815, glue set 80.31604fil
@@ -2939,14 +2937,14 @@ Completed box being shipped out [2]
 .......\rule(*+*)x0.0
 .......\penalty 10000
 .......\glue -0.24089
-.......\leaders 268.5312
+.......\leaders 263.64095
 ........\rule(-2.92328+3.42328)x*
 .......\glue -0.24089
-.......\kern -268.04942
-.......\hbox(8.40741+2.42104)x268.04942
+.......\kern -263.15916
+.......\hbox(8.40741+2.42104)x263.15916
 ........\kern -0.00005
 ........\kern 0.00005
-........\hbox(8.40741+2.42104)x268.04942, glue set 31.63017fil
+........\hbox(8.40741+2.42104)x263.15916, glue set 29.18504fil
 .........\glue 0.0 plus 1.0fil
 .........\TU/lmr/bx/n/12.045 Computer
 .........\glue 4.51688 plus 2.25844 minus 1.50562
@@ -2966,7 +2964,7 @@ Completed box being shipped out [2]
 ......\glue(\parskip) 0.0
 ......\glue(\parskip) 0.0
 ......\glue(\baselineskip) 13.26309
-......\hbox(8.40741+3.42328)x416.83289, glue set 11.19766fil
+......\hbox(8.40741+3.42328)x416.83289, glue set 13.64279fil
 .......\glue(\leftskip) 0.0 plus 1.0fil
 .......\hbox(0.0+0.0)x0.0
 .......\hbox(8.35922+0.14453)x126.38815, glue set 3.70985fil
@@ -2978,14 +2976,14 @@ Completed box being shipped out [2]
 .......\rule(*+*)x0.0
 .......\penalty 10000
 .......\glue -0.24089
-.......\leaders 268.5312
+.......\leaders 263.64095
 ........\rule(-2.92328+3.42328)x*
 .......\glue -0.24089
-.......\kern -268.04942
-.......\hbox(8.40741+2.42104)x268.04942
+.......\kern -263.15916
+.......\hbox(8.40741+2.42104)x263.15916
 ........\kern -0.00005
 ........\kern 0.00005
-........\hbox(8.40741+2.42104)x268.04942, glue set 68.58423fil
+........\hbox(8.40741+2.42104)x263.15916, glue set 66.1391fil
 .........\glue 0.0 plus 1.0fil
 .........\TU/lmr/bx/n/12.045 Computer
 .........\glue 4.51688 plus 2.25844 minus 1.50562
@@ -3000,8 +2998,8 @@ Completed box being shipped out [2]
 ......\glue 0.0
 ......\glue(\parskip) 0.0
 ......\glue(\parskip) 0.0
-......\glue(\baselineskip) 12.63675
-......\hbox(9.03375+3.42328)x416.83289, glue set 11.19766fil
+......\glue(\baselineskip) 13.26309
+......\hbox(8.40741+3.42328)x416.83289, glue set 13.64279fil
 .......\glue(\leftskip) 0.0 plus 1.0fil
 .......\hbox(0.0+0.0)x0.0
 .......\hbox(8.40741+0.14453)x126.38815, glue set 55.81651fil
@@ -3011,20 +3009,15 @@ Completed box being shipped out [2]
 .......\rule(*+*)x0.0
 .......\penalty 10000
 .......\glue -0.24089
-.......\leaders 268.5312
+.......\leaders 263.64095
 ........\rule(-2.92328+3.42328)x*
 .......\glue -0.24089
-.......\kern -268.04942
-.......\hbox(9.03375+3.02328)x268.04942
+.......\kern -263.15916
+.......\hbox(0.0+0.0)x263.15916
 ........\kern -0.00005
 ........\kern 0.00005
-........\hbox(9.03375+3.02328)x268.04942, glue set 87.89839fil
+........\hbox(0.0+0.0)x263.15916, glue set 131.57959fil
 .........\glue 0.0 plus 1.0fil
-.........\TU/lmr/bx/n/12.045 (Author
-.........\glue 4.51688 plus 2.25844 minus 1.50562
-.........\TU/lmr/bx/n/12.045 Name)
-.........\kern -0.0002
-.........\kern 0.0002
 .........\glue 0.0 plus 1.0fil
 .......\kern 0.0
 .......\penalty 10000
@@ -3034,7 +3027,7 @@ Completed box being shipped out [2]
 ......\glue(\parskip) 0.0
 ......\glue(\parskip) 0.0
 ......\glue(\baselineskip) 13.239
-......\hbox(8.4315+3.42328)x416.83289, glue set 11.19766fil
+......\hbox(8.4315+3.42328)x416.83289, glue set 13.64279fil
 .......\glue(\leftskip) 0.0 plus 1.0fil
 .......\hbox(0.0+0.0)x0.0
 .......\hbox(8.40741+2.33672)x126.38815, glue set 53.3232fil
@@ -3044,14 +3037,14 @@ Completed box being shipped out [2]
 .......\rule(*+*)x0.0
 .......\penalty 10000
 .......\glue -0.24089
-.......\leaders 268.5312
+.......\leaders 263.64095
 ........\rule(-2.92328+3.42328)x*
 .......\glue -0.24089
-.......\kern -268.04942
-.......\hbox(8.4315+0.14453)x268.04942
+.......\kern -263.15916
+.......\hbox(8.4315+0.14453)x263.15916
 ........\kern -0.00005
 ........\kern 0.00005
-........\hbox(8.4315+0.14453)x268.04942, glue set 102.40057fil
+........\hbox(8.4315+0.14453)x263.15916, glue set 99.95544fil
 .........\glue 0.0 plus 1.0fil
 .........\TU/lmr/bx/n/12.045 Prof.
 .........\glue 6.02249 plus 6.77531 minus 0.50186
