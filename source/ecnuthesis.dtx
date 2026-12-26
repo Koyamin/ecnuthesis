@@ -1440,15 +1440,13 @@
   }
 %    \end{macrocode}
 %    
-% 使用 \cs{field} 时，若省略字段标签且当前内封面未定义相应的默认标签，
-% 则报告错误并提示用户检查字段名或使用 \cs{addfield} 添加自定义字段。
+% 使用 \cs{field} 时，若当前内封面未定义指定的字段或其默认标签，则报告错误。
 %    \begin{macrocode}
-\@@_msg_new:nn { missing-cover-field-label }
+\@@_msg_new:nn { unknown-cover-field }
   {
-    No~ default~ label~ is~ defined~ for~ field~ `#1'~
-    on~ this~ inner~ cover. \\
-    Check~ the~ field~ name~ or~ use~ "\token_to_str:N \addfield"~
-    to~ add~ a~ custom~ field.
+    Field~ `#1'~ is~ unavailable~ on~ this~ inner~ cover. \\
+    Check~ the~ field~ name~ or~ use~
+    "\token_to_str:N \addfield"~ to~ add~ a~ custom~ field.
   }
 %    \end{macrocode}
 %
@@ -4135,6 +4133,25 @@
   { \l_@@_info_academictitle_zh_tl }
 %    \end{macrocode}
 % \end{macro}
+% 
+% \begin{macro}{\@@_cover_field_append:n}
+% 获取内封面字段值，并将字段标签和字段值加入信息栏序列。
+% \begin{arguments}
+%   \item 字段名
+% \end{arguments}
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_cover_field_append:n #1
+  {
+    \prop_get:NVNTF \c_@@_cover_info_value_prop
+      \l_@@_tmpc_tl \l_@@_tmpb_tl
+      {
+        \seq_gput_right:Ne \g_@@_cover_info_seq
+          { { \exp_not:V \l_@@_tmpa_tl } { \exp_not:V \l_@@_tmpb_tl } }
+      }
+      { \@@_error:nn { unknown-cover-field } {#1} }
+  }
+%    \end{macrocode}
+% \end{macro}
 %    
 % \begin{macro}{\@@_cover_field:nn}
 % \cs{field} 命令的功能实现宏。
@@ -4153,7 +4170,7 @@
       }
     \IfNoValueTF {#1}
       {
-        \prop_get:cVNF 
+        \prop_get:cVNTF 
           {
             l_@@_cover_info_label_
             \bool_if:NTF \g_@@_is_bachelor_bool { ug }
@@ -4161,13 +4178,13 @@
             _prop
           }
           \l_@@_tmpc_tl \l_@@_tmpa_tl
-          { \@@_error:nn { missing-cover-field-label } {#2} }
+          { \@@_cover_field_append:n {#2} }
+          { \@@_error:nn { unknown-cover-field } {#2} }
       }
-      { \tl_set:Nn \l_@@_tmpa_tl {#1} }
-    \prop_get:NVN \c_@@_cover_info_value_prop
-      \l_@@_tmpc_tl \l_@@_tmpb_tl
-    \seq_gput_right:Ne \g_@@_cover_info_seq
-      { { \exp_not:V \l_@@_tmpa_tl } { \exp_not:V \l_@@_tmpb_tl } }
+      {
+        \tl_set:Nn \l_@@_tmpa_tl {#1}
+        \@@_cover_field_append:n {#2}
+      }
   }
 %    \end{macrocode}
 % \end{macro}
