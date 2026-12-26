@@ -3109,7 +3109,15 @@
 % 论文完成年份与月份。
 %    \begin{macrocode}
     year            .int_set:N    = \l_@@_info_year_int,
-    month           .int_set:N    = \l_@@_info_month_int,
+    year            .initial:n    = \c_sys_year_int,
+    month .code:n =
+      {
+        \int_compare:nTF { 1 <= #1 <= 12 }
+          { \int_set:Nn \l_@@_info_month_int {#1} }
+          { \@@_error:nn { unknown-value } { info/month } }
+      },
+    month .value_required:n = true,
+    month .initial:n = \c_sys_month_int,
 %    \end{macrocode}
 % \end{macro}
 %
@@ -3117,57 +3125,35 @@
 % 本科生毕业论文的作者毕业年份。
 %    \begin{macrocode}
     graduation-year .int_set:N    = \l_@@_info_graduation_year_int,
+    graduation-year .initial:n    = \c_zero_int,
   }
 %    \end{macrocode}
 % \end{macro}
 %
-% \begin{macro}{\theyear}
-% 记录论文完成年份。默认为当前年份。
+% \begin{macro}{\@@_year:}
+% 输出论文完成年份。默认为当前年份。
 %    \begin{macrocode}
-\NewDocumentCommand \theyear { } 
-  {
-    \int_compare:nNnTF { \l_@@_info_year_int } = { \c_zero_int } 
-      { \int_set_eq:NN \l_@@_info_year_int \c_sys_year_int } 
-      { }
-    \int_use:N \l_@@_info_year_int
-  }
+\cs_new:Npn \@@_year: { \int_use:N \l_@@_info_year_int }
 %    \end{macrocode}
 % \end{macro}
 %
-% \begin{macro}{\themonth}
-% 记录论文完成月份。默认为当前月份。
+% \begin{macro}{\@@_month:}
+% 输出论文完成月份。默认为当前月份。
 %    \begin{macrocode}
-\NewDocumentCommand \themonth { } 
-  {
-    \int_compare:nNnTF { \l_@@_info_month_int } = { \c_zero_int } 
-      { \int_set_eq:NN \l_@@_info_month_int \c_sys_month_int }
-      { }
-    \int_use:N \l_@@_info_month_int
-  }
+\cs_new:Npn \@@_month: { \int_use:N \l_@@_info_month_int }
 %    \end{macrocode}
 % \end{macro}
 %
-% \begin{macro}{\graduationyear}
-% 记录论文作者毕业届数。若 \opt{info/graduation-year} 未设置，则使用
-% \opt{info/year} 的值；若\opt{info/year} 的值亦未设置，则使用
-% 当前年份。
+% \begin{macro}{\@@_graduation_year:}
+% 输出论文作者毕业年份。若未设置 \opt{info/graduation-year}，
+% 则使用 \opt{info/year} 的值。
 %    \begin{macrocode}
-\NewDocumentCommand \graduationyear { } 
+\cs_new:Npn \@@_graduation_year:
   {
-    \int_compare:nNnTF { \l_@@_info_graduation_year_int } = { \c_zero_int } 
-      {
-        \int_compare:nNnTF { \l_@@_info_year_int } = { \c_zero_int } 
-          {
-            \int_set_eq:NN  \l_@@_info_graduation_year_int 
-                            \c_sys_year_int
-          } 
-          {
-            \int_set_eq:NN  \l_@@_info_graduation_year_int 
-                            \l_@@_info_year_int
-          }
-      }
-      { }
-    \int_use:N  \l_@@_info_graduation_year_int
+    \int_compare:nNnTF
+      { \l_@@_info_graduation_year_int } = { \c_zero_int }
+      { \int_use:N \l_@@_info_year_int }
+      { \int_use:N \l_@@_info_graduation_year_int }
   }
 %    \end{macrocode}
 % \end{macro}
@@ -3316,7 +3302,7 @@
   {
     \prop_get:NVN \c_@@_thesis_type_prop
       \g_@@_thesis_type_tl \l_@@_tmpa_tl
-    \graduationyear \c_@@_graduation_year_tl
+    \@@_graduation_year: \c_@@_graduation_year_tl
     \c_@@_undergraduate_tl \l_@@_tmpa_tl
     \c_@@_degree_tl \c_@@_thesis_tl
   }
@@ -3324,7 +3310,7 @@
   {
     \prop_get:NVN \c_@@_thesis_type_prop
       \g_@@_thesis_type_tl \l_@@_tmpa_tl
-    \graduationyear \c_@@_graduation_year_tl
+    \@@_graduation_year: \c_@@_graduation_year_tl
     \tl_if_eq:NnTF \l_@@_degree_type_tl { professional }
       {
         \l_@@_tmpa_tl \c_@@_professional_tl \c_@@_degree_tl
@@ -3352,7 +3338,7 @@
         \tl_if_eq:NnT \l_@@_degree_type_tl { professional }
           { \c_space_token ( \c_@@_professional_en_tl ) }
       }
-    \c_space_token in \c_space_token \graduationyear
+    \c_space_token in \c_space_token \@@_graduation_year:
   }
 %    \end{macrocode}
 % \end{macro}
@@ -3685,7 +3671,7 @@
     \@@_fixed_width_center_box:nn { \textwidth }
       {
         \bfseries \zihao { 4 } 
-        \theyear \c_@@_year_tl \themonth \c_@@_month_tl
+        \@@_year: \c_@@_year_tl \@@_month: \c_@@_month_tl
       }
   }
 \cs_new_protected:Npn \@@_cover_pg_date:
@@ -3693,7 +3679,7 @@
     \@@_fixed_width_center_box:nn { \textwidth }
       {
         \bfseries
-        \theyear \c_@@_year_tl \themonth \c_@@_month_tl
+        \@@_year: \c_@@_year_tl \@@_month: \c_@@_month_tl
       }
   }
 \cs_new_protected:Npn \@@_cover_pg_date_en:
@@ -3701,8 +3687,8 @@
     \@@_fixed_width_center_box:nn { \textwidth }
       {
         \bfseries
-        \clist_item:Nn \c_@@_month_en_clist { \themonth }
-        , \c_space_token \theyear
+        \clist_item:Nn \c_@@_month_en_clist { \@@_month: }
+        , \c_space_token \@@_year:
       }
   }
 %    \end{macrocode}
