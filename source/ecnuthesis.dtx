@@ -321,7 +321,7 @@
 % \end{function}
 % 
 % \begin{function}{oneside,twoside}
-%   设置论文的单双面排版模式。
+%   设置论文的单双面排版模式，默认为单面排版。
 % 
 %   \opt{oneside} 表示单面排版模式。奇数页与偶数页采用相同的页面布局，
 %   各组成部分可从任意一页开始。
@@ -336,7 +336,7 @@
 % \end{function}
 %
 % \begin{function}{openany,openright}
-%   设置正文章标题的开始位置。
+%   设置正文章标题的开始位置，默认为 \opt{openany}。
 %   
 %   \opt{openany} 表示新的一章从下一页开始，不区分奇偶页。
 % 
@@ -991,7 +991,7 @@
 %   \begin{syntax}
 %     \TNii{frontmatter}
 %   \end{syntax}
-%   开始论文的前置部分。
+%   开始论文的前置部分。此时 \tn{chapter} 生成不编号的章标题，仍列入目录。
 %
 %   该命令使后续内容另起一页，并将页码重置为大写罗马数字，
 %   从 I 开始计数。在双面排版模式下，前置部分从奇数页开始。
@@ -1139,7 +1139,7 @@
 % \begin{itemize}
 %   \item \pkg{xparse} 宏包、\pkg{xtemplate} 宏包以及 \pkg{l3keys2e} 宏包，
 %     用于扩展 \LaTeX3 编程环境。属于 \pkg{l3packages} 宏包。
-%   \item \cls{ctexrep} 文档类，提供中文排版的通用框架。属于 \CTeX{} 宏包。
+%   \item \cls{ctexbook} 文档类，提供中文排版的通用框架。属于 \CTeX{} 宏包。
 %   \item \pkg{amsmath} 宏包，用于增强 \LaTeX{} 的数学排版功能。
 %   \item \pkg{unicode-math} 宏包，用于处理使用 Unicode 编码的 OpenType 数学字体。
 %   \item \pkg{geometry} 宏包，用于调整页面尺寸。
@@ -1258,22 +1258,6 @@
 %    \end{macrocode}
 % \end{variable}
 %
-% \begin{variable}{\g_@@_twoside_bool}
-% 是否开启双面双面排版模式，默认关闭。
-%    \begin{macrocode}
-\bool_new:N \g_@@_twoside_bool
-\bool_set_false:N \g_@@_twoside_bool
-%    \end{macrocode}
-% \end{variable}
-% 
-% \begin{variable}{\g_@@_openright_bool}
-% 是否使章标题自动从奇数页开始（默认关闭）。
-%    \begin{macrocode}
-\bool_new:N \g_@@_openright_bool
-\bool_set_false:N \g_@@_openright_bool
-%    \end{macrocode}
-% \end{variable}
-%
 % \begin{variable}{\g_@@_cover_page_bool}
 % 是否自动生成封面页（默认自动生成）。
 %    \begin{macrocode}
@@ -1290,11 +1274,13 @@
 %    \end{macrocode}
 % \end{variable}
 %
-% \begin{variable}{\g_@@_to_ctexrep_clist}
-% 保存由 \cls{ecnuthesis} 传入 \cls{ctexrep} 宏包
-% 的选项列表。
+% \begin{variable}{\g_@@_to_ctexbook_clist}
+% 保存由 \cls{ecnuthesis} 传入 \cls{ctexbook} 文档类
+% 的选项列表（默认设置 \opt{oneside}、\opt{openany}）。
 %    \begin{macrocode}
-\clist_new:N \g_@@_to_ctexrep_clist
+\clist_new:N \g_@@_to_ctexbook_clist
+\clist_gset:Nn \g_@@_to_ctexbook_clist
+  { oneside, openany }
 %    \end{macrocode}
 % \end{variable}
 % 
@@ -1465,7 +1451,7 @@
 %    \end{macrocode}
 %
 % \begin{macro}{type}
-% 设置论文类型。默认为硕士论文。
+% 设置论文等级。默认为硕士论文。
 %    \begin{macrocode}
     type        .choices:nn = 
       { doctor, master, bachelor }
@@ -1503,13 +1489,13 @@
     twoside .value_forbidden:n = true,
     oneside .code:n =
       {
-        \clist_gput_right:Nn \g_@@_to_ctexrep_clist { oneside }
-        \bool_gset_false:N   \g_@@_twoside_bool
+        \clist_gremove_all:Nn \g_@@_to_ctexbook_clist { twoside }
+        \clist_gput_right:Nn  \g_@@_to_ctexbook_clist { oneside }
       },
     twoside .code:n =
       {
-        \clist_gput_right:Nn \g_@@_to_ctexrep_clist { twoside }
-        \bool_gset_true:N    \g_@@_twoside_bool
+        \clist_gremove_all:Nn \g_@@_to_ctexbook_clist { oneside }
+        \clist_gput_right:Nn  \g_@@_to_ctexbook_clist { twoside }
       },
 %    \end{macrocode}
 % \end{macro}
@@ -1521,13 +1507,13 @@
     openright .value_forbidden:n = true,
     openany   .code:n =
       {
-        \clist_gput_right:Nn \g_@@_to_ctexrep_clist { openany }
-        \bool_gset_false:N   \g_@@_openright_bool
+        \clist_gremove_all:Nn \g_@@_to_ctexbook_clist { openright }
+        \clist_gput_right:Nn  \g_@@_to_ctexbook_clist { openany   }
       },
     openright .code:n =
       {
-        \clist_gput_right:Nn \g_@@_to_ctexrep_clist { openright }
-        \bool_gset_true:N    \g_@@_openright_bool
+        \clist_gremove_all:Nn \g_@@_to_ctexbook_clist { openany   }
+        \clist_gput_right:Nn  \g_@@_to_ctexbook_clist { openright }
       },
 %    \end{macrocode}
 % \end{macro}
@@ -1570,7 +1556,7 @@
 %
 % \subsection{行距}
 %
-% 由于导入 \cls{ctexrep} 文档类时需要指定行距，故在此先设置正文行距。
+% 由于导入 \cls{ctexbook} 文档类时需要指定行距，故在此先设置正文行距。
 % 
 % 根据《华东师范大学本科生毕业论文（设计）格式要求》的
 % 相关要求，本科生毕业论文的正文字号应设置为小四（即 \qty{12}{bp}），
@@ -1610,20 +1596,21 @@
 % 
 % \subsection{载入文档类与宏包}
 %
-% 将选项传入 \cls{ctexrep} 文档类。
+% \cls{ctexbook} 默认使用双面排版并在奇数页开章。
+% 根据模板的最终选项显式传入两组设置，确保与页脚和补白逻辑一致。
 %    \begin{macrocode}
-\PassOptionsToClass
+\exp_args:Ne \PassOptionsToClass
   {
     UTF8,
     heading     = true,
     zihao       = -4,
     fontset     = none,
     linespread  = \bool_if:NTF \g_@@_is_bachelor_bool
-      { \c_@@_ug_line_spread_fp }
-      { \c_@@_pg_line_spread_fp },
-    \g_@@_to_ctexrep_clist,
+      { \fp_to_decimal:N \c_@@_ug_line_spread_fp }
+      { \fp_to_decimal:N \c_@@_pg_line_spread_fp },
+    \g_@@_to_ctexbook_clist,
   }
-  { ctexrep }
+  { ctexbook }
 %    \end{macrocode}
 %
 % 将一些选项传入宏包。
@@ -1636,10 +1623,10 @@
   { \PassOptionsToPackage #1 }
 %    \end{macrocode}
 %
-% 载入 \cls{ctexrep} 文档类。在使用 \XeTeX{} 编译时，\cls{ctexrep} 
+% 载入 \cls{ctexbook} 文档类。在使用 \XeTeX{} 编译时，\cls{ctexbook}
 % 的底层将调用 \pkg{xeCJK} 宏包以及 \pkg{fontspec} 宏包。
 %    \begin{macrocode}
-\LoadClass { ctexrep }
+\LoadClass { ctexbook }
 %    \end{macrocode}
 %
 % 载入各宏包。其中，\pkg{amsmath} 必须在 \pkg{unicode-math} 之前引入。
@@ -2507,7 +2494,7 @@
 %    \begin{macrocode}
   {
     \fancyhead[C] { \footnotesize \@@_pg_header_content: }
-    \bool_if:NTF \g_@@_twoside_bool
+    \legacy_if:nTF { @twoside }
       { \fancyfoot[LE,RO] { \footnotesize \thepage } }
       { \fancyfoot[C] { \footnotesize \thepage } }
   }
@@ -2525,7 +2512,7 @@
 \RenewDocumentCommand \cleardoublepage { }
   {
     \clearpage
-    \bool_if:NT \g_@@_twoside_bool
+    \legacy_if:nT { @twoside }
       {
         \int_if_odd:nF { \c@page }
           { \hbox:n { } \thispagestyle { empty } \newpage }
@@ -5168,7 +5155,7 @@
 % \begin{environment}{abstractEN}
 % 定义中英文摘要环境。
 %    \begin{macrocode}
-\RenewDocumentEnvironment { abstract } { O { } }
+\NewDocumentEnvironment { abstract } { O { } }
   { \@@_abstract_begin:n {#1} } { \@@_abstract_end: }
 \NewDocumentEnvironment { abstractEN } { O { } }
   { \@@_abstract_en_begin:n {#1} } { \@@_abstract_en_end: }
@@ -5529,29 +5516,36 @@
 % \begin{macro}{\frontmatter}
 % 前置部分开始命令。
 %    \begin{macrocode}
-\NewDocumentCommand \frontmatter { }
-  { \cleardoublepage \pagenumbering{ Roman } }
+\RenewDocumentCommand \frontmatter { }
+  {
+    \cleardoublepage \@mainmatterfalse
+    \pagenumbering { Roman }
+  }
 %    \end{macrocode}
 % \end{macro}
 %
 % \begin{macro}{\mainmatter}
 % 论文主体部分开始命令。
 %    \begin{macrocode}
-\NewDocumentCommand \mainmatter { }
-  { \cleardoublepage \pagenumbering { arabic } }
+\RenewDocumentCommand \mainmatter { }
+  {
+    \cleardoublepage \@mainmattertrue
+    \pagenumbering { arabic }
+  }
 %    \end{macrocode}
 % \end{macro}
 %
 % \begin{macro}{\backmatter}
 % 论文后置部分开始命令。
 %    \begin{macrocode}
-\NewDocumentCommand \backmatter { }
+\RenewDocumentCommand \backmatter { }
   {
 %    \end{macrocode}
 % 
 % 当双面模式时，确保后置部分内容在奇数页开始。
 %    \begin{macrocode}
     \cleardoublepage
+    \@mainmatterfalse
 %    \end{macrocode}
 % 
 % 设置章节编号样式。在每一章开始时，节的计数器需要手动设置为 0。
@@ -5560,7 +5554,6 @@
     \ctexset
       {
         secnumdepth             = 1,
-        chapter / numbering     = false,
         chapter / format        += \setcounter{ section } { 0 },
         section / name          = { ,. },
         section / number        = { \arabic { section } },
