@@ -928,7 +928,7 @@
 % \subsubsection{答辩委员会成员名单页}\label{subsubsection:committee-page}
 % 
 % 模板支持根据预设格式生成博士、硕士学位论文的答辩委员会成员名单页，
-% 也支持插入已签署的声明页 PDF 文件。
+% 也支持插入已签署的答辩委员会成员名单页 PDF 文件。
 %
 % \begin{function}[rEXP,added=2026-12-15]{\committeepage}
 %   \begin{syntax}
@@ -1259,7 +1259,7 @@
 % \end{variable}
 %
 % \begin{variable}{\g_@@_twoside_bool}
-% 是否开启双面打印模式（默认关闭）。
+% 是否开启双面双面排版模式，默认关闭。
 %    \begin{macrocode}
 \bool_new:N \g_@@_twoside_bool
 \bool_set_false:N \g_@@_twoside_bool
@@ -1472,8 +1472,8 @@
       {
         \tl_gset_eq:NN \g_@@_thesis_type_tl \l_keys_choice_tl
         \tl_if_eq:NnTF \l_keys_choice_tl { bachelor }
-          { \bool_set_true:N \g_@@_is_bachelor_bool }
-          { \bool_set_false:N \g_@@_is_bachelor_bool }
+          { \bool_gset_true:N \g_@@_is_bachelor_bool }
+          { \bool_gset_false:N \g_@@_is_bachelor_bool }
       },
     type / unknown .code:n =
       { \@@_error:nn { unknown-value } { type } },
@@ -1496,8 +1496,8 @@
 % \end{macro}
 %
 % \begin{macro}{oneside,twoside}
-% 设置开启打印模式。若开启打印模式，则将输出适合双面打印的文档，否则将输出适合单面打印的
-% 文档。默认关闭打印模式。
+% 设置单双面排版模式。若设置为双面排版模式，则将输出适合双面打印的文档，
+% 否则将输出适合单面打印的文档。默认为单面排版模式。
 %    \begin{macrocode}
     oneside .value_forbidden:n = true,
     twoside .value_forbidden:n = true,
@@ -3101,7 +3101,7 @@
         \c_@@_name_keywords_en_tl 1,
         \c_@@_name_keywords_en_tl 2,
         \c_@@_name_keywords_en_tl 3
-      },,
+      },
 %    \end{macrocode}
 % \end{macro}
 %
@@ -5100,7 +5100,7 @@
                { \titlerule* [ .25pc ] { . } { \rmfamily \thecontentspage } }
 %    \end{macrocode}
 %
-% 调整插图目录和随表目录的项目格式。
+% 调整插图目录和表格目录的项目格式。
 %    \begin{macrocode}
 \titlecontents { figure } [ 0em ] { \contentsmargin { 0pt } }
                { \figurename \thecontentslabel \hspace* { 2ex } } { }
@@ -5305,7 +5305,7 @@
 % \end{macro}
 %
 % \begin{macro}{\@@_appendix_end:}
-% 在打印模式下，保证附录部分为偶数页。
+% 在双面模式下，保证附录部分为偶数页。
 %    \begin{macrocode}
 \cs_new_protected:Npn \@@_appendix_end:
   { \cleardoublepage }
@@ -5348,7 +5348,7 @@
 % \end{macro}
 %
 % \begin{macro}{\@@_acknowledgement_end:}
-% 在打印模式下，保证致谢页为偶数页。
+% 在双面排版模式下，必要时补入空白偶数页，使下一部分从奇数页开始。
 %    \begin{macrocode}
 \cs_new_protected:Npn \@@_acknowledgement_end:
   { \cleardoublepage }
@@ -5357,7 +5357,7 @@
 %
 % \subsection{参考文献}
 %
-% 模板使用 \cs{biblatex} 和 Biber 处理参考文献。
+% 模板使用 \pkg{biblatex} 和 Biber 处理参考文献。
 %
 % \begin{variable}{\l_@@_bib_resource_tl}
 % 声明变量。
