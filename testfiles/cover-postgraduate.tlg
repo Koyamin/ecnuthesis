@@ -2675,6 +2675,7 @@ Completed box being shipped out [2]
 ...\glue(\lineskip) 0.0
 ...\vbox(700.50687+0.0)x416.83289, glue set 137.78044fill
 ....\write-{}
+....\write-{}
 ....\glue(\topskip) 0.0
 ....\hbox(41.17938+35.15688)x416.83289
 .....\glue(\leftskip) 0.0 plus 1.0fil

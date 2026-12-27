@@ -32,7 +32,7 @@ Don't change this file in any respect.
 * \@reversemarginfalse
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 Completed box being shipped out [2]
-\vbox(732.943+0.0)x454.106
+\vbox(717.5785+0.0)x434.90039
 .\hbox(0.0+0.0)x0.0
 ..\kern -72.26999
 ..\vbox(0.0+0.0)x0.0, glue set 72.26999fil
@@ -44,31 +44,31 @@ Completed box being shipped out [2]
 .....\glue 0.0 plus 1.0fil minus 1.0fil
 ....\glue 0.0 plus 1.0fil minus 1.0fil
 ...\glue 0.0 plus 1.0fil minus 1.0fil
-.\vbox(0.0+0.0)x0.0, glue set 29.87572fil
+.\vbox(0.0+0.0)x0.0, glue set 28.73761fil
 ..\kern 0.0
-..\kern -28.87198
+..\kern -27.73387
 ..\kern -1.00374
-..\hbox(0.0+0.0)x0.0, glue set - 12.08453fil
+..\hbox(0.0+0.0)x0.0, glue set - 17.06377fil
 ...\kern 0.0
-...\kern 13.08827
+...\kern 18.0675
 ...\kern -1.00374
 ...\special{pdf:dest (page.b) [@thispage /XYZ @xpos @ypos null]}
 ...\penalty 10000
 ...\glue 0.0 plus 1.0fil minus 1.0fil
 ..\glue 0.0 plus 1.0fil minus 1.0fil
 .\glue(\lineskip) 0.0
-.\vbox(732.943+0.0)x454.106
-..\glue -28.87198
-..\vbox(761.81497+0.0)x441.01773, shifted 13.08827
-...\vbox(12.0+0.0)x441.01773, glue set 12.0fil
+.\vbox(717.5785+0.0)x434.90039
+..\glue -27.73387
+..\vbox(745.31238+0.0)x416.83289, shifted 18.0675
+...\vbox(12.0+0.0)x416.83289, glue set 12.0fil
 ....\glue 0.0 plus 1.0fil
-....\hbox(0.0+0.0)x441.01773
+....\hbox(0.0+0.0)x416.83289
 .....\special{color push gray 0}
-.....\hbox(0.0+0.0)x441.01773
+.....\hbox(0.0+0.0)x416.83289
 .....\special{color pop}
 ...\glue 15.73387
 ...\glue(\lineskip) 0.0
-...\vbox(717.00946+0.0)x416.83289, glue set 183.23569fil
+...\vbox(700.50687+0.0)x416.83289, glue set 166.73486fil
 ....\write-{}
 ....\write-{}
 ....\glue(\topskip) 12.0
@@ -1181,8 +1181,8 @@ Completed box being shipped out [2]
 ....\glue 0.0
 ....\glue 0.0 plus 0.0001fil
 ...\glue(\baselineskip) 17.07164
-...\hbox(0.0+0.0)x441.01773
+...\hbox(0.0+0.0)x416.83289
 ....\special{color push gray 0}
-....\hbox(0.0+0.0)x441.01773
+....\hbox(0.0+0.0)x416.83289
 ....\special{color pop}
 .\kern 0.0

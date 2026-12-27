@@ -98,6 +98,8 @@ Completed box being shipped out [1]
 ...\glue(\lineskip) 0.0
 ...\vbox(700.50687+0.0)x416.83289, glue set 220.15443fil
 ....\write-{}
+....\write-{}
+....\write-{}
 ....\special{pdf:dest (section*.1) [@thispage /XYZ @xpos @ypos null]}
 ....\write5{\protect \BOOKMARK [0][-]{ecnu.bookmark.1.0}{\376\377\116\055\145\207\144\130\211\201}{}% 1}
 ....\special{pdf:dest (ecnu.bookmark.1.0) [@thispage /XYZ @xpos @ypos null]}
