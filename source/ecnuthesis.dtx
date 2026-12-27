@@ -3192,6 +3192,17 @@
 %    \end{macrocode}
 % \end{macro}
 %
+% \begin{macro}{\@@_left_box:nn}
+% 左对齐的水平盒子。
+%    \begin{macrocode}
+\cs_new:Npn \@@_left_box:nn #1#2
+  {
+    \mode_leave_vertical:
+    \hbox_to_wd:nn {#1} { #2 \hfil }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
 % \begin{macro}{\@@_center_box:nn}
 % 居中对齐的水平盒子。
 %    \begin{macrocode}
@@ -3356,7 +3367,7 @@
         \zihao { 5 }
         \c_@@_university_code_en_tl \c_@@_colon_en_tl \c_space_token
       }
-    \@@_fixed_width_box:nn { \l_@@_tmpa_dim }
+    \@@_left_box:nn { \l_@@_tmpa_dim }
       { \c_@@_university_code_en_tl \c_@@_colon_en_tl \c_space_token }
     \uline
       {
@@ -3382,7 +3393,7 @@
         \zihao { 5 } \c_@@_university_code_en_tl
         \c_@@_colon_en_tl \c_space_token
       }
-    \@@_fixed_width_box:nn { \l_@@_tmpa_dim }
+    \@@_left_box:nn { \l_@@_tmpa_dim }
       { \c_@@_info_studentid_pg_en_tl \c_@@_colon_en_tl \c_space_token }
     \uline{ \@@_center_box:nn { 3 cm } { \l_@@_info_studentid_zh_tl } }
   }
@@ -3428,10 +3439,8 @@
   {
     \@@_fixed_width_box:nn { \textwidth }
       {
-        \@@_cover_pg_thesis_info:
-        \skip_vertical:n { 0 em }
-        \@@_cover_pg_cic_index: \hfill \@@_cover_pg_school_num:
-        \skip_vertical:n { 0 em }
+        \@@_cover_pg_thesis_info: \par
+        \@@_cover_pg_cic_index: \hfill \@@_cover_pg_school_num: \par
         \@@_cover_pg_secret_level: \hfill \@@_cover_pg_studentid:
       }
   }
@@ -3439,11 +3448,9 @@
   {
     \@@_fixed_width_box:nn { \textwidth }
       {
-        \@@_cover_pg_thesis_info_en:
-        \skip_vertical:n { 0 em }
+        \@@_cover_pg_thesis_info_en: \par
         \hbox:n {} \mode_leave_vertical:
-        \hfill \@@_cover_pg_school_num_en:
-        \skip_vertical:n { 0 em }
+        \hfill \@@_cover_pg_school_num_en: \par
         \hfill \@@_cover_pg_studentid_en:
       }
   }
@@ -3849,13 +3856,25 @@
         {
           \includegraphics [ width=8cm ] { \l_@@_logo_resource_tl }
         }
-      \skip_vertical:n { 0 em }
-      \c_@@_university_name_en_tl \skip_vertical:n { 5 bp }
+      \par
       \group_begin:
+        \@@_line_spread:n
+          { \fp_eval:n { 15.6 * 259 / 240 / 10.5 / 1.2 } }
+        \zihao { 5 }
+%    \end{macrocode}
+%
+% 研究生院提供的 Word 模板中校标与英文校名分居两行，校标底边至英文校名基线
+% 约为 \qty{12.7}{bp}。校标盒子的深度为零，故在此扣除
+% \TeX{} 自动计入的基线距离，后续文字仍沿用原行距。
+%    \begin{macrocode}
+        \skip_vertical:n { 12.7 bp - \baselineskip }
+        \c_@@_university_name_en_tl \par
         \bfseries
-        \@@_cover_pg_logo_title:
-        \skip_vertical:n { 1.12 bp }
-        \@@_cover_pg_logo_title_en:
+        \@@_cover_pg_logo_title: \par
+        \@@_line_spread:n
+          { \fp_eval:n { 15.2261 / 10.5 / 1.2 } }
+        \zihao { 5 }
+        \@@_cover_pg_logo_title_en: \par
       \group_end:
     \end { minipage }
   }
@@ -3945,7 +3964,11 @@
 \@@_declare_element:nn { cover-pg-zh-top }
   {
     content     = \@@_cover_pg_top:,
-    format      = \zihao { 5 },
+    format      =
+      {
+        \@@_line_spread:n { \fp_eval:n { 20.4 / 10.5 / 1.2 } }
+        \zihao { 5 }
+      },
     bottom-skip = 25.272 bp,
     align       = center,
   }
@@ -3994,7 +4017,11 @@
 \@@_declare_element:nn { cover-pg-en-top }
   {
     content     = \@@_cover_pg_top_en:,
-    format      = \zihao { 5 },
+    format      =
+      {
+        \@@_line_spread:n { \fp_eval:n { 20.4 / 10.5 / 1.2 } }
+        \zihao { 5 }
+      },
     bottom-skip = 49.696 bp,
     align       = center,
   }
