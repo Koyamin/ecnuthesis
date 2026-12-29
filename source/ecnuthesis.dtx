@@ -326,7 +326,7 @@
 %   \opt{oneside} 表示单面排版模式。奇数页与偶数页采用相同的页面布局，
 %   各组成部分可从任意一页开始。
 % 
-%   \opt{twoside} 表示双面排版模式。内封面、摘要、目录、附录和致谢等
+%   \opt{twoside} 表示双面排版模式。内封面、摘要、目录和致谢等
 %   部分从奇数页开始，必要时自动插入空白偶数页。
 %
 %   在双面排版模式下，博士、硕士学位论文的页码位于页面外侧，
@@ -768,6 +768,18 @@
 % 若交换 \opt{num-level} 和 \opt{figure-num-level}
 % 的设置顺序，则两者均按章编号。
 %
+% \begin{function}{style/appendix-level}
+%   \begin{syntax}
+%     \CFGKEY{appendix-level} = <section|chapter>
+%   \end{syntax}
+%   设置附录的层级。本科生毕业论文默认使用 \opt{section}，
+%   硕士和博士学位论文默认使用 \opt{chapter}。
+%   在 \opt{section} 模式下，\cs{appendix}
+%   自动生成“附录”章标题，随后用 \cs{section} 划分各节。
+%   选择 \opt{chapter} 时，每个 \cs{chapter} 分别排为“附录一”、
+%   “附录二”等。
+% \end{function}
+%
 % \begin{function}{style/bib-src}
 %   \begin{syntax}
 %     \CFGKEY{bib-src} = \marg{文件}
@@ -801,7 +813,8 @@
 %   \item 答辩委员会成员名单页；
 %   \item 前置部分，包括中英文摘要、目录、插图目录和表格目录；
 %   \item 正文部分，包括论文的各章、节及其内容；
-%   \item 后置部分，包括参考文献、附录、致谢或后记。
+%   \item 参考文献和附录；
+%   \item 后置部分，包括致谢或后记。
 % \end{enumerate}
 %
 % 各部分的具体组成及排列顺序取决于论文类型和所在院系的要求。
@@ -1074,23 +1087,6 @@
 %   两个参数分别指定中文题注和英文题注。中英文题注共用同一编号。
 % \end{function}
 %
-% \subsubsection{后置部分}\label{subsubsection:backmatter}
-%
-% 后置部分通常包括参考文献、附录、致谢或后记。
-%
-% \begin{function}{\backmatter}
-%   \begin{syntax}
-%     \TNii{backmatter}
-%   \end{syntax}
-%   开始论文的后置部分。
-%
-%   该命令使后续内容另起一页，并调整章节标题的编号方式。
-%   后置部分的章标题不再编号，节标题采用独立的阿拉伯数字编号。
-%
-%   后置部分沿用正文部分的页码。
-%   在双面排版模式下，后置部分从奇数页开始。
-% \end{function}
-%
 % \begin{function}{\printbibliography}
 %   \begin{syntax}
 %     \TNi{printbibliography}
@@ -1105,22 +1101,31 @@
 %   具体编译方法见第~\ref{subsection:compile-doc}~节。
 % \end{function}
 %
-% \begin{function}[updated=2026-05-28]{appendix}
+% \begin{function}{\appendix}
 %   \begin{syntax}
-%     \BEV{appendix}[\CFGKEY{title}=\meta{标题},\CFGKEY{toc}=<(true)|false>]
-%     \  \meta{附录内容}
-%     \EEV{appendix}
+%     \TNii{appendix}
 %   \end{syntax}
-%   排印论文附录页。
+%   在参考文献之后、\cs{backmatter} 之前开始附录。
+%   附录各章另起一页，仅在同时指定 \opt{twoside} 和 \opt{openright}
+%   时从奇数页开始。本科生毕业论文的附录正文采用五号字，
+%   进入后置部分时恢复正文字号。
+% \end{function}
 %
-%   每次进入该环境时，节编号重新计数。
-%   本科生毕业论文的附录正文采用五号字。
+% \subsubsection{后置部分}\label{subsubsection:backmatter}
 %
-%   \begin{optdesc}
-%     \item[title] 指定附录页的标题，默认为“附录”。
-%     \item[toc] 控制是否将附录标题加入目录。设置为 \opt{false} 时，
-%       仍保留相应的 PDF 书签。
-%   \end{optdesc}
+% 后置部分通常包括致谢或后记。
+%
+% \begin{function}{\backmatter}
+%   \begin{syntax}
+%     \TNii{backmatter}
+%   \end{syntax}
+%   开始论文的后置部分。
+%
+%   该命令使后续内容另起一页，并调整章节标题的编号方式。
+%   后置部分的章标题不再编号，节标题采用独立的阿拉伯数字编号。
+%
+%   后置部分沿用正文部分的页码。
+%   在双面排版模式下，后置部分从奇数页开始。
 % \end{function}
 %
 % \begin{function}[updated=2026-05-28]{acknowledgement}
@@ -5702,40 +5707,66 @@
 %
 %
 % \subsection{附录}
-%
-% \begin{environment}{appendix}
-% 定义附录环境。
+% 
+% 与附录相关的变量。
+% \begin{macro}{\g_@@_appendix_level_tl,\g_@@_in_appendix_bool}
 %    \begin{macrocode}
-\RenewDocumentEnvironment { appendix } { O { } }
-  { \@@_appendix_begin:n {#1} }
-  { \@@_appendix_end: }
+\tl_new:N \g_@@_appendix_level_tl
+\bool_new:N \g_@@_in_appendix_bool
 %    \end{macrocode}
-% \end{environment}
+% \end{macro}
 %
-% \begin{macro}{\@@_appendix_begin:n}
-% 附录环境起始命令。本科生毕业论文中，附录环境的正文字号为五号。
-% \begin{arguments}
-%   \item 键值对列表
-% \end{arguments}
+% \begin{macro}{style/appendix-level}
+% 设置附录层级。
+% 若设置为 \opt{chapter}，则附录由多个章节组成；
+% 若设置为 \opt{section}，则附录由单独的“附录”章节构成。
+% 本科生毕业论文默认选择 \opt{section}；
+% 博士、硕士学位论文默认选择 \opt{chapter}。
 %    \begin{macrocode}
-\cs_new_protected:Npn \@@_appendix_begin:n #1
-  { 
-    \cleardoublepage
-    \@@_make_heading:n { title = \c_@@_name_appendix_tl, #1 }
-    \setcounter { section } { 0 }
-    \bool_if:NT \g_@@_is_bachelor_bool { \zihao { 5 } }
+\keys_define:nn { ecnu / style }
+  {
+    appendix-level .choices:nn = { chapter, section }
+      { \tl_gset_eq:NN \g_@@_appendix_level_tl \l_keys_choice_tl },
+    appendix-level .value_required:n = true,
+    appendix-level .initial:e =
+      { \bool_if:NTF \g_@@_is_bachelor_bool { section } { chapter } },
   }
 %    \end{macrocode}
 % \end{macro}
 %
-% \begin{macro}{\@@_appendix_end:}
-% 在双面模式下，保证附录部分为偶数页。
+% \begin{macro}{\appendix}
+% 保留 \pkg{ctexbook} 的附录计数和超链接设置，由章标题负责分页。
+% 单章模式手动推进章计数器，使图表编号从 A 开始。
 %    \begin{macrocode}
-\cs_new_protected:Npn \@@_appendix_end:
-  { \cleardoublepage }
+\cs_new_eq:NN \@@_saved_appendix: \appendix
+\RenewDocumentCommand \appendix { }
+  {
+    \par
+    \@@_saved_appendix:
+    \bool_gset_true:N \g_@@_in_appendix_bool
+    \tl_if_eq:NnTF \g_@@_appendix_level_tl { section }
+      {
+        \stepcounter { chapter }
+        \ctexset
+          {
+            secnumdepth      = 1,
+            section / name   = { ,. },
+            section / number = { \arabic { section } },
+          }
+        \@@_make_heading:n { title = \c_@@_name_appendix_tl }
+      }
+      {
+        \ctexset
+          {
+            appendix / name   = { \c_@@_name_appendix_tl , },
+            appendix / number = { \chinese { chapter } },
+            chapter / aftername = \quad,
+          }
+      }
+    \bool_if:NT \g_@@_is_bachelor_bool { \zihao { 5 } }
+  }
 %    \end{macrocode}
 % \end{macro}
-%
 %
 % \subsection{致谢}
 %
@@ -5842,7 +5873,7 @@
 % 在本科生毕业论文中，参考文献的字体大小为五号。
 %    \begin{macrocode}
     \bool_if:NT \g_@@_is_bachelor_bool
-      { \RenewDocumentCommand \bibfont { } { \small } }
+      { \RenewDocumentCommand \bibfont { } { \zihao { 5 } } }
 %    \end{macrocode}
 %
 % 参考文献间没有额外间距。
@@ -5978,6 +6009,11 @@
 % 当双面模式时，确保后置部分内容在奇数页开始。
 %    \begin{macrocode}
     \cleardoublepage
+    \bool_if:NT \g_@@_in_appendix_bool
+      {
+        \bool_if:NT \g_@@_is_bachelor_bool { \normalsize }
+        \bool_gset_false:N \g_@@_in_appendix_bool
+      }
     \@mainmatterfalse
 %    \end{macrocode}
 % 

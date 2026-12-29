@@ -117,6 +117,7 @@
     %
   },
   style = {
+    % appendix-level = chapter, % 本科默认 section，硕博默认 chapter
     numbering = arabic,
     % 章节编号样式
     % 可用选项:
@@ -403,6 +404,14 @@ ASP网络编程技术与实例\cite{book:ast-web-programming}等。
 
 
 
+\printbibliography
+
+\appendix
+\chapter{部分函数代码} % 单章模式下使用 \section
+\begin{enumerate}
+  \item LoadMessageFile函数（过程），用于读取信息XML文件，取得相应节点的内容，并通过引用参数返回值。
+\end{enumerate}
+
 \backmatter
 
 \begin{acknowledgement}[title={后记}]
@@ -412,17 +421,5 @@ ASP网络编程技术与实例\cite{book:ast-web-programming}等。
 
   我还要感谢我的论文指导老师……
 \end{acknowledgement}
-
-\printbibliography
-
-\begin{appendix}
-  \begin{enumerate}
-    \item 部分函数代码
-    
-    \begin{enumerate}[label=(\arabic*)]
-      \item LoadMessageFile函数（过程），用于读取信息XML文件，取得相应节点的内容，并通过引用参数返回值。
-    \end{enumerate}
-  \end{enumerate}
-\end{appendix}
 
 \end{document}
