@@ -5385,84 +5385,126 @@
 \RequirePackage { titletoc }
 %    \end{macrocode}
 % 
-% \begin{macro}{\tocchapterformat,\tocsectionformat}
-% 单独定义命令配置目录中章节标题、节标题的具体内容。其中，\cs{contentsmargin} 
-% 用于设置右边距。我们将其设置为 \qty{0}{pt}，以去除点线与页码之间的间距。
-% 
-% 在本科生毕业论文中，章标题的字体为宋体加粗，字号为小四；节标题的字体
-% 为宋体，字号为小四。章标题上方有 \qty{6}{pt} 的垂直间隙。
-% 
-% 在博士、硕士学位论文中，章标题的字体为黑体，字号为四号；节标题的字体
-% 为黑体，字号为小四。
+% \begin{macro}{\@@_toc_margin:,\@@_toc_leaders:,\@@_toc_page_number:}
+% 目录条目公共格式。仅在各条目内设置右边距，避免影响其他目录。
+% 章节目录的页码切换至罗马字体族，图表目录的页码沿用当前字体。
 %    \begin{macrocode}
-\NewDocumentCommand \tocchapterformat { }
-  {
-    \addvspace { 6pt }
-    \contentsmargin { 0pt }
-    \bool_if:NTF \g_@@_is_bachelor_bool
-      { \rmfamily \bfseries }
-      { \sffamily \zihao { 4 } }
-  }
-\NewDocumentCommand \tocsectionformat {}
-  {
-    \contentsmargin { 0pt }
-    \bool_if:NF \g_@@_is_bachelor_bool { \sffamily }
-  }
+\cs_new_protected:Npn \@@_toc_margin:
+  { \contentsmargin { 0pt } }
+\cs_new_protected:Npn \@@_toc_leaders:
+  { \titlerule* [ .25pc ] { . } }
+\cs_new_protected:Npn \@@_toc_page_number:
+  { { \rmfamily \thecontentspage } }
 %    \end{macrocode}
 % \end{macro}
 %
-% \begin{macro}{\tocchaptercontents,\tocsectioncontents,\tocsubsectioncontents}
-% 设置目录数字编号格式。
+% \begin{variable}{
+%   \g_@@_toc_chapter_format_tl,
+%   \g_@@_toc_section_format_tl,
+%   \g_@@_toc_chapter_afterlabel_tl,
+%   \g_@@_toc_section_afterlabel_tl,
+%   \g_@@_toc_subsection_afterlabel_tl
+% }
+% 只保存随学位或编号方案变化的属性。空值表示继承字体或不加间距。
 %    \begin{macrocode}
-\NewDocumentCommand \tocchaptercontents { }
+\tl_new:N \g_@@_toc_chapter_format_tl
+\tl_new:N \g_@@_toc_section_format_tl
+\tl_new:N \g_@@_toc_chapter_afterlabel_tl
+\tl_new:N \g_@@_toc_section_afterlabel_tl
+\tl_new:N \g_@@_toc_subsection_afterlabel_tl
+%    \end{macrocode}
+% \end{variable}
+%
+% \begin{macro}{\@@_toc_style_ug:}
+% 本科章标题用宋体加粗，节标题仅在阿拉伯数字编号后留出 1ex。
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_toc_style_ug:
   {
-    \thecontentslabel
-    \bool_if:NF \g_@@_is_bachelor_bool { \hspace* { 2ex } }
-  }
-\NewDocumentCommand \tocsectioncontents { }
-  {
-    \thecontentslabel
-    \bool_if:NTF \g_@@_is_bachelor_bool
+    \tl_gset:Nn \g_@@_toc_chapter_format_tl { \rmfamily \bfseries }
+    \tl_gset:Nn \g_@@_toc_section_afterlabel_tl
       {
         \str_if_eq:eeT
           { \prop_item:Nn \g_@@_numbering_prop { section } } { arabic }
           { \hspace* { 1ex } }
       }
-      { \hspace* { 2ex } }
-  }
-\NewDocumentCommand \tocsubsectioncontents { }
-  {
-    \thecontentslabel
-    \str_if_eq:eeT
-      { \prop_item:Nn \g_@@_numbering_prop { subsection } } { arabic }
-      { \hspace* { 2ex } }
   }
 %    \end{macrocode}
 % \end{macro}
 %
-% 调整目录各层级项目格式。
+% \begin{macro}{\@@_toc_style_pg:}
+% 硕博章、节标题均用黑体，编号后留出 2ex。
 %    \begin{macrocode}
-\titlecontents { chapter } [ 0em ]
-               { \tocchapterformat } { \tocchaptercontents } { }
-               { \titlerule* [ .25pc ] { . } { \rmfamily \thecontentspage } }
-               [ \addvspace { 3pt } ]
-\titlecontents { section } [ 1em ]
-               { \tocsectionformat} {\tocsectioncontents} { }
-               { \titlerule* [ .25pc ] { . } { \rmfamily \thecontentspage } }
-               [\addvspace { 3pt } ]
-\titlecontents { subsection } [ 2em ]
-               { \contentsmargin { 0pt } } {\tocsubsectioncontents } { }
-               { \titlerule* [ .25pc ] { . } { \rmfamily \thecontentspage } }
+\cs_new_protected:Npn \@@_toc_style_pg:
+  {
+    \tl_gset:Nn \g_@@_toc_chapter_format_tl { \sffamily \zihao { 4 } }
+    \tl_gset:Nn \g_@@_toc_section_format_tl { \sffamily }
+    \tl_gset:Nn \g_@@_toc_chapter_afterlabel_tl { \hspace* { 2ex } }
+    \tl_gset:Nn \g_@@_toc_section_afterlabel_tl { \hspace* { 2ex } }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% 各学位共用小节间距规则。学位样式仅初始化一次，编号判断和间距计算
+% 留至读取目录时执行，以响应导言区的分级编号设置和条目的实际字体。
+%    \begin{macrocode}
+\tl_gset:Nn \g_@@_toc_subsection_afterlabel_tl
+  {
+    \str_if_eq:eeT
+      { \prop_item:Nn \g_@@_numbering_prop { subsection } } { arabic }
+      { \hspace* { 2ex } }
+  }
+\bool_if:NTF \g_@@_is_bachelor_bool
+  { \@@_toc_style_ug: }
+  { \@@_toc_style_pg: }
 %    \end{macrocode}
 %
-% 调整插图目录和表格目录的项目格式。
+% \begin{macro}{\@@_toc_label:n}
+% 输出指定层级的目录编号及其后间距。
 %    \begin{macrocode}
-\titlecontents { figure } [ 0em ] { \contentsmargin { 0pt } }
-               { \figurename \thecontentslabel \hspace* { 2ex } } { }
-               { \titlerule* [ .25pc ] { . } \thecontentspage }
-\titlecontents { table } [ 0em ] { \contentsmargin { 0pt } }
-               { \tablename \thecontentslabel \hspace* { 2ex } } { }
-               { \titlerule* [ .25pc ] { . } \thecontentspage }
+\cs_new_protected:Npn \@@_toc_label:n #1
+  {
+    \thecontentslabel
+    \tl_use:c { g_@@_toc_#1_afterlabel_tl }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% 章节目录的缩进及条目前后间距不随学位变化。
+%    \begin{macrocode}
+\titlecontents { chapter } [ 0em ]
+  {
+    \addvspace { 6pt }
+    \@@_toc_margin:
+    \tl_use:N \g_@@_toc_chapter_format_tl
+  }
+  { \@@_toc_label:n { chapter } }
+  { }
+  { \@@_toc_leaders: \@@_toc_page_number: }
+  [ \addvspace { 3pt } ]
+\titlecontents { section } [ 1em ]
+  {
+    \@@_toc_margin:
+    \tl_use:N \g_@@_toc_section_format_tl
+  }
+  { \@@_toc_label:n { section } }
+  { }
+  { \@@_toc_leaders: \@@_toc_page_number: }
+  [ \addvspace { 3pt } ]
+\titlecontents { subsection } [ 2em ]
+  { \@@_toc_margin: }
+  { \@@_toc_label:n { subsection } }
+  { }
+  { \@@_toc_leaders: \@@_toc_page_number: }
+%    \end{macrocode}
+%
+% 插图目录和表格目录。
+%    \begin{macrocode}
+\titlecontents { figure } [ 0em ] { \@@_toc_margin: }
+  { \figurename \thecontentslabel \hspace* { 2ex } } { }
+  { \@@_toc_leaders: \thecontentspage }
+\titlecontents { table } [ 0em ] { \@@_toc_margin: }
+  { \tablename \thecontentslabel \hspace* { 2ex } } { }
+  { \@@_toc_leaders: \thecontentspage }
 %    \end{macrocode}
 %
 % \begin{macro}{\@@_toc_page:Nn}
