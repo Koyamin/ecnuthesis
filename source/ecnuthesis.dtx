@@ -2132,6 +2132,7 @@
 \NewDocumentCommand \kaishu   { }
   { \@@_switch_family:n { ecnu@kai }      }
 %    \end{macrocode}
+% \end{macro}
 %
 % \subsubsection{数学字体配置}
 %
@@ -2212,7 +2213,7 @@
 % \end{macro}
 %
 % \begin{macro}{\@@_numbering_ug_chapter_arabic:}
-% 本科生毕业论文中，当 |chapter| 采用阿拉伯数字形式时，
+% 本科生毕业论文中，当设置 \kvopt{chapter-numbering}{arabic} 时，
 % 编号形如“1、”，编号使用 \cs{rmfamily}，
 % 编号后不留空，标题不缩进。
 %    \begin{macrocode}
@@ -2233,7 +2234,7 @@
 % \end{macro}
 %
 % \begin{macro}{\@@_numbering_ug_chapter_chinese:}
-% 本科生毕业论文中，当 |chapter| 采用中文形式时，
+% 本科生毕业论文中，当设置 \kvopt{chapter-numbering}{chinese} 时，
 % 编号形如“一、”，编号使用 \cs{sffamily}，
 % 编号后不留空，标题不缩进。
 %    \begin{macrocode}
@@ -2254,7 +2255,7 @@
 % \end{macro}
 %
 % \begin{macro}{\@@_numbering_ug_section_arabic:}
-% 本科生毕业论文中，当 |section| 采用阿拉伯数字形式时，
+% 本科生毕业论文中，当设置 \kvopt{section-numbering}{arabic} 时，
 % 编号形如“1.1”，编号使用 \cs{rmfamily}，
 % 编号后留 \cs{quad}，标题不缩进。
 %    \begin{macrocode}
@@ -2275,7 +2276,7 @@
 % \end{macro}
 %
 % \begin{macro}{\@@_numbering_ug_section_chinese:}
-% 本科生毕业论文中，当 |section| 采用中文形式时，
+% 本科生毕业论文中，当设置 \kvopt{section-numbering}{chinese} 时，
 % 编号形如“（一）”，编号使用 \cs{sffamily}，
 % 编号后不留空，标题不缩进。
 %    \begin{macrocode}
@@ -2296,7 +2297,7 @@
 % \end{macro}
 %
 % \begin{macro}{\@@_numbering_ug_subsection_arabic:}
-% 本科生毕业论文中，当 |subsection| 采用阿拉伯数字形式时，
+% 本科生毕业论文中，当设置 \kvopt{subsection-numbering}{arabic} 时，
 % 编号形如“1.1.1”，编号使用 \cs{rmfamily}，
 % 编号后留 \cs{quad}，标题缩进 \qty{1}{em}。
 %    \begin{macrocode}
@@ -2321,7 +2322,7 @@
 % \end{macro}
 %
 % \begin{macro}{\@@_numbering_ug_subsection_chinese:}
-% 本科生毕业论文中，当 |subsection| 采用中文形式时，
+% 本科生毕业论文中，当设置 \kvopt{subsection-numbering}{chinese} 时，
 % 编号形如“1.”，编号使用 \cs{rmfamily}，
 % 编号后留 \cs{quad}，标题缩进 \qty{2}{em}。
 %    \begin{macrocode}
@@ -2342,7 +2343,7 @@
 % \end{macro}
 %
 % \begin{macro}{\@@_numbering_ug_subsubsection_arabic:}
-% 本科生毕业论文中，当 |subsubsection| 采用阿拉伯数字形式时，
+% 本科生毕业论文中，当设置 \kvopt{subsubsection-numbering}{arabic} 时，
 % 编号形如“1.1.1.1”，编号使用 \cs{rmfamily}，
 % 编号后留 \cs{quad}，标题缩进 \qty{2}{em}。
 %    \begin{macrocode}
@@ -2367,7 +2368,7 @@
 % \end{macro}
 %
 % \begin{macro}{\@@_numbering_ug_subsubsection_chinese:}
-% 本科生毕业论文中，当 |subsubsection| 采用中文形式时，
+% 本科生毕业论文中，当设置 \kvopt{subsubsection-numbering}{chinese} 时，
 % 编号形如“（1）”，编号使用 \cs{rmfamily}，
 % 编号后留一个普通空格，标题缩进 \qty{2}{em}。
 %    \begin{macrocode}
@@ -2388,7 +2389,7 @@
 % \end{macro}
 %
 % \begin{macro}{\@@_numbering_ug_paragraph_arabic:}
-% 本科生毕业论文中，当 |paragraph| 采用阿拉伯数字形式时，
+% 本科生毕业论文中，当设置 \kvopt{paragraph-numbering}{arabic} 时，
 % 编号形如“1）”，编号使用 \cs{rmfamily}，
 % 编号后不留空，标题缩进 \qty{3}{em}。
 %    \begin{macrocode}
@@ -2409,7 +2410,7 @@
 % \end{macro}
 %
 % \begin{macro}{\@@_numbering_ug_paragraph_chinese:}
-% 本科生毕业论文中，当 |paragraph| 采用中文形式时，
+% 本科生毕业论文中，当设置 \kvopt{paragraph-numbering}{arabic} 时，
 % 编号形如“1）”，编号使用 \cs{rmfamily}，
 % 编号后不留空，标题缩进 \qty{4}{em}。
 %    \begin{macrocode}
