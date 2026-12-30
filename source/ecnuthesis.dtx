@@ -591,19 +591,31 @@
 %   该选项用于设置论文格式相关选项。其拥有一些子选项，具体的设置子选项如下所示。
 % \end{function}
 %
-% \begin{function}{style/numbering}
+% \begin{function}{
+%   style/numbering,style/chapter-numbering,
+%   style/section-numbering,style/subsection-numbering,
+%   style/subsubsection-numbering,style/paragraph-numbering
+% }
 %   \begin{syntax}
 %     \CFGKEY{numbering} = <(arabic)|chinese>
+%     \CFGKEY{chapter-numbering} = <arabic|chinese>
+%     \CFGKEY{section-numbering} = <arabic|chinese>
+%     \CFGKEY{subsection-numbering} = <arabic|chinese>
+%     \CFGKEY{subsubsection-numbering} = <arabic|chinese>
+%     \CFGKEY{paragraph-numbering} = <arabic|chinese>
 %   \end{syntax}
-%   设置各级章节标题的编号样式。
+%   设置各级标题的编号样式。
+%   \opt{numbering} 用于统一设置一至五级标题的编号样式。
+%   其余五个选项按上述顺序分别设置一至五级标题的编号样式。
 %   \begin{optdesc}
-%     \item[arabic] 采用以阿拉伯数字为主的章节编号样式，
-%       适用于理科论文。
-%     \item[chinese] 采用以中文数字为主的章节编号样式，
-%       适用于文科论文。
+%     \item[arabic] 采用以阿拉伯数字为主的章节编号样式。
+%     \item[chinese] 采用以中文数字为主的章节编号样式。
 %   \end{optdesc}
-% 
 %   各级标题的编号形式及排版格式随论文类型而异。
+% 
+%   各级以最后一次设置为准。例如，先设置 \kvopt{numbering}{arabic}，
+%   再设置 \kvopt{chapter-numbering}{chinese}，则仅章标题采用中文数字为主的样式。
+%   再次设置 \opt{numbering} 会同时覆盖五级标题的设置。
 % \end{function}
 %
 % \begin{function}[updated=2026-12-04]{style/font-cjk}
@@ -2120,6 +2132,7 @@
 \NewDocumentCommand \kaishu   { }
   { \@@_switch_family:n { ecnu@kai }      }
 %    \end{macrocode}
+% \end{macro}
 %
 % \subsubsection{数学字体配置}
 %
@@ -2151,11 +2164,10 @@
 \setcounter { secnumdepth } { 5 }
 %    \end{macrocode}
 %
-% 设置本科生毕业论文章节的字体大小、缩进以及前后间距。本科生
-% 毕业论文正文层次不超过 5 层次。由于文科模板与理科模板中
-% 四级标题与五级标题的缩进不同，我们稍后再进行处理。
+% \begin{macro}{\@@_numbering_ug_base:}
+% 设置本科生毕业论文各级标题的字体、字号、段前段后间距及基础缩进，
 %    \begin{macrocode}
-\bool_if:NTF \g_@@_is_bachelor_bool
+\cs_new_protected:Npn \@@_numbering_ug_base:
   {
     \keys_set:nn { ctex }
       {
@@ -2165,8 +2177,8 @@
           beforeskip    = 1ex,
           afterskip     = 2.5ex plus .2ex,
           fixskip       = true,
-          tocline       = 
-            { \CTEXifname{\protect\numberline{\CTEXthechapter}} {} #2 }
+          tocline       =
+            { \CTEXifname{\protect\numberline{\CTEXthechapter}} {} ##2 }
         },
         section = {
           format        = \sffamily\normalsize,
@@ -2181,7 +2193,7 @@
           indent        = 1 em,
           fixskip       = true,
         },
-        subsubsection   = {
+        subsubsection = {
           format        = \sffamily\normalsize,
           beforeskip    = 2.5ex plus 1ex minus .2ex,
           afterskip     = 2.5ex plus .2ex,
@@ -2198,9 +2210,231 @@
       }
   }
 %    \end{macrocode}
+% \end{macro}
 %
-% 设置博士、硕士学位论文章节的字体大小、缩进以及前后间距。
+% \begin{macro}{\@@_numbering_ug_chapter_arabic:}
+% 本科生毕业论文中，当设置 \kvopt{chapter-numbering}{arabic} 时，
+% 编号形如“1、”，编号使用 \cs{rmfamily}，
+% 编号后不留空，标题不缩进。
 %    \begin{macrocode}
+\cs_new_protected:Npn \@@_numbering_ug_chapter_arabic:
+  {
+    \keys_set:nn { ctex }
+      {
+        chapter = {
+          name          = { ,、 },
+          number        = { \arabic { chapter } },
+          numberformat  = \rmfamily,
+          aftername     = { },
+          indent        = 0 em,
+        },
+      }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_numbering_ug_chapter_chinese:}
+% 本科生毕业论文中，当设置 \kvopt{chapter-numbering}{chinese} 时，
+% 编号形如“一、”，编号使用 \cs{sffamily}，
+% 编号后不留空，标题不缩进。
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_numbering_ug_chapter_chinese:
+  {
+    \keys_set:nn { ctex }
+      {
+        chapter = {
+          name          = { ,、 },
+          number        = { \chinese { chapter } },
+          numberformat  = \sffamily,
+          aftername     = { },
+          indent        = 0 em,
+        },
+      }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_numbering_ug_section_arabic:}
+% 本科生毕业论文中，当设置 \kvopt{section-numbering}{arabic} 时，
+% 编号形如“1.1”，编号使用 \cs{rmfamily}，
+% 编号后留 \cs{quad}，标题不缩进。
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_numbering_ug_section_arabic:
+  {
+    \keys_set:nn { ctex }
+      {
+        section = {
+          name          = { , },
+          number        = { \arabic { chapter } . \arabic { section } },
+          numberformat  = \rmfamily,
+          aftername     = { \quad },
+          indent        = 0 em,
+        },
+      }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_numbering_ug_section_chinese:}
+% 本科生毕业论文中，当设置 \kvopt{section-numbering}{chinese} 时，
+% 编号形如“（一）”，编号使用 \cs{sffamily}，
+% 编号后不留空，标题不缩进。
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_numbering_ug_section_chinese:
+  {
+    \keys_set:nn { ctex }
+      {
+        section = {
+          name          = { （,） },
+          number        = { \chinese { section } },
+          numberformat  = \sffamily,
+          aftername     = { },
+          indent        = 0 em,
+        },
+      }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_numbering_ug_subsection_arabic:}
+% 本科生毕业论文中，当设置 \kvopt{subsection-numbering}{arabic} 时，
+% 编号形如“1.1.1”，编号使用 \cs{rmfamily}，
+% 编号后留 \cs{quad}，标题缩进 \qty{1}{em}。
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_numbering_ug_subsection_arabic:
+  {
+    \keys_set:nn { ctex }
+      {
+        subsection = {
+          name          = { , },
+          number        =
+            {
+              \arabic { chapter } . \arabic { section } .
+              \arabic { subsection }
+            },
+          numberformat  = \rmfamily,
+          aftername     = { \quad },
+          indent        = 1 em,
+        },
+      }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_numbering_ug_subsection_chinese:}
+% 本科生毕业论文中，当设置 \kvopt{subsection-numbering}{chinese} 时，
+% 编号形如“1.”，编号使用 \cs{rmfamily}，
+% 编号后留 \cs{quad}，标题缩进 \qty{2}{em}。
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_numbering_ug_subsection_chinese:
+  {
+    \keys_set:nn { ctex }
+      {
+        subsection = {
+          name          = { ,. },
+          number        = { \arabic { subsection } },
+          numberformat  = \rmfamily,
+          aftername     = { \quad },
+          indent        = 2 em,
+        },
+      }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_numbering_ug_subsubsection_arabic:}
+% 本科生毕业论文中，当设置 \kvopt{subsubsection-numbering}{arabic} 时，
+% 编号形如“1.1.1.1”，编号使用 \cs{rmfamily}，
+% 编号后留 \cs{quad}，标题缩进 \qty{2}{em}。
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_numbering_ug_subsubsection_arabic:
+  {
+    \keys_set:nn { ctex }
+      {
+        subsubsection = {
+          name          = { , },
+          number        =
+            {
+              \arabic { chapter } . \arabic { section } .
+              \arabic { subsection } . \arabic { subsubsection }
+            },
+          numberformat  = \rmfamily,
+          aftername     = { \quad },
+          indent        = 2 em,
+        },
+      }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_numbering_ug_subsubsection_chinese:}
+% 本科生毕业论文中，当设置 \kvopt{subsubsection-numbering}{chinese} 时，
+% 编号形如“（1）”，编号使用 \cs{rmfamily}，
+% 编号后留一个普通空格，标题缩进 \qty{2}{em}。
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_numbering_ug_subsubsection_chinese:
+  {
+    \keys_set:nn { ctex }
+      {
+        subsubsection = {
+          name          = { （,） },
+          number        = { \arabic { subsubsection } },
+          numberformat  = \rmfamily,
+          aftername     = { \c_space_tl },
+          indent        = 2 em,
+        },
+      }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_numbering_ug_paragraph_arabic:}
+% 本科生毕业论文中，当设置 \kvopt{paragraph-numbering}{arabic} 时，
+% 编号形如“1）”，编号使用 \cs{rmfamily}，
+% 编号后不留空，标题缩进 \qty{3}{em}。
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_numbering_ug_paragraph_arabic:
+  {
+    \keys_set:nn { ctex }
+      {
+        paragraph = {
+          name          = { ,） },
+          number        = { \arabic { paragraph } },
+          numberformat  = \rmfamily,
+          aftername     = { },
+          indent        = 3 em,
+        },
+      }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_numbering_ug_paragraph_chinese:}
+% 本科生毕业论文中，当设置 \kvopt{paragraph-numbering}{arabic} 时，
+% 编号形如“1）”，编号使用 \cs{rmfamily}，
+% 编号后不留空，标题缩进 \qty{4}{em}。
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_numbering_ug_paragraph_chinese:
+  {
+    \keys_set:nn { ctex }
+      {
+        paragraph = {
+          name          = { ,） },
+          number        = { \arabic { paragraph } },
+          numberformat  = \rmfamily,
+          aftername     = { },
+          indent        = 4 em,
+        },
+      }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_numbering_pg_base:}
+% 设置博士、硕士学位论文各级标题的字体、字号、段前段后间距及基础缩进，
+% 指定章首页样式和章、节的目录项格式，并使五级标题独立成行。
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_numbering_pg_base:
   {
     \keys_set:nn { ctex }
       {
@@ -2210,15 +2444,15 @@
           beforeskip    = 4ex,
           afterskip     = 6ex,
           fixskip       = true,
-          tocline       = 
-            { \CTEXifname{\protect\numberline{\CTEXthechapter}} {} #2 }
+          tocline       =
+            { \CTEXifname{\protect\numberline{\CTEXthechapter}} {} ##2 }
         },
         section = {
           format        = \zihao { 4 } \bfseries \sffamily,
           beforeskip    = 3.5ex plus 1ex minus .2ex,
           afterskip     = 3.5ex plus .2ex,
           fixskip       = true,
-          tocline       = { \CTEXnumberline {#1} #2 },
+          tocline       = { \CTEXnumberline {##1} ##2 },
         },
         subsection = {
           format        = \bfseries \sffamily \normalsize,
@@ -2226,7 +2460,7 @@
           afterskip     = 3.5ex plus .2ex,
           fixskip       = true,
         },
-        subsubsection   = {
+        subsubsection = {
           format        = \sffamily \normalsize,
           beforeskip    = 3.5ex plus 1ex minus .2ex,
           afterskip     = 3ex plus .2ex,
@@ -2245,198 +2479,296 @@
   }
 %    \end{macrocode}
 %
-% \begin{variable}{\g_@@_numbering_tl}
-% 论文章节编号样式类型。
-%    \begin{macrocode}
-\tl_new:N \g_@@_numbering_tl
-%    \end{macrocode}
-% \end{variable}
+% \end{macro}
 %
-% \begin{macro}{style/numbering}
-% 定义 \opt{style/numbering} 选项。
+% \begin{macro}{\@@_numbering_pg_chapter_arabic:}
+% 博士、硕士学位论文中，当 |chapter| 采用阿拉伯数字形式时，
+% 编号形如“第一章”，编号使用 \cs{sffamily}，
+% 编号后留 \cs{quad}，标题不缩进。
 %    \begin{macrocode}
-\keys_define:nn { ecnu / style }
+\cs_new_protected:Npn \@@_numbering_pg_chapter_arabic:
   {
-    numbering .choice:,
+    \keys_set:nn { ctex }
+      {
+        chapter = {
+          name          = { 第,章 },
+          number        = { \chinese { chapter } },
+          numberformat  = \sffamily,
+          aftername     = { \quad },
+          indent        = 0 em,
+        },
+      }
+  }
 %    \end{macrocode}
 % \end{macro}
 %
-% 设置理科模板的章节标题。理科模板的四级标题前的缩进为 2 个字符；
-% 五级标题前的缩进为 3 个字符。
+% \begin{macro}{\@@_numbering_pg_chapter_chinese:}
+% 博士、硕士学位论文中，当 |chapter| 采用中文形式时，
+% 编号形如“第一章”，编号使用 \cs{sffamily}，
+% 编号后留 \cs{quad}，标题不缩进。
 %    \begin{macrocode}
-    numbering / arabic  .code:n = 
+\cs_new_protected:Npn \@@_numbering_pg_chapter_chinese:
+  {
+    \keys_set:nn { ctex }
       {
-        \tl_gset:Nn \g_@@_numbering_tl { arabic }
-        \bool_if:NTF \g_@@_is_bachelor_bool
+        chapter = {
+          name          = { 第,章 },
+          number        = { \chinese { chapter } },
+          numberformat  = \sffamily,
+          aftername     = { \quad },
+          indent        = 0 em,
+        },
+      }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_numbering_pg_section_arabic:}
+% 博士、硕士学位论文中，当 |section| 采用阿拉伯数字形式时，
+% 编号形如“1.1”，编号使用 \cs{rmfamily}，
+% 编号后留 \cs{quad}，标题不缩进。
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_numbering_pg_section_arabic:
+  {
+    \keys_set:nn { ctex }
+      {
+        section = {
+          name          = { , },
+          number        = { \arabic { chapter } . \arabic { section } },
+          numberformat  = \rmfamily,
+          aftername     = { \quad },
+          indent        = 0 em,
+        },
+      }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_numbering_pg_section_chinese:}
+% 博士、硕士学位论文中，当 |section| 采用中文形式时，
+% 编号形如“第一节”，编号使用 \cs{sffamily}，
+% 编号后留 \cs{quad}，标题不缩进。
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_numbering_pg_section_chinese:
+  {
+    \keys_set:nn { ctex }
+      {
+        section = {
+          name          = { 第,节 },
+          number        = { \chinese { section } },
+          numberformat  = \sffamily,
+          aftername     = { \quad },
+          indent        = 0 em,
+        },
+      }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_numbering_pg_subsection_arabic:}
+% 博士、硕士学位论文中，当 |subsection| 采用阿拉伯数字形式时，
+% 编号形如“1.1.1”，编号使用 \cs{rmfamily}，
+% 编号后留 \cs{quad}，标题不缩进。
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_numbering_pg_subsection_arabic:
+  {
+    \keys_set:nn { ctex }
+      {
+        subsection = {
+          name          = { , },
+          number        =
+            {
+              \arabic { chapter } . \arabic { section } .
+              \arabic { subsection }
+            },
+          numberformat  = \rmfamily,
+          aftername     = { \quad },
+          indent        = 0 em,
+        },
+      }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_numbering_pg_subsection_chinese:}
+% 博士、硕士学位论文中，当 |subsection| 采用中文形式时，
+% 编号形如“一、”，编号使用 \cs{sffamily}，
+% 编号后不留空，标题不缩进。
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_numbering_pg_subsection_chinese:
+  {
+    \keys_set:nn { ctex }
+      {
+        subsection = {
+          name          = { ,、 },
+          number        = { \chinese { subsection } },
+          numberformat  = \sffamily,
+          aftername     = { },
+          indent        = 0 em,
+        },
+      }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_numbering_pg_subsubsection_arabic:}
+% 博士、硕士学位论文中，当 |subsubsection| 采用阿拉伯数字形式时，
+% 编号形如“1.1.1.1”，编号使用 \cs{rmfamily}，
+% 编号后留 \cs{quad}，标题不缩进。
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_numbering_pg_subsubsection_arabic:
+  {
+    \keys_set:nn { ctex }
+      {
+        subsubsection = {
+          name          = { , },
+          number        =
+            {
+              \arabic { chapter } . \arabic { section } .
+              \arabic { subsection } . \arabic { subsubsection }
+            },
+          numberformat  = \rmfamily,
+          aftername     = { \quad },
+          indent        = 0 em,
+        },
+      }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_numbering_pg_subsubsection_chinese:}
+% 博士、硕士学位论文中，当 |subsubsection| 采用中文形式时，
+% 编号形如“（一）”，编号使用 \cs{sffamily}，
+% 编号后不留空，标题不缩进。
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_numbering_pg_subsubsection_chinese:
+  {
+    \keys_set:nn { ctex }
+      {
+        subsubsection = {
+          name          = { （,） },
+          number        = { \chinese { subsubsection } },
+          numberformat  = \sffamily,
+          aftername     = { },
+          indent        = 0 em,
+        },
+      }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_numbering_pg_paragraph_arabic:}
+% 博士、硕士学位论文中，当 |paragraph| 采用阿拉伯数字形式时，
+% 编号形如“1）”，编号使用 \cs{rmfamily}，
+% 编号后不留空，标题缩进 \qty{2}{em}。
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_numbering_pg_paragraph_arabic:
+  {
+    \keys_set:nn { ctex }
+      {
+        paragraph = {
+          name          = { ,） },
+          number        = { \arabic { paragraph } },
+          numberformat  = \rmfamily,
+          aftername     = { },
+          indent        = 2 em,
+        },
+      }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_numbering_pg_paragraph_chinese:}
+% 博士、硕士学位论文中，当 |paragraph| 采用中文形式时，
+% 编号形如“1）”，编号使用 \cs{rmfamily}，
+% 编号后不留空，标题缩进 \qty{2}{em}。
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_numbering_pg_paragraph_chinese:
+  {
+    \keys_set:nn { ctex }
+      {
+        paragraph = {
+          name          = { ,） },
+          number        = { \arabic { paragraph } },
+          numberformat  = \rmfamily,
+          aftername     = { },
+          indent        = 2 em,
+        },
+      }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% 根据论文类型应用基础标题格式。
+%    \begin{macrocode}
+\bool_if:NTF \g_@@_is_bachelor_bool
+  { \@@_numbering_ug_base: }
+  { \@@_numbering_pg_base: }
+%    \end{macrocode}
+%
+% \begin{variable}{\g_@@_numbering_prop}
+% 按标题层级记录当前编号方案，供目录排版使用。
+%    \begin{macrocode}
+\prop_new:N \g_@@_numbering_prop
+%    \end{macrocode}
+% \end{variable}
+%
+% \begin{macro}{\@@_numbering_set:nn}
+% 按论文类型、标题层级和编号方案调用对应的排版宏。
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_numbering_set:nn #1#2
+  {
+    \prop_gput:Nnn \g_@@_numbering_prop {#1} {#2}
+    \bool_if:NTF \g_@@_is_bachelor_bool
+      { \use:c { @@_numbering_ug_ #1 _ #2 : } }
+      { \use:c { @@_numbering_pg_ #1 _ #2 : } }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% 分别为一级至五级标题定义编号选项。
+%    \begin{macrocode}
+\clist_map_inline:nn
+  { chapter, section, subsection, subsubsection, paragraph }
+  {
+    \keys_define:nn { ecnu / style }
+      {
+        #1-numbering .choice:,
+        #1-numbering / arabic .code:n =
+          { \@@_numbering_set:nn {#1} { arabic } },
+        #1-numbering / chinese .code:n =
+          { \@@_numbering_set:nn {#1} { chinese } },
+        #1-numbering / unknown .code:n =
+          { \@@_error:nn { unknown-value } { style/#1-numbering } },
+        #1-numbering .value_required:n = true,
+      }
+  }
+%    \end{macrocode}
+%
+% \begin{macro}{style/numbering}
+% 统一设置一至五级标题的编号方案，覆盖此前各级的设置。
+%    \begin{macrocode}
+\keys_define:nn { ecnu / style }
+  {
+    numbering .choices:nn = { arabic, chinese }
+      {
+        \keys_set:nn { ecnu / style }
           {
-            \keys_set:nn { ctex }
-              {
-                chapter = {
-                  name          = { , 、 },
-                  number        = { \arabic { chapter } },
-                  numberformat  = \rmfamily,
-                  aftername     = ,
-                },
-                section = {
-                  name          = { , },
-                  number        =
-                    { \arabic { chapter } . \arabic { section } },
-                  numberformat  = \rmfamily,
-                },
-                subsection = {
-                  name          = { , },
-                  number        =
-                    {
-                      \arabic { chapter } . \arabic { section } .
-                      \arabic { subsection }
-                    },
-                  numberformat  = \rmfamily,
-                }, 
-                subsubsection = {
-                  name          = { , },
-                  number        =
-                    {
-                      \arabic { chapter } . \arabic { section } .
-                      \arabic { subsection } . \arabic { subsubsection }
-                    },
-                  numberformat  = \rmfamily,
-                  indent        = 2 em,
-                }, 
-                paragraph = {
-                  name          = { , ） },
-                  number        = { \arabic { paragraph } },
-                  numberformat  = \rmfamily,
-                  aftername     = ,
-                  indent        = 3 em,
-                }
-              }
-          }
-          {
-            \keys_set:nn { ctex }
-              {
-                chapter = {
-                  name          = { 第,章 },
-                  number        = { \chinese { chapter } },
-                },
-                section = {
-                  name          = { , },
-                  number        = { \arabic { chapter } . \arabic { section } },
-                  numberformat  = \rmfamily,
-                },
-                subsection = {
-                  name          = { , },
-                  number        = 
-                    {
-                      \arabic { chapter } .
-                      \arabic { section } . \arabic { subsection }
-                    },
-                  numberformat  = \rmfamily,
-                }, 
-                subsubsection = {
-                  name          = { , },
-                  number        = 
-                    {
-                      \arabic { chapter } . \arabic { section } .
-                      \arabic { subsection } . \arabic { subsubsection }
-                    },
-                  numberformat  = \rmfamily,
-                }, 
-                paragraph = {
-                  name          = { ,） },
-                  number        = { \arabic { paragraph } },
-                  numberformat  = \rmfamily,
-                  aftername     = ,
-                }
-              }
+            chapter-numbering       = {#1},
+            section-numbering       = {#1},
+            subsection-numbering    = {#1},
+            subsubsection-numbering = {#1},
+            paragraph-numbering     = {#1},
           }
       },
-%    \end{macrocode}
-%
-% 设置文科模板章节标题。文科模板的四级标题前的缩进为 2 个字符；
-% 五级标题前的缩进为 4 个字符。
-%    \begin{macrocode}
-    numbering / chinese .code:n = 
-      {
-        \tl_gset:Nn \g_@@_numbering_tl { chinese }
-        \bool_if:NTF \g_@@_is_bachelor_bool
-          {
-            \keys_set:nn { ctex }
-              {
-                chapter = {
-                  name          = { ,、 },
-                  number        = { \chinese { chapter } },
-                  numberformat  = \sffamily,
-                },
-                section = {
-                  name          = { （ , ） },
-                  number        = { \chinese { section } },
-                  numberformat  = \sffamily,
-                  aftername     = ,
-                }, 
-                subsection = {
-                  name          = { ,. },
-                  number        = { \arabic { subsection } },
-                  indent        = 2 em,
-                }, 
-                subsubsection = {
-                  name          = { （ , ） },
-                  number        = { \arabic { subsubsection } },
-                  aftername     = { \  },
-                  indent        = 2 em,
-                }, 
-                paragraph = {
-                  name          = { , ） },
-                  number        = { \arabic { paragraph } },
-                  aftername     = ,
-                  indent        = 4 em,
-                }
-              }
-          }
-          {
-            \keys_set:nn { ctex }
-              {
-                chapter = {
-                  name          = { 第 , 章 },
-                  number        = { \chinese { chapter } },
-                  numberformat  = \sffamily,
-                },
-                section = {
-                  name          = { 第 , 节 },
-                  number        = { \chinese { section } },
-                  numberformat  = \sffamily,
-                }, 
-                subsection = {
-                  name          = { , 、 },
-                  number        = { \chinese { subsection } },
-                  numberformat  = \sffamily,
-                  aftername     = ,
-                }, 
-                subsubsection = {
-                  name          = { （ , ） },
-                  number        = { \chinese { subsubsection } },
-                  numberformat  = \sffamily,
-                  aftername     = ,
-                }, 
-                paragraph = {
-                  name          = { , ） },
-                  number        = { \arabic { paragraph } },
-                  numberformat  = \rmfamily,
-                  aftername     = ,
-                }
-              }
-          }
-        },
-%    \end{macrocode}
-%
-% 处理未知选项。
-%    \begin{macrocode}
     numbering / unknown .code:n =
       { \@@_error:nn { unknown-value } { style/numbering } },
     numbering .value_required:n = true,
     numbering .initial:n = arabic
   }
 %    \end{macrocode}
-% 
+% \end{macro}
+%
 % \begin{macro}{\@@_pdf_bookmark:nn}
 % 手动插入章节 PDF 书签。该命令在 \pkg{hyperref} 载入后才有意义。
 %    \begin{macrocode}
@@ -5091,13 +5423,19 @@
   {
     \thecontentslabel
     \bool_if:NTF \g_@@_is_bachelor_bool
-      { \tl_if_eq:NnT \g_@@_numbering_tl { arabic } { \hspace* { 1ex } } }
+      {
+        \str_if_eq:eeT
+          { \prop_item:Nn \g_@@_numbering_prop { section } } { arabic }
+          { \hspace* { 1ex } }
+      }
       { \hspace* { 2ex } }
   }
 \NewDocumentCommand \tocsubsectioncontents { }
   {
     \thecontentslabel
-    \tl_if_eq:NnT \g_@@_numbering_tl { arabic } { \hspace* { 2ex } }
+    \str_if_eq:eeT
+      { \prop_item:Nn \g_@@_numbering_prop { subsection } } { arabic }
+      { \hspace* { 2ex } }
   }
 %    \end{macrocode}
 % \end{macro}

@@ -10,6 +10,7 @@
 
 - 新增 `style/float` 接口，支持统一或分别设置图、表的编号层级（全文、章、节）以及编号分隔符。
 - 新增宋体、黑体、仿宋、楷书字体切换命令。
+- 新增 `style/chapter-numbering`、`style/section-numbering`、`style/subsection-numbering`、`style/subsubsection-numbering`、`style/paragraph-numbering` 接口，支持为一至五级标题分别指定阿拉伯数字（`arabic`）或中文数字（`chinese`）编号样式。
 
 ### Changed
 
