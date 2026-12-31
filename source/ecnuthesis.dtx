@@ -776,8 +776,18 @@
 %   硕士和博士学位论文默认使用 \opt{chapter}。
 %   在 \opt{section} 模式下，\cs{appendix}
 %   自动生成“附录”章标题，随后用 \cs{section} 划分各节。
-%   选择 \opt{chapter} 时，每个 \cs{chapter} 分别排为“附录一”、
-%   “附录二”等。
+%   选择 \opt{chapter} 时，每个 \cs{chapter} 单独构成一篇附录。
+% \end{function}
+%
+% \begin{function}{style/appendix-numbering}
+%   \begin{syntax}
+%     \CFGKEY{appendix-numbering} = <(alpha)|arabic|chinese>
+%   \end{syntax}
+%   设置 \env{appendices} 环境和 \cs{appendix} 的附录编号。
+%   附录编号独立于正文编号，默认使用大写字母（\opt{alpha}）。
+%   章级分别显示为“附录A”“附录1”“附录一”，
+%   节级分别显示为“A.”“1.”“一、”。附录目录只列章级标题。
+%   章级模式下各附录编号后留 \qty{2}{ex}，节级模式下仅列总标题“附录”。
 % \end{function}
 %
 % \begin{function}{style/bib-src}
@@ -5708,10 +5718,11 @@
 %
 % \subsection{附录}
 % 
+% \begin{macro}{\g_@@_appendix_level_tl,\g_@@_appendix_numbering_tl,\g_@@_in_appendix_bool}
 % 与附录相关的变量。
-% \begin{macro}{\g_@@_appendix_level_tl,\g_@@_in_appendix_bool}
 %    \begin{macrocode}
 \tl_new:N \g_@@_appendix_level_tl
+\tl_new:N \g_@@_appendix_numbering_tl
 \bool_new:N \g_@@_in_appendix_bool
 %    \end{macrocode}
 % \end{macro}
@@ -5734,6 +5745,102 @@
 %    \end{macrocode}
 % \end{macro}
 %
+% \begin{macro}{style/appendix-numbering}
+% 附录编号样式。
+%    \begin{macrocode}
+\keys_define:nn { ecnu / style }
+  {
+    appendix-numbering .choices:nn = { arabic, chinese, alpha }
+      { \tl_gset_eq:NN \g_@@_appendix_numbering_tl \l_keys_choice_tl },
+    appendix-numbering .value_required:n = true,
+    appendix-numbering .initial:n = alpha,
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{
+%   \@@_appendix_number_arabic:n,
+%   \@@_appendix_number_chinese:n
+%   \@@_appendix_number_alpha:n
+% }
+%    \begin{macrocode}
+\cs_new_eq:NN \@@_appendix_number_arabic:n  \arabic
+\cs_new_eq:NN \@@_appendix_number_chinese:n \chinese
+\cs_new_eq:NN \@@_appendix_number_alpha:n   \Alph
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_appendix_number:n}
+%    \begin{macrocode}
+\cs_new:Npn \@@_appendix_number:n #1
+  { \use:c { @@_appendix_number_ \g_@@_appendix_numbering_tl :n } {#1} }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_appendix_heading_chapter:}
+% 仅替换附录编号及其后间距，保留原有的标题格式和缩进。
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_appendix_heading_chapter:
+  {
+    \ctexset
+      {
+        appendix / name     = { \c_@@_name_appendix_tl , },
+        appendix / number   = { \@@_appendix_number:n { chapter } },
+        chapter / aftername = \quad,
+      }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_appendix_heading_section:}
+% 节级附录共用一个章标题，目录只列该总标题。
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_appendix_heading_section:
+  {
+    \stepcounter { chapter }
+    \tl_if_eq:NnTF \g_@@_appendix_numbering_tl { chinese }
+      { \ctexset { section / name = { ,、 } } }
+      { \ctexset { section / name = { ,. } } }
+    \ctexset
+      {
+        section / number    = { \@@_appendix_number:n { section } },
+        section / aftername = \hspace { 1ex },
+      }
+    \@@_make_heading:n { title = \c_@@_name_appendix_tl }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_appendix_begin:}
+% 附录环境起始命令。本科生毕业论文中，附录环境的正文字号为五号。
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_appendix_begin:
+  {
+    \par
+    \@@_saved_appendix:
+    \addtocontents { toc }
+      {
+        \protect\begingroup
+        \protect\c@tocdepth = 0 \protect\relax
+        \protect\@namedef { g_@@_toc_chapter_afterlabel_tl }
+          { \protect\hspace* { 2ex } }
+      }
+    \use:c { @@_appendix_heading_ \g_@@_appendix_level_tl : }
+    \bool_if:NT \g_@@_is_bachelor_bool { \zihao { 5 } }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\@@_appendix_end:}
+%    \begin{macrocode}
+\cs_new_protected:Npn \@@_appendix_end:
+  {
+    \par
+    \addtocontents { toc } { \protect\endgroup }
+  }
+%    \end{macrocode}
+% \end{macro}
+%
 % \begin{macro}{\appendix}
 % 保留 \pkg{ctexbook} 的附录计数和超链接设置，由章标题负责分页。
 % 单章模式手动推进章计数器，使图表编号从 A 开始。
@@ -5741,32 +5848,23 @@
 \cs_new_eq:NN \@@_saved_appendix: \appendix
 \RenewDocumentCommand \appendix { }
   {
-    \par
-    \@@_saved_appendix:
     \bool_gset_true:N \g_@@_in_appendix_bool
-    \tl_if_eq:NnTF \g_@@_appendix_level_tl { section }
-      {
-        \stepcounter { chapter }
-        \ctexset
-          {
-            secnumdepth      = 1,
-            section / name   = { ,. },
-            section / number = { \arabic { section } },
-          }
-        \@@_make_heading:n { title = \c_@@_name_appendix_tl }
-      }
-      {
-        \ctexset
-          {
-            appendix / name   = { \c_@@_name_appendix_tl , },
-            appendix / number = { \chinese { chapter } },
-            chapter / aftername = \quad,
-          }
-      }
-    \bool_if:NT \g_@@_is_bachelor_bool { \zihao { 5 } }
+    \tl_if_eq:NnT \g_@@_appendix_level_tl { section }
+      { \setcounter { secnumdepth } { 1 } }
+    \@@_appendix_begin:
   }
+\AddToHook { enddocument }
+  { \bool_if:NT \g_@@_in_appendix_bool { \@@_appendix_end: } }
 %    \end{macrocode}
 % \end{macro}
+%
+% \begin{environment}{appendices}
+%
+%    \begin{macrocode}
+\NewDocumentEnvironment { appendices } { }
+  { \@@_appendix_begin: } { \@@_appendix_end: }
+%    \end{macrocode}
+% \end{environment}
 %
 % \subsection{致谢}
 %
@@ -6011,6 +6109,7 @@
     \cleardoublepage
     \bool_if:NT \g_@@_in_appendix_bool
       {
+        \@@_appendix_end:
         \bool_if:NT \g_@@_is_bachelor_bool { \normalsize }
         \bool_gset_false:N \g_@@_in_appendix_bool
       }
