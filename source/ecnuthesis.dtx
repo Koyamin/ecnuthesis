@@ -5763,6 +5763,7 @@
 %   \@@_appendix_number_chinese:n
 %   \@@_appendix_number_alpha:n
 % }
+% 附录编号数字样式。
 %    \begin{macrocode}
 \cs_new_eq:NN \@@_appendix_number_arabic:n  \arabic
 \cs_new_eq:NN \@@_appendix_number_chinese:n \chinese
@@ -5778,7 +5779,7 @@
 % \end{macro}
 %
 % \begin{macro}{\@@_appendix_heading_chapter:}
-% 仅替换附录编号及其后间距，保留原有的标题格式和缩进。
+% 替换附录编号及其后间距。
 %    \begin{macrocode}
 \cs_new_protected:Npn \@@_appendix_heading_chapter:
   {
@@ -5812,11 +5813,12 @@
 % \end{macro}
 %
 % \begin{macro}{\@@_appendix_begin:}
-% 附录环境起始命令。本科生毕业论文中，附录环境的正文字号为五号。
+% 附录部分设置命令。
 %    \begin{macrocode}
 \cs_new_protected:Npn \@@_appendix_begin:
   {
     \par
+    \bool_gset_true:N \g_@@_in_appendix_bool
     \@@_saved_appendix:
     \addtocontents { toc }
       {
@@ -5826,17 +5828,23 @@
           { \protect\hspace* { 2ex } }
       }
     \use:c { @@_appendix_heading_ \g_@@_appendix_level_tl : }
+%    \end{macrocode}
+%    
+% 在本科生毕业论文中，附录部分的正文字号为五号。
+%    \begin{macrocode}
     \bool_if:NT \g_@@_is_bachelor_bool { \zihao { 5 } }
   }
 %    \end{macrocode}
 % \end{macro}
 %
 % \begin{macro}{\@@_appendix_end:}
+% 附录部分结束命令。
 %    \begin{macrocode}
 \cs_new_protected:Npn \@@_appendix_end:
   {
     \par
     \addtocontents { toc } { \protect\endgroup }
+    \bool_gset_false:N \g_@@_in_appendix_bool
   }
 %    \end{macrocode}
 % \end{macro}
@@ -5848,18 +5856,21 @@
 \cs_new_eq:NN \@@_saved_appendix: \appendix
 \RenewDocumentCommand \appendix { }
   {
-    \bool_gset_true:N \g_@@_in_appendix_bool
     \tl_if_eq:NnT \g_@@_appendix_level_tl { section }
       { \setcounter { secnumdepth } { 1 } }
     \@@_appendix_begin:
   }
+%    \end{macrocode}
+% \end{macro}
+% 
+% 在文档结束前检查附录部分是否结束。
+%    \begin{macrocode}
 \AddToHook { enddocument }
   { \bool_if:NT \g_@@_in_appendix_bool { \@@_appendix_end: } }
 %    \end{macrocode}
-% \end{macro}
 %
 % \begin{environment}{appendices}
-%
+% 附录环境。
 %    \begin{macrocode}
 \NewDocumentEnvironment { appendices } { }
   { \@@_appendix_begin: } { \@@_appendix_end: }
@@ -6106,12 +6117,10 @@
 % 
 % 当双面模式时，确保后置部分内容在奇数页开始。
 %    \begin{macrocode}
-    \cleardoublepage
     \bool_if:NT \g_@@_in_appendix_bool
       {
         \@@_appendix_end:
         \bool_if:NT \g_@@_is_bachelor_bool { \normalsize }
-        \bool_gset_false:N \g_@@_in_appendix_bool
       }
     \@mainmatterfalse
 %    \end{macrocode}
