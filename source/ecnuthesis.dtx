@@ -345,6 +345,15 @@
 %   双面排版模式下生效。在单面排版模式下，两种设置的效果相同。
 % \end{function}
 %
+% \begin{function}{draft,final}
+%   设置是否进入草稿模式，默认为 \opt{final}。
+% 
+%   \opt{final} 表示正式模式。
+% 
+%   \opt{draft} 表示草稿模式，超出版心的行末标出黑条，
+%   并用带文件名的边框代替插图。
+% \end{function}
+%
 % \begin{function}{cover}
 %   \begin{syntax}
 %     \OPTKEY{cover} = <(true)|false>
@@ -1526,6 +1535,24 @@
       {
         \clist_gremove_all:Nn \g_@@_to_ctexbook_clist { openany   }
         \clist_gput_right:Nn  \g_@@_to_ctexbook_clist { openright }
+      },
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{draft,final}
+% 设置是否进入草稿模式。
+%    \begin{macrocode}
+    draft     .value_forbidden:n = true,
+    final     .value_forbidden:n = true,
+    draft .code:n =
+      {
+        \clist_gremove_all:Nn \g_@@_to_ctexbook_clist { final }
+        \clist_gput_right:Nn  \g_@@_to_ctexbook_clist { draft }
+      },
+    final .code:n =
+      {
+        \clist_gremove_all:Nn \g_@@_to_ctexbook_clist { draft }
+        \clist_gput_right:Nn  \g_@@_to_ctexbook_clist { final }
       },
 %    \end{macrocode}
 % \end{macro}
